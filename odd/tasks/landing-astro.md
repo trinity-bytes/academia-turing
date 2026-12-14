@@ -5,7 +5,7 @@ Branch: `feat/landing-astro`. Delivery strategy: `ask-on-risk`. Test runner: `as
 
 ## Specs
 
-S1 — Stack. "pensaba en astro para la Landing". Astro 7 with `output: 'static'`, no UI framework, zero client JS except what a feature needs (mobile menu, sticky bar). Project lives in `web/` so `openspec/`, `campaign/` and `odd/` stay separate.
+S1 — Stack. "pensaba en astro para la Landing". Astro 7 with `output: 'static'`, no UI framework, zero client JS except what a feature needs (mobile menu, sticky bar). Project lives at the repository root.
 
 S2 — Fidelity. The page matches the Figma frames mobile `40:415` and desktop `40:635` (page `40:383`, file `8HG3mf0dm2sPlbW9CrPnFA`) and the requirements in `openspec/specs/landing-page/spec.md`, `openspec/specs/summer-program/spec.md` and `openspec/specs/brand-identity/spec.md`. Copy is taken verbatim from Figma. Colors come from the Figma collection `Turing / Color` as CSS custom properties; type from the `Mobile/*` and `Desktop/*` text styles. Fonts are self-hosted.
 
@@ -25,7 +25,7 @@ S8 — Measurement (open decision). Count WhatsApp and call clicks by CTA. Optio
 
 | ID | Specs | Route | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | S1, S2 | inline | done | Scaffold `web/`, tokens, fonts, base layout; L5 |
+| T1 | S1, S2 | inline | done | Scaffold, tokens, fonts, base layout; L5, L6 |
 | T2 | S2 | inline | todo | Sections from Figma: nav and menu, hero, Talleres, Horarios, Docentes, Precios, Ubicación, Matrículas, footer, mobile sticky bar |
 | T3 | S3 | inline | todo | WhatsApp and phone links, prefilled messages |
 | T4 | S4 | inline | todo | SEO head, JSON-LD, sitemap, robots, OG image |
@@ -41,3 +41,4 @@ S8 — Measurement (open decision). Count WhatsApp and call clicks by CTA. Optio
 - L3 (2026-12-13) Verified with Astro docs (context7 `/withastro/docs`, guide `deploy/cloudflare.mdx`): Workers recommended for new projects; static sites need only a Cloudflare config file and the `cf` CLI (`npx cf deploy`). Latest versions on npm: astro 7.5.1. Tooling: Node 26.12.1, npm 11.20.0 (no pnpm).
 - L4 (2026-12-13) Enrollment closes 2027-01-08: organic ranking has little time, so S4 prioritizes WhatsApp share previews; a Google Business Profile for the campus is recommended outside this repo.
 - L5 (2026-12-13) T1 done. `web/` scaffolded with the minimal template (astro 7.5.1). `astro.config.mjs`: `site`, `output: static`, Fonts API with Fontsource (Bricolage Grotesque 800, DM Sans 400/700, IBM Plex Mono 700, latin), self-hosted and preloaded. `src/styles/tokens.css` holds the 11 Figma colors and both type scales (desktop from 960 px; margins 24/112, section padding 48/88); `global.css` maps the Figma text styles to `.t-*` classes; `Base.astro` sets `lang="es-PE"`, title, description, theme color. Placeholder `index.astro`. Checks: `astro check` 0 errors, 0 warnings; `astro build` 1 page, two font preloads in `dist/index.html`. Note: `astro check` prompts to install `@astrojs/check` if missing, so it is a dev dependency now. Risk: none.
+- L6 (2026-12-13) User: "pero bro, no era necesario meterlo a una subcarpeta. podria estar todo en la raiz sin problemas. nadie te lo pidio xd". Moved the Astro project from `web/` to the repository root; merged `web/.gitignore` into the root `.gitignore`. S1 updated.
