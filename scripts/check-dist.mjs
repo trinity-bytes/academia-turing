@@ -67,6 +67,9 @@ if (ldMatch) {
 expect(existsSync(dist('robots.txt')) && readFileSync(dist('robots.txt'), 'utf8').includes(`Sitemap: ${SITE}sitemap.xml`), 'robots.txt should point to the sitemap');
 expect(existsSync(dist('sitemap.xml')) && readFileSync(dist('sitemap.xml'), 'utf8').includes(`<loc>${SITE}</loc>`), 'sitemap.xml should list the home page');
 expect(!existsSync(dist('preview')), 'preview pages must not ship');
+expect(!/url\(data:/.test(html), 'unquoted data URI in url(): quote it, or CSS drops the value');
+expect(['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'].every((f) => existsSync(dist(f))), 'missing favicon files');
+expect(readFileSync(dist('favicon.svg'), 'utf8').includes('#FF6548'), 'favicon should be the brand mark');
 
 // S8: no tracker unless configured.
 if (!process.env.PUBLIC_UMAMI_WEBSITE_ID) {

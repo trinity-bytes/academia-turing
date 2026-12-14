@@ -11,7 +11,8 @@ export default defineConfig({
 			name: 'Bricolage Grotesque',
 			cssVariable: '--font-display',
 			provider: fontProviders.fontsource(),
-			weights: [800],
+			// Variable file: the opsz axis narrows large headings to match Figma.
+			weights: ['200 800'],
 			styles: ['normal'],
 			subsets: ['latin'],
 			fallbacks: ['sans-serif'],

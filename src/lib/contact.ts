@@ -13,4 +13,4 @@ export function whatsappHref(message: string = DEFAULT_WHATSAPP_MESSAGE): string
 }
 
 /** Where a contact link sits on the page; sent to Umami as event data. */
-export type CtaLocation = 'hero' | 'pricing' | 'enrollment' | 'menu' | 'sticky' | 'footer';
+export type CtaLocation = 'nav' | 'hero' | 'pricing' | 'enrollment' | 'menu' | 'sticky' | 'footer';

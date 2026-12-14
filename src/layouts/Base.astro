@@ -47,7 +47,8 @@ const siteHost = new URL(Astro.site ?? 'https://turing.jahattrinidad.com').hostn
 		{structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 		<meta name="theme-color" content="#073F3D" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<Font cssVariable="--font-display" preload={[{ weight: 800 }]} />
 		<Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
 		<Font cssVariable="--font-mono" />

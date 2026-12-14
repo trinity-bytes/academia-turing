@@ -1,0 +1,151 @@
+---
+import WhatsAppCta from '../WhatsAppCta.astro';
+import alpacaMobile from '../../assets/hero/alpaca-mobile.svg?url';
+import alpacaDesktop from '../../assets/hero/alpaca-desktop.svg?url';
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+	<div class="hero__inner">
+		<div class="hero__text">
+			<div class="hero__intro">
+				<p class="t-eyebrow hero__eyebrow">CURSOS Y TALLERES · VERANO 2027 · DESAGUADERO</p>
+				<h1 id="hero-title" class="t-display hero__title">
+					<span>Atención</span> <span>personalizada</span> <span>para tus hijos.</span>
+				</h1>
+				<p class="t-lead hero__lead">
+					Grupos reducidos de hasta 15 estudiantes para adaptar cada clase al ritmo de cada estudiante.
+				</p>
+			</div>
+			<div class="hero__facts-cta">
+				<p class="t-body-bold hero__facts">
+					<span>8 a 17 años · 11 ene – 12 feb</span>
+					<span>Av. Ilo 510, Desaguadero, Puno</span>
+					<span>Cursos S/ 120 · Talleres S/ 110</span>
+				</p>
+				<p class="t-label hero__promo">Promociones por más cursos: ahorra hasta S/ 140</p>
+				<WhatsAppCta location="hero">
+					<a class="t-label hero__more" href="#talleres">Ver cursos y talleres&nbsp; <span aria-hidden="true">↓</span></a>
+				</WhatsAppCta>
+			</div>
+		</div>
+		<picture class="hero__art">
+			<source media="(min-width: 960px)" srcset={alpacaDesktop} width="600" height="626" />
+			<img
+				src={alpacaMobile}
+				width="390"
+				height="333"
+				alt="Alpaca con gafas rojas y un lápiz detrás de la oreja, rodeada de un cubo, un control de videojuegos y globos de conversación."
+				fetchpriority="high"
+				decoding="async"
+			/>
+		</picture>
+	</div>
+</section>
+
+<style>
+	.hero {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		overflow: hidden;
+	}
+	.hero__inner {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		padding-top: var(--section-padding);
+	}
+	.hero__text {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		padding-inline: var(--page-margin);
+	}
+	.hero__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.hero__title {
+		/* Figma breaks the headline in three lines at every size. */
+		font-size: clamp(var(--text-display), 5.6vw, 5rem);
+	}
+	.hero__title span {
+		display: block;
+	}
+	.hero__facts-cta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+	}
+	.hero__facts span {
+		display: block;
+	}
+	.hero__promo {
+		align-self: stretch;
+		margin: 0;
+		padding: 8px 16px;
+		border-radius: 16px;
+		background: var(--color-mint);
+	}
+	.hero__more {
+		display: none;
+		align-items: center;
+		min-height: var(--tap-min);
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+	.hero__more:hover {
+		text-decoration: underline;
+	}
+	.hero__art {
+		display: block;
+		width: 100%;
+		max-width: 480px;
+		margin-inline: auto;
+	}
+	.hero__art img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 960px) {
+		.hero__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 596px) minmax(0, 1fr);
+			align-items: center;
+			column-gap: 32px;
+			padding-block: var(--section-padding);
+			padding-inline: var(--page-margin);
+			max-width: calc(var(--content-max) + 2 * var(--page-margin));
+			margin-inline: auto;
+		}
+		.hero__text {
+			gap: 48px;
+			padding-inline: 0;
+		}
+		.hero__intro {
+			gap: 24px;
+		}
+		.hero__lead {
+			max-width: 36rem;
+		}
+		.hero__promo {
+			align-self: flex-start;
+			padding: 4px 12px;
+			border-radius: 999px;
+		}
+		.hero__more {
+			display: inline-flex;
+			margin-left: 16px;
+		}
+		.hero__art {
+			justify-self: end;
+			max-width: 600px;
+			margin-inline: 0;
+			/* Figma: the artboard overhangs the 112 px margin (right edge at 67 px). */
+			margin-right: calc(var(--page-margin) * -0.4);
+		}
+	}
+</style>

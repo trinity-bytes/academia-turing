@@ -1,0 +1,108 @@
+---
+import WhatsAppCta from '../WhatsAppCta.astro';
+import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
+---
+
+<section class="enrollment" id="matriculas" aria-labelledby="enrollment-title">
+	<div class="enrollment__inner">
+		<div class="enrollment__text">
+			<header class="enrollment__header">
+				<p class="t-eyebrow">MATRÍCULAS</p>
+				<h2 class="t-h2" id="enrollment-title">¿Qué quiere aprender tu hijo o hija este verano?</h2>
+				<p class="t-lead">
+					Cuéntanos su edad y qué le interesa aprender. Te ayudamos a elegir un grupo y confirmar el horario.
+				</p>
+			</header>
+			<div class="enrollment__closing">
+				<p class="t-body-bold enrollment__deadline">
+					<span>Inscripciones hasta el 8 de enero de 2027</span>{' '}
+					<span class="enrollment__deadline-end">o hasta agotar vacantes.</span>
+				</p>
+				<div class="enrollment__action">
+					<WhatsAppCta location="enrollment" option="matricula" />
+					<div class="enrollment__alpaca" aria-hidden="true">
+						<img src={alpacaUrl} width="268" height="255" alt="" loading="lazy" decoding="async" />
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="enrollment__alpaca enrollment__alpaca--wide" aria-hidden="true">
+			<img src={alpacaUrl} width="268" height="255" alt="" loading="lazy" decoding="async" />
+		</div>
+	</div>
+</section>
+
+<style>
+	.enrollment {
+		background: var(--color-mint);
+		color: var(--color-ink);
+		padding: var(--section-padding) var(--page-margin);
+	}
+	.enrollment__inner {
+		max-width: var(--content-max);
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.enrollment__text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 32px;
+		width: 100%;
+		max-width: 640px;
+	}
+	.enrollment__header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.enrollment__closing {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		width: 100%;
+	}
+	.enrollment__deadline-end {
+		display: block;
+	}
+	.enrollment__action {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.enrollment__alpaca {
+		flex: none;
+		width: 72px;
+	}
+	.enrollment__alpaca img {
+		width: 100%;
+		height: auto;
+	}
+	/* The large illustration only exists in the desktop layout. */
+	.enrollment__alpaca--wide {
+		display: none;
+	}
+
+	@media (min-width: 960px) {
+		.enrollment__text {
+			gap: 48px;
+		}
+		.enrollment__header {
+			gap: 24px;
+		}
+		.enrollment__deadline-end {
+			display: inline;
+		}
+		.enrollment__action > .enrollment__alpaca {
+			display: none;
+		}
+		.enrollment__alpaca--wide {
+			display: block;
+			width: 268px;
+		}
+	}
+</style>
