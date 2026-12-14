@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "astro build && node scripts/check-dist.mjs"
   },
   "dependencies": {
     "astro": "^7.5.1"
