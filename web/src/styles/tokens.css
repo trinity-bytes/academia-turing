@@ -1,0 +1,51 @@
+/* Design tokens from the Figma collection "Turing / Color" and the Mobile/* and Desktop/* text styles. */
+:root {
+	--color-ink: #073f3d;
+	--color-paper: #fff7e8;
+	--color-mint: #8ae4c4;
+	--color-coral: #ff6548;
+	--surface-math: #ddf6ea;
+	--surface-english: #ffe1cd;
+	--surface-oratory: #ffe8b0;
+	--surface-white: #ffffff;
+	--illustration-cream: #fff3d9;
+	--illustration-sand: #e9d7af;
+	--illustration-highlight: #fff9eb;
+
+	/* Mobile type scale (Figma Mobile/*). */
+	--text-display: 2.75rem;
+	--text-h2: 2.25rem;
+	--text-h3: 1.5rem;
+	--text-h4: 1.25rem;
+	--text-lead: 1.125rem;
+	--text-body: 1rem;
+	--text-small: 0.875rem;
+	--text-eyebrow: 0.75rem;
+	--text-label: 1rem;
+	--text-price: 4rem;
+
+	/* Layout (Figma spacing sheet). */
+	--page-margin: 24px;
+	--section-padding: 48px;
+	--content-max: 1216px;
+	--tap-min: 48px;
+}
+
+@media (min-width: 960px) {
+	:root {
+		/* Desktop type scale (Figma Desktop/*). */
+		--text-display: 5rem;
+		--text-h2: 3.5rem;
+		--text-h3: 2rem;
+		--text-h4: 1.5rem;
+		--text-lead: 1.25rem;
+		--text-body: 1.125rem;
+		--text-small: 0.9375rem;
+		--text-eyebrow: 0.875rem;
+		--text-label: 1.125rem;
+		--text-price: 5rem;
+
+		--page-margin: 112px;
+		--section-padding: 88px;
+	}
+}

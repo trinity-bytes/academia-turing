@@ -1,0 +1,31 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-PE">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#073F3D" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<Font cssVariable="--font-display" preload={[{ weight: 800 }]} />
+		<Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
+		<Font cssVariable="--font-mono" />
+		<slot name="head" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
