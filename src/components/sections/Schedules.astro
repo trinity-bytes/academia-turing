@@ -1,0 +1,269 @@
+---
+import Alpaca from '../../assets/schedules/alpaca-clock.svg';
+import Backdrop from '../../assets/schedules/clock-backdrop.svg';
+
+interface Group {
+	id: string;
+	days: string;
+	title: string;
+	columns: string[];
+	rows: { age: string; times: string[] }[];
+}
+
+// Proposed timetable (afternoon, p. m.). Order of times follows the order of `columns`.
+const groups: Group[] = [
+	{
+		id: 'lmv',
+		days: 'Lunes, miércoles y viernes',
+		title: 'Matemática e Inglés',
+		columns: ['Matemática', 'Inglés'],
+		rows: [
+			{ age: '8 a 10', times: ['4:00–4:50', '3:00–3:50'] },
+			{ age: '11 a 13', times: ['5:00–5:50', '4:00–4:50'] },
+			{ age: '14 a 17', times: ['6:00–6:50', '5:00–5:50'] },
+		],
+	},
+	{
+		id: 'mj',
+		days: 'Martes y jueves',
+		title: 'Videojuegos y Oratoria',
+		columns: ['Videojuegos', 'Oratoria'],
+		rows: [
+			{ age: '8 a 12', times: ['4:00–4:50', '5:00–5:50'] },
+			{ age: '13 a 17', times: ['5:00–5:50', '4:00–4:50'] },
+		],
+	},
+];
+---
+
+<section id="horarios" class="schedules" aria-labelledby="horarios-title">
+	<div class="inner">
+		<header class="head">
+			<p class="t-eyebrow eyebrow">HORARIOS</p>
+			<h2 id="horarios-title" class="t-h2">Clases por la tarde</h2>
+			<p class="t-lead">Todas las clases son por la tarde (p. m.) y duran 1 hora pedagógica (50 minutos).</p>
+		</header>
+
+		<div class="groups">
+			{
+				groups.map((group) => (
+					<article class="group">
+						<div class="group-title">
+							<p class="t-eyebrow eyebrow">{group.days.toUpperCase()}</p>
+							<h3 class="t-h4" id={`horarios-${group.id}`}>{group.title}</h3>
+						</div>
+						<table class="table t-body" aria-labelledby={`horarios-${group.id}`}>
+							<colgroup>
+								<col class="col-age" />
+								{group.columns.map(() => <col class="col-time" />)}
+							</colgroup>
+							<thead>
+								<tr>
+									<th scope="col">Edad</th>
+									{group.columns.map((column) => <th scope="col">{column}</th>)}
+								</tr>
+							</thead>
+							<tbody>
+								{group.rows.map((row) => (
+									<tr>
+										<th scope="row">{row.age}<span class="visually-hidden"> años</span></th>
+										{row.times.map((time) => (
+											<td>{time}<span class="visually-hidden"> p. m.</span></td>
+										))}
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</article>
+				))
+			}
+		</div>
+
+		<p class="note t-small">Solo se unirán grupos si hay muy pocos inscritos. El horario se confirmará por WhatsApp.</p>
+
+		<div class="art" aria-hidden="true">
+			<div class="backdrop"><Backdrop /></div>
+			<div class="alpaca"><Alpaca /></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.schedules {
+		background: var(--color-ink);
+		color: var(--color-paper);
+		padding: var(--section-padding) var(--page-margin);
+	}
+
+	.inner {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		max-width: var(--content-max);
+		margin-inline: auto;
+	}
+
+	.eyebrow {
+		color: var(--color-mint);
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.groups {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.group {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.group-title {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.table {
+		border-collapse: separate;
+		border-spacing: 16px 0;
+		margin-inline: -16px;
+		width: calc(100% + 32px);
+		table-layout: fixed;
+		text-align: left;
+	}
+
+	.table th,
+	.table td {
+		padding: 0;
+		text-align: left;
+		white-space: nowrap;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.5;
+	}
+
+	.table thead th {
+		font-weight: 400;
+		letter-spacing: inherit;
+		padding-bottom: 8px;
+	}
+
+	@media (max-width: 359px) {
+		.table {
+			table-layout: auto;
+		}
+	}
+
+	/* Mobile: the note sits left of the illustration, which hugs the bottom-right corner. */
+	.note {
+		color: var(--color-mint);
+		max-width: 202px;
+		min-height: 136px;
+	}
+
+	.art {
+		position: absolute;
+		right: -10px;
+		bottom: 0;
+		width: 142px;
+		height: 135px;
+		pointer-events: none;
+	}
+
+	.backdrop {
+		position: absolute;
+		right: 8px;
+		bottom: 5px;
+		width: 123px;
+		height: 123px;
+	}
+
+	.alpaca {
+		position: absolute;
+		inset: 0;
+	}
+
+	.art :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+
+	@media (min-width: 960px) {
+		.inner {
+			gap: 48px;
+		}
+
+		.head {
+			gap: 24px;
+		}
+
+		.head p:last-child {
+			max-width: 640px;
+		}
+
+		.group {
+			gap: 24px;
+		}
+
+		.table {
+			border-spacing: 0;
+			margin-inline: 0;
+			width: 432px;
+		}
+
+		.col-age {
+			width: 128px;
+		}
+
+		.col-time:nth-of-type(2) {
+			width: 184px;
+		}
+
+		.col-time:nth-of-type(3) {
+			width: 120px;
+		}
+
+		.note {
+			max-width: 640px;
+			min-height: 0;
+			margin-top: -16px;
+		}
+	}
+
+	@media (min-width: 1180px) {
+		.groups {
+			flex-direction: row;
+			gap: 24px;
+		}
+
+		.group {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+
+		.art {
+			top: calc(27px - var(--section-padding));
+			right: 26px;
+			bottom: auto;
+			width: 252px;
+			height: 239.4px;
+		}
+
+		.backdrop {
+			top: 15px;
+			right: 13px;
+			bottom: auto;
+			width: 215px;
+			height: 215px;
+		}
+	}
+</style>

@@ -1,0 +1,22 @@
+---
+// "Trama andina" decorative band (Figma 40:515 mobile, 40:749 desktop).
+import tramaUrl from '../../assets/band/trama.svg?url';
+---
+
+<div class="andean-band" aria-hidden="true" style={`--trama: url("${tramaUrl}")`}></div>
+
+<style>
+	.andean-band {
+		height: 30px;
+		background-color: var(--color-ink);
+		background-image: var(--trama);
+		background-repeat: repeat-x;
+		/* One tile is 4:3: 40x30 on mobile, 66.667x50 on desktop. */
+		background-size: auto 100%;
+	}
+	@media (min-width: 960px) {
+		.andean-band {
+			height: 50px;
+		}
+	}
+</style>

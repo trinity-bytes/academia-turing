@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import map from '../../assets/location/map.png';
+import Pin from '../../assets/location/pin.svg';
+
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=-16.568344%2C-69.04408';
+---
+
+<section id="ubicacion" class="location" aria-labelledby="ubicacion-title">
+	<div class="inner">
+		<div class="venue">
+			<p class="t-eyebrow">UBICACIÓN</p>
+			<h2 id="ubicacion-title" class="t-h2">Dónde encontrarnos</h2>
+			<address class="address">
+				<p class="t-h4">Colegio Adventista Luciano Chambi</p>
+				<p class="t-body">Av. Ilo 510, Desaguadero, Puno</p>
+			</address>
+			<a class="maps-link t-label" href={MAPS_URL} target="_blank" rel="noopener">
+				Abrir en Google Maps ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+			</a>
+		</div>
+
+		<div class="map">
+			<Image
+				class="mosaic"
+				src={map}
+				width={512}
+				height={512}
+				loading="lazy"
+				alt="Mapa de referencia de Desaguadero con la ubicación marcada del Colegio Adventista Luciano Chambi, en Av. Ilo 510"
+			/>
+			<div class="pin" aria-hidden="true"><Pin /></div>
+			<p class="pin-label t-small" aria-hidden="true">Luciano Chambi</p>
+			<p class="credit t-small">
+				<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.location {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		padding: var(--section-padding) var(--page-margin);
+	}
+
+	.inner {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		max-width: var(--content-max);
+		margin-inline: auto;
+	}
+
+	.venue {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.address {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		font-style: normal;
+	}
+
+	.maps-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--tap-min);
+		text-decoration: none;
+	}
+
+	.maps-link:hover {
+		text-decoration: underline;
+	}
+
+	/* The map is a 512 px mosaic of four OSM tiles; the pin anchor decides which part is shown. */
+	.map {
+		--map-min: 512px;
+		--anchor-x: 43.76cqw;
+		--anchor-y: 60.63cqh;
+		position: relative;
+		container-type: size;
+		height: 268px;
+		overflow: hidden;
+		border-radius: 18px;
+		background: var(--surface-white);
+	}
+
+	.map :global(.mosaic) {
+		--s: max(var(--map-min), 100cqw);
+		position: absolute;
+		width: var(--s);
+		max-width: none;
+		height: var(--s);
+		left: clamp(calc(100cqw - var(--s)), calc(var(--anchor-x) - 0.4544 * var(--s)), 0px);
+		top: clamp(calc(100cqh - var(--s)), calc(var(--anchor-y) - 0.5557 * var(--s)), 0px);
+	}
+
+	.pin {
+		position: absolute;
+		left: var(--anchor-x);
+		top: var(--anchor-y);
+		width: 29px;
+		height: 29px;
+		transform: translate(-50%, -50%);
+	}
+
+	.pin-label {
+		position: absolute;
+		left: var(--anchor-x);
+		top: var(--anchor-y);
+		width: 128px;
+		padding-block: 7px;
+		border-radius: 9px;
+		background: var(--color-ink);
+		color: var(--color-paper);
+		text-align: center;
+		white-space: nowrap;
+		transform: translate(-50%, calc(-100% - 19px));
+	}
+
+	.credit {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: 220px;
+		background: var(--color-paper);
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.credit a {
+		position: relative;
+		text-decoration: none;
+	}
+
+	/* Larger hit area without changing the credit's look. */
+	.credit a::after {
+		content: '';
+		position: absolute;
+		inset: -14px -6px;
+	}
+
+	@media (min-width: 960px) {
+		.inner {
+			flex-direction: row;
+			align-items: center;
+			gap: 24px;
+		}
+
+		.venue {
+			flex: 1 1 0;
+			gap: 24px;
+			min-width: 0;
+		}
+
+		.maps-link {
+			margin-block: -13px;
+		}
+
+		.map {
+			--map-min: 600px;
+			--anchor-x: 45.74cqw;
+			--anchor-y: 59.38cqh;
+			flex: 1 1 0;
+			min-width: 0;
+			height: 356px;
+			border-radius: 26px;
+		}
+
+		.pin-label {
+			width: 154px;
+			transform: translate(-50%, calc(-100% - 18px));
+		}
+
+		.credit {
+			width: 234px;
+		}
+	}
+</style>

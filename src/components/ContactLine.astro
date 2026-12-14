@@ -1,0 +1,37 @@
+---
+import { PHONE_DISPLAY, TEL_HREF, type CtaLocation } from '../lib/contact';
+
+interface Props {
+	location: CtaLocation;
+	/** light sections use ink text; dark sections use paper text. */
+	tone?: 'light' | 'dark';
+	class?: string;
+}
+
+const { location, tone = 'light', class: className } = Astro.props;
+---
+
+<p class:list={['contact-line', 't-small', `contact-line--${tone}`, className]}>
+	WhatsApp y llamadas: <a
+		href={TEL_HREF}
+		data-umami-event="call-click"
+		data-umami-event-location={location}>{PHONE_DISPLAY}</a
+	>
+</p>
+
+<style>
+	.contact-line--light {
+		color: var(--color-ink);
+	}
+	.contact-line--dark {
+		color: var(--color-paper);
+	}
+	.contact-line a {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		/* Extends the tap area to 48 px without changing the line height. */
+		padding-block: 14px;
+		margin-block: -14px;
+	}
+</style>
