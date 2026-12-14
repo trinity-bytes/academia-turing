@@ -1,0 +1,46 @@
+---
+// Mobile-only fixed bottom bar (Figma "Barra fija / WhatsApp" 187:3060).
+import WhatsAppButton from '../WhatsAppButton.astro';
+---
+
+<div class="sticky-bar">
+	<p class="sticky-bar__text">
+		<span class="t-small">Inscripciones hasta</span>
+		<span class="t-body-bold">el 8 de enero</span>
+	</p>
+	<WhatsAppButton label="WhatsApp" size="compact" location="sticky" />
+</div>
+
+<style>
+	.sticky-bar {
+		position: fixed;
+		inset: auto 0 0 0;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+		background: var(--color-paper);
+		border-top: 1px solid var(--color-ink);
+	}
+	.sticky-bar__text {
+		display: flex;
+		flex-direction: column;
+		white-space: nowrap;
+	}
+	@media (min-width: 960px) {
+		.sticky-bar {
+			display: none;
+		}
+	}
+</style>
+
+<style is:global>
+	/* Keeps the footer clear of the fixed bar: 12 + 48 + 12 + 1 px border + safe area. */
+	@media (max-width: 959.98px) {
+		body {
+			padding-bottom: calc(73px + env(safe-area-inset-bottom));
+		}
+	}
+</style>

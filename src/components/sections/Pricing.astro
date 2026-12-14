@@ -1,0 +1,398 @@
+---
+import WhatsAppCta from '../WhatsAppCta.astro';
+
+// Prices come from openspec/specs/summer-program/spec.md. "S/" is followed by a
+// non-breaking space so a price never splits across lines.
+const money = (amount: number | string) => `S/ ${amount}`;
+
+interface Combo {
+	label: string;
+	classes: string;
+	price: string;
+	list: string;
+}
+
+const activityChips = [
+	{ label: '15 Matemática', tone: 'math' },
+	{ label: '15 Inglés', tone: 'english' },
+	{ label: '10 Oratoria', tone: 'oratory' },
+	{ label: '10 Videojuegos con IA', tone: 'games' },
+] as const;
+
+const fullPackage = {
+	badge: 'Recomendado',
+	eyebrow: 'LAS 4 · PAQUETE COMPLETO',
+	listPrice: money(460),
+	price: money(320),
+	saving: `Ahorras ${money(140)} · 30%`,
+	perClass: `50 clases · ${money('6.40')} por clase`,
+	hour: '1 hora pedagógica (50 minutos)',
+	souvenir: 'Incluye un recuerdo de Academia Turing.',
+};
+
+const comboTiers: {
+	id: string;
+	title: string;
+	eyebrow: string;
+	saving: string;
+	from: string;
+	combos: Combo[];
+	bridge?: string;
+	tint: 24 | 16;
+}[] = [
+	{
+		id: 'three',
+		title: '3 actividades',
+		eyebrow: '3 ACTIVIDADES',
+		saving: `Ahorras ${money(60)}`,
+		from: `desde ${money(280)}`,
+		tint: 24,
+		combos: [
+			{ label: '2 cursos + 1 taller', classes: '40 clases', price: money(290), list: money(350) },
+			{ label: '1 curso + 2 talleres', classes: '35 clases', price: money(280), list: money(340) },
+		],
+		bridge: `¿Ya elegiste tres? Por ${money(30)} o ${money(40)} más, llevas las cuatro.`,
+	},
+	{
+		id: 'two',
+		title: '2 actividades',
+		eyebrow: '2 ACTIVIDADES',
+		saving: `Ahorras ${money(30)}`,
+		from: `desde ${money(190)}`,
+		tint: 16,
+		combos: [
+			{ label: '2 cursos', classes: '30 clases', price: money(210), list: money(240) },
+			{ label: '1 curso + 1 taller', classes: '25 clases', price: money(200), list: money(230) },
+			{ label: '2 talleres', classes: '20 clases', price: money(190), list: money(220) },
+		],
+	},
+];
+
+const singleTier = {
+	title: '1 actividad',
+	eyebrow: '1 ACTIVIDAD',
+	rows: [
+		{ label: 'Curso · 15 clases', price: money(120) },
+		{ label: 'Taller · 10 clases', price: money(110) },
+	],
+	notes: [
+		'Cursos: matemática e inglés. Talleres: oratoria y videojuegos con IA.',
+		`${money(8)} por clase en cursos · ${money(11)} en talleres`,
+	],
+};
+
+const urgency = 'Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027.';
+---
+
+<section class="pricing" id="precios" aria-labelledby="pricing-title">
+	<div class="pricing__inner">
+		<header class="pricing__header">
+			<p class="t-eyebrow pricing__eyebrow">PRECIOS</p>
+			<h2 class="t-h2" id="pricing-title">Elige una actividad o un paquete</h2>
+			<p class="t-lead pricing__lead">
+				Todas las actividades incluyen materiales y premios por participación o desempeño.
+			</p>
+			<p class="t-small pricing__note">Descuento según la cantidad de actividades.</p>
+		</header>
+
+		<div class="ladder">
+			<!-- 4 activities: the recommended package, with its own emphasis. -->
+			<article class="tier tier--package" aria-labelledby="tier-package">
+				<p class="tier__badge t-label">{fullPackage.badge}</p>
+				<h3 class="tier__eyebrow t-eyebrow" id="tier-package">{fullPackage.eyebrow}</h3>
+				<p class="t-body tier__anchor">
+					Por separado
+					<s><span class="visually-hidden">antes </span>{fullPackage.listPrice}</s>
+				</p>
+				<p class="t-price tier__price">
+					<span class="visually-hidden">Ahora </span>{fullPackage.price}
+				</p>
+				<p class="tier__pill t-label">{fullPackage.saving}</p>
+				<p class="t-body-bold">{fullPackage.perClass}</p>
+				<p class="t-body">{fullPackage.hour}</p>
+				<ul class="chips" aria-label="Actividades incluidas">
+					{
+						activityChips.map((chip) => (
+							<li class={`chip chip--${chip.tone} t-small`}>{chip.label}</li>
+						))
+					}
+				</ul>
+				<p class="t-body">{fullPackage.souvenir}</p>
+			</article>
+
+			<!-- 3 and 2 activities: same pattern, shorter. -->
+			{
+				comboTiers.map((tier) => (
+					<article class={`tier tier--combos tier--tint-${tier.tint}`} aria-labelledby={`tier-${tier.id}`}>
+						<h3 class="tier__eyebrow t-eyebrow" id={`tier-${tier.id}`}>
+							{tier.eyebrow}
+						</h3>
+						<p class="tier__pill t-label">{tier.saving}</p>
+						<p class="t-h3">{tier.from}</p>
+						<ul class="combos">
+							{tier.combos.map((combo) => (
+								<li class="combo">
+									<p class="combo__name">
+										<span class="combo__label">{combo.label}</span>
+										<span class="combo__classes t-small">{combo.classes}</span>
+									</p>
+									<p class="combo__price">
+										<span class="combo__now">
+											<span class="visually-hidden">Ahora </span>
+											{combo.price}
+										</span>
+										<s class="combo__list t-small">
+											<span class="visually-hidden">antes </span>
+											{combo.list}
+										</s>
+									</p>
+								</li>
+							))}
+						</ul>
+						{tier.bridge && <p class="tier__bridge t-body-bold">{tier.bridge}</p>}
+					</article>
+				))
+			}
+
+			<!-- 1 activity. -->
+			<article class="tier tier--single" aria-labelledby="tier-single">
+				<h3 class="tier__eyebrow t-eyebrow" id="tier-single">{singleTier.eyebrow}</h3>
+				<ul class="rows">
+					{
+						singleTier.rows.map((row) => (
+							<li class="row">
+								<span class="t-body">{row.label}</span>
+								<span class="t-label">{row.price}</span>
+							</li>
+						))
+					}
+				</ul>
+				{singleTier.notes.map((note) => <p class="t-small">{note}</p>)}
+			</article>
+		</div>
+
+		<div class="closing">
+			<p class="t-small closing__urgency">{urgency}</p>
+			<WhatsAppCta
+				class="closing__cta"
+				tone="dark"
+				location="pricing"
+				option="paquete-completo"
+				message="Hola, quiero información sobre el paquete completo."
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	.pricing {
+		background: var(--color-ink);
+		color: var(--color-paper);
+		padding: var(--section-padding) var(--page-margin);
+	}
+	.pricing__inner {
+		max-width: var(--content-max);
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+	.pricing__header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.pricing__eyebrow,
+	.pricing__note {
+		color: var(--color-mint);
+	}
+	.pricing__lead {
+		max-width: 640px;
+	}
+
+	.ladder {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.tier {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 24px;
+		border-radius: 20px;
+		border: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
+		background: color-mix(in srgb, var(--color-mint) 8%, transparent);
+	}
+	.tier--tint-16 {
+		background: color-mix(in srgb, var(--color-mint) 16%, transparent);
+	}
+	.tier--tint-24 {
+		background: color-mix(in srgb, var(--color-mint) 24%, transparent);
+	}
+	.tier--package {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		border-color: transparent;
+	}
+	.tier__eyebrow {
+		margin: 0;
+	}
+	.tier__badge {
+		margin: 0;
+		padding: 4px 12px;
+		border-radius: 999px;
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+	.tier__pill {
+		margin: 0;
+		padding: 4px 12px;
+		border-radius: 999px;
+		background: var(--color-mint);
+		color: var(--color-ink);
+	}
+	.tier__anchor {
+		display: flex;
+		gap: 8px;
+	}
+	.tier__price {
+		white-space: nowrap;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.chip {
+		padding: 8px 12px;
+		border-radius: 999px;
+		border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+		color: var(--color-ink);
+	}
+	.chip--math {
+		background: var(--surface-math);
+	}
+	.chip--english {
+		background: var(--surface-english);
+	}
+	.chip--oratory {
+		background: var(--surface-oratory);
+	}
+	.chip--games {
+		background: var(--color-mint);
+	}
+
+	.combos,
+	.rows {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.combos {
+		gap: 12px;
+	}
+	.rows {
+		gap: 8px;
+	}
+	.combo {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+	}
+	.combo__name,
+	.combo__price {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.combo__price {
+		align-items: flex-end;
+		text-align: right;
+	}
+	.combo__label,
+	.combo__now {
+		font-size: var(--text-body);
+		line-height: 1.5;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	.row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+	}
+	.tier__bridge {
+		width: 100%;
+		margin-top: 0;
+		padding-top: 16px;
+		border-top: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
+	}
+
+	.closing {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	@media (min-width: 960px) {
+		.pricing__inner {
+			gap: 48px;
+		}
+		.pricing__header {
+			gap: 24px;
+		}
+		.ladder {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			align-items: end;
+			gap: 24px;
+		}
+		.tier {
+			border-radius: 28px;
+		}
+		.tier--package {
+			grid-column: 1 / -1;
+		}
+		.combo__label {
+			font-size: var(--text-small);
+			line-height: 1.45;
+			font-weight: 400;
+			letter-spacing: normal;
+		}
+		.closing {
+			flex-direction: row;
+			align-items: center;
+			gap: 48px;
+		}
+		.closing__urgency {
+			order: 2;
+			max-width: 640px;
+		}
+		.closing__cta {
+			order: 1;
+		}
+	}
+
+	/* Figma's 1440 frame: package 400 px, the three other tiers 248 px each. */
+	@media (min-width: 1280px) {
+		.ladder {
+			grid-template-columns: 400fr 248fr 248fr 248fr;
+		}
+		.tier--package {
+			grid-column: auto;
+		}
+	}
+</style>

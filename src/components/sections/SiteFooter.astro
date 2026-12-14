@@ -1,0 +1,49 @@
+---
+// Footer "Academia Turing" (Figma 40:620 mobile, 40:935 desktop).
+import Logo from '../../assets/brand/logo.svg';
+---
+
+<footer class="site-footer">
+	<Logo class="site-footer__logo" role="img" aria-label="Academia Turing" />
+	<p class="site-footer__place t-eyebrow">
+		<span>DESAGUADERO, PUNO</span><span class="site-footer__sep" aria-hidden="true"> · </span><span>VERANO 2027</span>
+	</p>
+</footer>
+
+<style>
+	.site-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 32px var(--page-margin);
+		background: var(--color-paper);
+		color: var(--color-ink);
+	}
+	.site-footer :global(.site-footer__logo) {
+		flex: none;
+		width: 172px;
+		height: auto;
+	}
+	.site-footer__place span {
+		display: block;
+		white-space: nowrap;
+	}
+	.site-footer__sep {
+		display: none !important;
+	}
+	@media (min-width: 960px) {
+		.site-footer {
+			padding-block: 40px;
+		}
+		.site-footer :global(.site-footer__logo) {
+			width: 208px;
+		}
+		.site-footer__place span {
+			display: inline;
+		}
+		.site-footer__sep {
+			display: inline !important;
+		}
+	}
+</style>

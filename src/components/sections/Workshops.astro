@@ -1,0 +1,205 @@
+---
+import mathArt from '../../assets/workshops/matematica.svg?url';
+import englishArt from '../../assets/workshops/ingles.svg?url';
+import gamesArt from '../../assets/workshops/videojuegos.svg?url';
+import oratoryArt from '../../assets/workshops/oratoria.svg?url';
+
+// `art.width`/`art.height` are the exported SVG sizes; the Figma slot is 205 px wide on desktop.
+const workshops = [
+	{
+		id: 'matematica',
+		days: 'LUN, MIÉ Y VIE',
+		title: 'Matemática',
+		text: 'Usa la lógica y el pensamiento crítico para comparar soluciones a problemas de la vida diaria.',
+		surface: 'var(--surface-math)',
+		art: { src: mathArt, width: 205, height: 195 },
+	},
+	{
+		id: 'ingles',
+		days: 'LUN, MIÉ Y VIE',
+		title: 'Inglés',
+		text: 'Empieza desde cero o refuerza lo que sabes, hasta conversar en inglés con confianza.',
+		surface: 'var(--surface-english)',
+		art: { src: englishArt, width: 259, height: 242 },
+	},
+	{
+		id: 'videojuegos',
+		days: 'MAR Y JUE',
+		title: 'Creación de videojuegos con inteligencia artificial',
+		text: 'Convierte tus ideas en un videojuego. Aprende a usar herramientas de IA de última generación y técnicas actuales de diseño.',
+		surface: 'var(--color-mint)',
+		art: { src: gamesArt, width: 239, height: 234 },
+	},
+	{
+		id: 'oratoria',
+		days: 'MAR Y JUE',
+		title: 'Oratoria',
+		text: 'Aprende a expresar tus ideas, argumentar, exponer y debatir con seguridad frente a un grupo.',
+		surface: 'var(--surface-oratory)',
+		art: { src: oratoryArt, width: 205, height: 195 },
+	},
+];
+---
+
+<section id="talleres" class="workshops" aria-labelledby="talleres-title">
+	<div class="workshops__inner">
+		<header class="workshops__header">
+			<p class="t-eyebrow">CURSOS Y TALLERES</p>
+			<h2 id="talleres-title" class="t-h2">Cuatro formas <span>de aprender</span></h2>
+			<p class="t-lead">
+				Dos cursos de 15 clases y dos talleres de 10. Elige una actividad, combina varias o toma las cuatro en el paquete completo.
+			</p>
+		</header>
+		<ul class="workshops__grid">
+			{
+				workshops.map((w) => (
+					<li class="workshop-card" style={`--surface: ${w.surface}`}>
+						<div class="workshop-card__head">
+							<div class="workshop-card__title">
+								<p class="t-eyebrow">{w.days}</p>
+								<h3 class="t-h3">{w.title}</h3>
+							</div>
+							<div class="workshop-card__art">
+								<img
+									src={w.art.src}
+									width={w.art.width}
+									height={w.art.height}
+									style={`--w: ${w.art.width}`}
+									alt=""
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						</div>
+						<p class="t-body workshop-card__text">{w.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.workshops {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		padding: var(--section-padding) var(--page-margin);
+	}
+	.workshops__inner {
+		display: flex;
+		flex-direction: column;
+		gap: 32px;
+		max-width: var(--content-max);
+		margin-inline: auto;
+	}
+	.workshops__header {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.workshops__header h2 span {
+		display: block;
+	}
+	.workshops__header p {
+		margin: 0;
+	}
+	.workshops__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.workshop-card {
+		--slot: 96px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 24px;
+		border: 1.5px solid rgb(7 63 61 / 0.2);
+		border-radius: 20px;
+		background: var(--surface);
+	}
+	.workshop-card__head {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+	.workshop-card__title {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		gap: 16px;
+		min-width: 0;
+	}
+	.workshop-card p,
+	.workshop-card h3 {
+		margin: 0;
+	}
+	.workshop-card__art {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: var(--slot);
+		/* Slot keeps the Figma 205x195 ratio; wider exports overflow evenly around it. */
+		height: calc(var(--slot) * 195 / 205);
+	}
+	.workshop-card__art img {
+		flex: none;
+		width: calc(var(--w) / 205 * var(--slot));
+		height: auto;
+		max-width: none;
+	}
+
+	@media (min-width: 960px) {
+		.workshops__inner {
+			gap: 48px;
+		}
+		.workshops__header {
+			gap: 20px;
+		}
+		.workshops__header h2 span {
+			display: inline;
+		}
+		.workshops__header p:last-child {
+			max-width: 40rem;
+		}
+		.workshops__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 24px;
+		}
+		.workshop-card {
+			--slot: 205px;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--slot);
+			grid-template-rows: auto 1fr;
+			column-gap: 16px;
+			row-gap: 16px;
+			align-items: start;
+			padding: 32px;
+			border-radius: 28px;
+		}
+		/* Figma desktop: title and text stack on the left, illustration centered on the right. */
+		.workshop-card__head {
+			display: contents;
+		}
+		.workshop-card__title {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.workshop-card__text {
+			grid-column: 1;
+			grid-row: 2;
+			max-width: 21.25rem;
+		}
+		.workshop-card__art {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: center;
+			/* Figma: the illustration sits 12 px from the card edge, inside the 32 px padding. */
+			margin-right: -20px;
+		}
+	}
+</style>

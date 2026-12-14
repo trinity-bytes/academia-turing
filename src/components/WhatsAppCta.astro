@@ -1,0 +1,40 @@
+---
+import ContactLine from './ContactLine.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+import type { CtaLocation } from '../lib/contact';
+
+interface Props {
+	label?: string;
+	tone?: 'light' | 'dark';
+	message?: string;
+	location: CtaLocation;
+	option?: string;
+	class?: string;
+}
+
+const { label, tone = 'light', message, location, option, class: className } = Astro.props;
+---
+
+<!-- Figma "CTA + número": the WhatsApp button with the number line 8 px below. -->
+<div class:list={['wa-cta', className]}>
+	<div class="wa-cta__row">
+		<WhatsAppButton label={label} tone={tone} message={message} location={location} option={option} />
+		<slot />
+	</div>
+	<ContactLine location={location} tone={tone} />
+</div>
+
+<style>
+	.wa-cta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+	.wa-cta__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+	}
+</style>

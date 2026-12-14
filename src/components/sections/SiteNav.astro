@@ -1,0 +1,250 @@
+---
+// Top navigation (Figma 40:416 mobile, 40:636 desktop) and open mobile menu (226:7530).
+import Logo from '../../assets/brand/logo.svg';
+import MenuClosed from '../../assets/nav/menu-closed.svg';
+import MenuOpen from '../../assets/nav/menu-open.svg';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import WhatsAppCta from '../WhatsAppCta.astro';
+
+const links = [
+	{ href: '#talleres', label: 'Cursos y talleres' },
+	{ href: '#horarios', label: 'Horarios' },
+	{ href: '#docentes', label: 'Docentes' },
+	{ href: '#precios', label: 'Precios' },
+];
+---
+
+<header class="site-nav" data-site-nav>
+	<div class="site-nav__bar">
+		<a class="site-nav__brand" href="/" aria-label="Academia Turing, inicio">
+			<Logo class="site-nav__logo" aria-hidden="true" />
+		</a>
+
+		<nav class="site-nav__links" aria-label="Secciones">
+			<ul>
+				{links.map((link) => (
+					<li><a class="t-label" href={link.href}>{link.label}</a></li>
+				))}
+			</ul>
+		</nav>
+
+		<div class="site-nav__cta">
+			<WhatsAppButton size="nav" location="nav" />
+		</div>
+
+		<button
+			class="site-nav__toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="site-menu"
+			aria-label="Abrir menú"
+			data-menu-toggle
+		>
+			<MenuClosed class="site-nav__icon site-nav__icon--closed" aria-hidden="true" />
+			<MenuOpen class="site-nav__icon site-nav__icon--open" aria-hidden="true" />
+		</button>
+	</div>
+
+	<div class="site-menu" id="site-menu" hidden data-menu-panel>
+		<nav aria-label="Menú de secciones">
+			<ul class="site-menu__list">
+				{links.map((link) => (
+					<li><a class="site-menu__link t-h3" href={link.href} data-menu-link>{link.label}</a></li>
+				))}
+			</ul>
+		</nav>
+		<div class="site-menu__enrollment">
+			<p class="t-small">Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
+			<WhatsAppCta location="menu" class="site-menu__cta" />
+		</div>
+	</div>
+</header>
+
+<style>
+	.site-nav {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		background: var(--color-paper);
+		color: var(--color-ink);
+	}
+	.site-nav__bar {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 96px;
+		padding-inline: var(--page-margin);
+		background: var(--color-paper);
+	}
+	.site-nav__brand {
+		display: block;
+		flex: none;
+		color: inherit;
+	}
+	.site-nav__brand :global(.site-nav__logo) {
+		width: 232px;
+		height: auto;
+	}
+	.site-nav__links,
+	.site-nav__cta {
+		display: none;
+	}
+	.site-nav__toggle {
+		flex: none;
+		width: var(--tap-min);
+		height: var(--tap-min);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.site-nav__toggle :global(.site-nav__icon) {
+		width: 48px;
+		height: 48px;
+	}
+	.site-nav__toggle[aria-expanded='false'] :global(.site-nav__icon--open),
+	.site-nav__toggle[aria-expanded='true'] :global(.site-nav__icon--closed) {
+		display: none;
+	}
+
+	/* Open menu: fills the viewport under the bar; links on top, enrollment block pinned to the bottom. */
+	.site-menu {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding-top: 96px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--color-paper);
+	}
+	.site-menu[hidden] {
+		display: none;
+	}
+	.site-menu nav {
+		padding: 16px 24px 0;
+	}
+	.site-menu__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.site-menu__link {
+		display: flex;
+		align-items: center;
+		min-height: 64px;
+		text-decoration: none;
+		border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+	}
+	.site-menu__enrollment {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 24px 24px calc(40px + env(safe-area-inset-bottom));
+	}
+	.site-menu__enrollment :global(.wa-cta) {
+		align-items: stretch;
+		gap: 12px;
+	}
+	.site-menu__enrollment :global(.wa-cta__row) {
+		display: contents;
+	}
+
+	@media (min-width: 960px) {
+		.site-nav {
+			position: static;
+		}
+		.site-nav__bar {
+			height: 108px;
+			gap: clamp(16px, 2vw, 48px);
+			padding-inline: clamp(24px, 7.8vw, var(--page-margin));
+		}
+		.site-nav__brand :global(.site-nav__logo) {
+			width: clamp(160px, 14.5vw, 208px);
+		}
+		.site-nav__toggle,
+		.site-menu {
+			display: none !important;
+		}
+		.site-nav__links {
+			display: block;
+		}
+		.site-nav__links ul {
+			display: flex;
+			align-items: center;
+			gap: clamp(16px, 3.4vw, 48px);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+		.site-nav__links a {
+			display: inline-flex;
+			align-items: center;
+			min-height: var(--tap-min);
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		.site-nav__links a:hover {
+			text-decoration: underline;
+			text-underline-offset: 6px;
+		}
+		.site-nav__cta {
+			display: block;
+			flex: none;
+		}
+	}
+</style>
+
+<style is:global>
+	/* Sticky mobile bar: anchored sections must not hide under it. */
+	@media (max-width: 959.98px) {
+		html {
+			scroll-padding-top: 96px;
+		}
+		html.menu-open {
+			overflow: hidden;
+		}
+	}
+</style>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+	const toggle = nav?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const panel = nav?.querySelector<HTMLElement>('[data-menu-panel]');
+
+	if (nav && toggle && panel) {
+		const desktop = window.matchMedia('(min-width: 960px)');
+
+		const setOpen = (open: boolean, restoreFocus = false) => {
+			toggle.setAttribute('aria-expanded', String(open));
+			toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+			panel.hidden = !open;
+			document.documentElement.classList.toggle('menu-open', open);
+			if (!open && restoreFocus) toggle.focus({ preventScroll: true });
+		};
+
+		toggle.addEventListener('click', () => {
+			setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+		});
+
+		panel.addEventListener('click', (event) => {
+			if ((event.target as Element).closest('a')) setOpen(false, true);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				setOpen(false, true);
+			}
+		});
+
+		desktop.addEventListener('change', (event) => {
+			if (event.matches) setOpen(false);
+		});
+	}
+</script>
