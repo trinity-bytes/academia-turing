@@ -47,6 +47,10 @@ expect((html.match(/<h1[\s>]/g) ?? []).length === 1, `expected exactly one h1, f
 expect(html.includes(`<link rel="canonical" href="${SITE}">`), 'missing canonical link to the site root');
 expect(/<title>[^<]{20,65}<\/title>/.test(html), 'title should be 20-65 characters');
 expect((meta('description') ?? '').length >= 70, 'meta description should be at least 70 characters');
+// Local search term: Peruvian parents search "vacaciones útiles".
+expect(/<title>[^<]*Vacaciones útiles[^<]*<\/title>/i.test(html), 'title should include "Vacaciones útiles"');
+expect(/vacaciones útiles/i.test(meta('description') ?? ''), 'meta description should include "vacaciones útiles"');
+expect(/class="[^"]*hero__eyebrow[^"]*"[^>]*>[^<]*VACACIONES ÚTILES/.test(html), 'hero eyebrow should include "VACACIONES ÚTILES"');
 for (const key of ['og:title', 'og:description', 'og:url', 'og:locale', 'og:image', 'twitter:card']) {
 	expect(Boolean(meta(key)), `missing ${key}`);
 }
