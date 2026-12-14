@@ -1,7 +1,7 @@
 # Landing in Astro
 
 Objective: build the approved Figma landing (v1 plus adjustments, latest version `2432659916408478544`) as a static Astro site with strong SEO, deployed on Cloudflare at `turing.jahattrinidad.com`.
-Branch: `feature/landing-astro` (git-flow: `main` production, `develop` integration, tags `v*`). Delivery strategy: `ask-on-risk`. Test runner: `astro check` + `astro build`, plus a Node script that asserts the built HTML (links, meta, JSON-LD).
+Branch: `feature/landing-astro`, merged and deleted; released as `v1.0.0` and `v1.0.1` (git-flow: `main` production, `develop` integration, tags `v*`). Every push to `main` deploys through Cloudflare Workers Builds (L15, L17). Delivery strategy: `ask-on-risk`. Test runner: `astro check` + `astro build`, plus a Node script that asserts the built HTML (links, meta, JSON-LD).
 
 ## Specs
 
@@ -30,7 +30,7 @@ S8 — Measurement. "dale a umami". Umami tracker loaded only when `PUBLIC_UMAMI
 | T3 | S3 | inline | done | Shared `WhatsAppButton`, `ContactLine`, `WhatsAppCta`, `src/lib/contact.ts`; `scripts/check-dist.mjs` RED (L8), GREEN (L10) |
 | T4 | S4 | inline | done | Head tags, JSON-LD, robots, sitemap, share image (L9); favicons (L10) |
 | T5 | S5 | inline | done | Lighthouse mobile 98/100/100/100 (L11) |
-| T6 | S6 | inline, needs user auth | done | v1.0.0 live at https://turing.jahattrinidad.com (L14) |
+| T6 | S6 | inline, needs user auth | done | v1.0.0 live at https://turing.jahattrinidad.com (L14); automatic deploy from `main` verified with v1.0.1 (L17) |
 | T7 | S7 | inline | blocked | Post-deadline copy decision |
 | T8 | S8 | inline | done | Tracker in `Base.astro` behind env vars (L9); events come from the shared CTA components |
 
@@ -52,3 +52,7 @@ S8 — Measurement. "dale a umami". Umami tracker loaded only when `PUBLIC_UMAMI
 - L14 (2026-12-13) Release `v1.0.0` finished into `main` and `develop`. User logged in with `cf auth login` (left the two sensitive token scopes off). `npm run deploy` from `main` (tag v1.0.0): tests PASS, 27 assets uploaded, Worker `academia-turing` version `acd96504-9b38-4a7e-bdf8-46d08794832e`, custom domain `turing.jahattrinidad.com`. Live checks: home 200 and byte-identical to `dist/index.html`; robots.txt, sitemap.xml, og.png, favicon.svg, apple-touch-icon.png 200; http redirects 301 to https; `wa.me/51986728682` responds. Pending by the user: test the WhatsApp and phone links on a phone (spec), `cf auth logout` if the broad login is not kept, Umami website ID, push to GitHub. Open: T7 post-deadline copy.
 - L15 (2026-12-13) User: "conectate al browser y encargate tu". Workers Builds connected in the Cloudflare dashboard for Worker `academia-turing`: repo `trinity-bytes/academia-turing`, production branch `main`, build `npm test`, deploy `npx cf deploy ./dist`, preview builds off (only `main` publishes, per git-flow), new dedicated token `academia-turing build token` (user approved instead of reusing another project's token), build variable `NODE_VERSION=26.12.1` (astro needs node >=22.23.4; cf accepts ^22.23/^24.22/^26.12). The dashboard has no manual build trigger: the first automatic build runs on the next push to `main`, not yet observed. CodeGraph index rebuilt (26 files, 209 nodes).
 - L16 (2026-12-13) User approved release `1.0.1` ("si") to exercise the first Workers Builds run: docs and `.gitignore` only, no site change.
+- L17 (2026-12-13) Release `v1.0.1` pushed (main 47ed6f6, tag v1.0.1). First Workers Builds run triggered by the push: Ready in 40s, active version `8afd9bd9`. Live home 200 and byte-identical to the local build; robots, sitemap, og.png 200. Automatic deploy from `main` verified.
+- L18 (2026-12-13) User closed the session: "cerramos sesion aqui. no olvides registrar todo". State at close: site live (Worker version `8afd9bd9`, v1.0.1); `main`, `develop`, tags `v1.0.0` and `v1.0.1` on GitHub. Next steps, in order: (1) user tests the WhatsApp and phone links on a phone (S6 acceptance); (2) user may run `npx cf auth logout` on this machine (broad local login, not used by Workers Builds); (3) Umami website ID, then add `PUBLIC_UMAMI_SRC` and `PUBLIC_UMAMI_WEBSITE_ID` as build variables in Cloudflare and push to `main`; (4) T7 post-deadline copy (enrollment closes 2027-01-08); (5) decide whether to version the untracked `openspec/`, `campaign/` and other `odd/tasks/*.md`; (6) open items: `campaign/spot-radial.md` still has the `[NÚMERO]` placeholder, teacher photos, FAQ answers from the academy. New work starts as `feature/*` from `develop`.
+- L19 (2026-12-13) User approved versioning `openspec/` and the three other ODD plans (`landing-conversion`, `landing-pricing-ladder`, `landing-visual-system`) on `develop`; `campaign/` stays untracked until the radio spot number is filled in.
+- L20 (2026-12-13) User: "un fix rapido... el card de oratoria tenga sus items alineados automaticamente al centro" then "lo de los dias si que se quede arriba". Hotfix `1.0.2`: on desktop the days label stays at the top and title plus text center in a stretched card; checked with Playwright at 1280/1100/390 px, `npm test` PASS. Merged into `main` and `develop`, tag `v1.0.2`.

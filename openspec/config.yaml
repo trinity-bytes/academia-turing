@@ -1,0 +1,15 @@
+schema: spec-driven
+
+context: |
+  Academia Turing is a summer 2027 campaign in Desaguadero, Puno, Peru.
+  Address parents first and students second. Use Spanish for public copy.
+  The brand manual is approved; the landing is a Figma draft, not a live site.
+  See openspec/README.md for design references and unresolved enrollment details.
+
+rules:
+  proposal:
+    - Distinguish proposed changes from approved decisions and unresolved facts.
+  design:
+    - For landing changes, describe the impact on mobile and desktop and link the relevant Figma frames.
+  specs:
+    - Do not turn unconfirmed prices, time slots or WhatsApp details into requirements.
