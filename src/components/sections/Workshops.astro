@@ -56,7 +56,7 @@ const workshops = [
 					<li class="workshop-card" style={`--surface: ${w.surface}`}>
 						<div class="workshop-card__head">
 							<div class="workshop-card__title">
-								<p class="t-eyebrow">{w.days}</p>
+								<p class="t-eyebrow workshop-card__days">{w.days}</p>
 								<h3 class="t-h3">{w.title}</h3>
 							</div>
 							<div class="workshop-card__art">
@@ -174,9 +174,11 @@ const workshops = [
 			--slot: 205px;
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) var(--slot);
-			grid-template-rows: auto 1fr;
+			/* Days stay at the top; title and text sit centered in the space left when the
+			   card stretches to the tallest card in its row. */
+			grid-template-rows: auto 1fr auto auto 1fr;
 			column-gap: 16px;
-			row-gap: 16px;
+			row-gap: 0;
 			align-items: start;
 			padding: 32px;
 			border-radius: 28px;
@@ -186,17 +188,26 @@ const workshops = [
 			display: contents;
 		}
 		.workshop-card__title {
+			display: contents;
+		}
+		.workshop-card .workshop-card__days {
 			grid-column: 1;
 			grid-row: 1;
+			margin-bottom: 16px;
 		}
-		.workshop-card__text {
+		.workshop-card h3 {
 			grid-column: 1;
-			grid-row: 2;
+			grid-row: 3;
+		}
+		.workshop-card .workshop-card__text {
+			grid-column: 1;
+			grid-row: 4;
 			max-width: 21.25rem;
+			margin-top: 16px;
 		}
 		.workshop-card__art {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			grid-row: 1 / -1;
 			align-self: center;
 			/* Figma: the illustration sits 12 px from the card edge, inside the 32 px padding. */
 			margin-right: -20px;
