@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # Local code index
 .codegraph/
+
+# Cloudflare CLI build output
+.cloudflare/
