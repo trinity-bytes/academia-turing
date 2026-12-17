@@ -1,7 +1,6 @@
 ---
 import WhatsAppCta from '../WhatsAppCta.astro';
-import alpacaMobile from '../../assets/hero/alpaca-mobile.svg?url';
-import alpacaDesktop from '../../assets/hero/alpaca-desktop.svg?url';
+import alpacaUrl from '../../assets/hero/alpaca.svg?url';
 ---
 
 <section id="inicio" class="hero" aria-labelledby="hero-title">
@@ -29,11 +28,11 @@ import alpacaDesktop from '../../assets/hero/alpaca-desktop.svg?url';
 			</div>
 		</div>
 		<picture class="hero__art">
-			<source media="(min-width: 960px)" srcset={alpacaDesktop} width="600" height="626" />
 			<img
-				src={alpacaMobile}
-				width="390"
-				height="333"
+				class="hero__img"
+				src={alpacaUrl}
+				width="600"
+				height="626"
 				alt="Alpaca con gafas rojas y un lápiz detrás de la oreja, rodeada de un cubo, un control de videojuegos y globos de conversación."
 				fetchpriority="high"
 				decoding="async"
