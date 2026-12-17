@@ -31,3 +31,10 @@ pnpm-debug.log*
 
 # Cloudflare CLI build output
 .cloudflare/
+
+# Local campaign media (photos, audio, video renders)
+campaign/**/*.png
+campaign/**/*.jpg
+campaign/**/*.wav
+campaign/**/*.mp4
+campaign/videojuegos-ad/index.html
