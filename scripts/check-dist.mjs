@@ -51,6 +51,13 @@ expect((meta('description') ?? '').length >= 70, 'meta description should be at 
 expect(/<title>[^<]*Vacaciones útiles[^<]*<\/title>/i.test(html), 'title should include "Vacaciones útiles"');
 expect(/vacaciones útiles/i.test(meta('description') ?? ''), 'meta description should include "vacaciones útiles"');
 expect(/class="[^"]*hero__eyebrow[^"]*"[^>]*>[^<]*VACACIONES ÚTILES/.test(html), 'hero eyebrow should include "VACACIONES ÚTILES"');
+// The hero shows the animated mascot on every viewport, and it respects reduced motion.
+const heroArt = html.match(/<img\b[^>]*class="hero__img"[^>]*>/)?.[0] ?? '';
+const heroSrc = attr(heroArt, 'src') ?? '';
+const heroSvg = heroSrc.endsWith('.svg') && existsSync(dist(heroSrc.slice(1))) ? readFileSync(dist(heroSrc.slice(1)), 'utf8') : '';
+expect(/@keyframes/.test(heroSvg), 'hero alpaca should be the animated SVG');
+expect(/prefers-reduced-motion: no-preference/.test(heroSvg), 'hero alpaca animation should respect reduced motion');
+expect(!/<source\b/.test(html.match(/<picture class="hero__art"[\s\S]*?<\/picture>/)?.[0] ?? ''), 'hero should use one animated image on every viewport');
 for (const key of ['og:title', 'og:description', 'og:url', 'og:locale', 'og:image', 'twitter:card']) {
 	expect(Boolean(meta(key)), `missing ${key}`);
 }
