@@ -21,7 +21,7 @@ const { label, tone = 'light', message, location, option, class: className } = A
 		<WhatsAppButton label={label} tone={tone} message={message} location={location} option={option} />
 		<slot />
 	</div>
-	<ContactLine location={location} tone={tone} />
+	<ContactLine tone={tone} />
 </div>
 
 <style>

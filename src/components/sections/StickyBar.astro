@@ -42,5 +42,9 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 		body {
 			padding-bottom: calc(73px + env(safe-area-inset-bottom));
 		}
+		/* Focused links and anchored sections stay clear of the bar. */
+		html {
+			scroll-padding-bottom: calc(73px + env(safe-area-inset-bottom));
+		}
 	}
 </style>

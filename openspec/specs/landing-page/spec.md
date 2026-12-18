@@ -90,16 +90,30 @@ with a reference map and the address in readable text.
 The primary enrollment action SHALL direct families to WhatsApp for an inquiry.
 Both layouts SHALL display “Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.” next to the WhatsApp action.
 
-The official number SHALL be +51 986 728 682 for both WhatsApp and phone calls, shown as “WhatsApp y llamadas: +51 986 728 682” next to every WhatsApp action.
+The official number SHALL be +51 986 728 682 for WhatsApp only, shown as plain text “WhatsApp: +51 986 728 682” next to every primary WhatsApp action.
+The site SHALL NOT offer phone calls: no `tel:` links and no mention of calls.
+
+Each WhatsApp action SHALL prefill a message that matches its context:
+- Hero, menu, mobile bar, desktop nav and footer: “Hola, quiero información sobre los cursos y talleres de verano.”
+- Pricing (one action for every tier): “Hola, ¿me ayudan a elegir una actividad o un paquete para el verano?”
+- Each activity card: “Hola, quiero información sobre <actividad>. ¿Hay vacantes para la edad de mi hijo o hija?”
+- Schedule note: “Hola, quiero confirmar el horario para la edad de mi hijo o hija.”
+- Enrollment: “Hola, quiero inscribir a mi hijo o hija en verano. Su edad: … Le interesa: …”
+
+A WhatsApp action SHALL stay reachable while scrolling: the mobile bottom bar below 960 px, and the sticky top navigation from 960 px.
 
 #### Scenario: Checking the live handoff
 - **WHEN** a visitor activates the enrollment action
 - **THEN** the conversation opens with +51 986 728 682 (`https://wa.me/51986728682`)
 - **AND** that same number is visible as text next to the enrollment action for screenshots
 
-#### Scenario: Calling the academy
-- **WHEN** a visitor on a phone taps the number in “WhatsApp y llamadas: +51 986 728 682”
-- **THEN** the phone dialer opens with +51 986 728 682 (`tel:+51986728682`)
+#### Scenario: Asking about one activity
+- **WHEN** a parent taps “Consultar Inglés” on the Inglés card
+- **THEN** WhatsApp opens with a draft that names Inglés, and the click is recorded with location `course` and option `ingles`
+
+#### Scenario: Asking from pricing
+- **WHEN** a parent who compared single activities taps the pricing action
+- **THEN** the draft asks for help choosing an activity or a package, without assuming the full package
 
 ### Requirement: Voice and address
 Public copy SHALL address parents with “tú” and SHALL refer to children inclusively (“tus hijos”, “tu hijo o hija”, “cada estudiante”).

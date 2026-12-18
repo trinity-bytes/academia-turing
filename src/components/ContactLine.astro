@@ -1,22 +1,18 @@
 ---
-import { PHONE_DISPLAY, TEL_HREF, type CtaLocation } from '../lib/contact';
+import { PHONE_DISPLAY } from '../lib/contact';
 
 interface Props {
-	location: CtaLocation;
 	/** light sections use ink text; dark sections use paper text. */
 	tone?: 'light' | 'dark';
 	class?: string;
 }
 
-const { location, tone = 'light', class: className } = Astro.props;
+const { tone = 'light', class: className } = Astro.props;
 ---
 
+<!-- Plain text so parents can copy or screenshot the number; the site offers no phone calls. -->
 <p class:list={['contact-line', 't-small', `contact-line--${tone}`, className]}>
-	WhatsApp y llamadas: <a
-		href={TEL_HREF}
-		data-umami-event="call-click"
-		data-umami-event-location={location}>{PHONE_DISPLAY}</a
-	>
+	WhatsApp: <span class="contact-line__number">{PHONE_DISPLAY}</span>
 </p>
 
 <style>
@@ -26,12 +22,8 @@ const { location, tone = 'light', class: className } = Astro.props;
 	.contact-line--dark {
 		color: var(--color-paper);
 	}
-	.contact-line a {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 3px;
-		/* Extends the tap area to 48 px without changing the line height. */
-		padding-block: 14px;
-		margin-block: -14px;
+	.contact-line__number {
+		white-space: nowrap;
+		user-select: all;
 	}
 </style>

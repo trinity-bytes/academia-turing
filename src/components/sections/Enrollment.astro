@@ -1,5 +1,6 @@
 ---
 import WhatsAppCta from '../WhatsAppCta.astro';
+import { WHATSAPP_MESSAGES } from '../../lib/contact';
 import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
 ---
 
@@ -19,7 +20,7 @@ import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
 					<span class="enrollment__deadline-end">o hasta agotar vacantes.</span>
 				</p>
 				<div class="enrollment__action">
-					<WhatsAppCta location="enrollment" option="matricula" />
+					<WhatsAppCta location="enrollment" message={WHATSAPP_MESSAGES.enrollment} />
 					<div class="enrollment__alpaca" aria-hidden="true">
 						<img src={alpacaUrl} width="268" height="255" alt="" loading="lazy" decoding="async" />
 					</div>

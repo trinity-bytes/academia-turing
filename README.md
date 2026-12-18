@@ -27,4 +27,4 @@ The official number takes WhatsApp messages and phone calls. It is defined once 
 | `PUBLIC_UMAMI_SRC` | `https://cloud.umami.is/script.js` |
 | `PUBLIC_UMAMI_WEBSITE_ID` | The website ID from the Umami dashboard |
 
-The tracker is limited to `turing.jahattrinidad.com`, so local builds and previews do not send data. Clicks are recorded as `whatsapp-click` and `call-click` events with the CTA `location` (and the pricing `option`).
+The tracker is limited to `turing.jahattrinidad.com`, so local builds and previews do not send data. Clicks are recorded as `whatsapp-click` events with the CTA `location` (nav, hero, course, schedules, pricing, enrollment, menu, sticky, footer) and, on activity cards, the activity `option`. The site offers no phone calls.
