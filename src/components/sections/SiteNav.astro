@@ -75,7 +75,8 @@ const links = [
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: 96px;
+		/* Compact on mobile: the bar stays on screen the whole scroll. */
+		height: 64px;
 		padding-inline: var(--page-margin);
 		background: var(--color-paper);
 	}
@@ -85,7 +86,7 @@ const links = [
 		color: inherit;
 	}
 	.site-nav__brand :global(.site-nav__logo) {
-		width: 232px;
+		width: 156px;
 		height: auto;
 	}
 	.site-nav__links,
@@ -120,7 +121,7 @@ const links = [
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		padding-top: 96px;
+		padding-top: 64px;
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		background: var(--color-paper);
@@ -215,7 +216,7 @@ const links = [
 <style is:global>
 	/* Sticky bar: anchored sections and focused controls must not hide under it. */
 	html {
-		scroll-padding-top: 96px;
+		scroll-padding-top: 64px;
 	}
 	@media (min-width: 960px) {
 		html {
