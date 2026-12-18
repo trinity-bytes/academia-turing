@@ -1,5 +1,6 @@
 ---
 import WhatsAppCta from '../WhatsAppCta.astro';
+import { WHATSAPP_MESSAGES } from '../../lib/contact';
 
 // Prices come from openspec/specs/summer-program/spec.md. "S/" is followed by a
 // non-breaking space so a price never splits across lines.
@@ -177,8 +178,7 @@ const urgency = 'Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de e
 				class="closing__cta"
 				tone="dark"
 				location="pricing"
-				option="paquete-completo"
-				message="Hola, quiero información sobre el paquete completo."
+				message={WHATSAPP_MESSAGES.pricing}
 			/>
 		</div>
 	</div>

@@ -11,6 +11,7 @@ const links = [
 	{ href: '#horarios', label: 'Horarios' },
 	{ href: '#docentes', label: 'Docentes' },
 	{ href: '#precios', label: 'Precios' },
+	{ href: '#ubicacion', label: 'Ubicación' },
 ];
 ---
 
@@ -29,7 +30,7 @@ const links = [
 		</nav>
 
 		<div class="site-nav__cta">
-			<WhatsAppButton size="nav" location="nav" />
+			<WhatsAppButton size="nav" location="nav" shortLabel="WhatsApp" />
 		</div>
 
 		<button
@@ -157,8 +158,9 @@ const links = [
 	}
 
 	@media (min-width: 960px) {
+		/* Stays on top so the WhatsApp CTA is always one click away (no bottom bar on desktop). */
 		.site-nav {
-			position: static;
+			border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
 		}
 		.site-nav__bar {
 			height: 108px;
@@ -199,14 +201,28 @@ const links = [
 			flex: none;
 		}
 	}
+	/* Five links and the CTA fit from 960 px only with tighter spacing (the CTA also shortens its label). */
+	@media (min-width: 960px) and (max-width: 1279.98px) {
+		.site-nav__bar {
+			padding-inline: 32px;
+		}
+		.site-nav__links ul {
+			gap: 20px;
+		}
+	}
 </style>
 
 <style is:global>
-	/* Sticky mobile bar: anchored sections must not hide under it. */
-	@media (max-width: 959.98px) {
+	/* Sticky bar: anchored sections and focused controls must not hide under it. */
+	html {
+		scroll-padding-top: 96px;
+	}
+	@media (min-width: 960px) {
 		html {
-			scroll-padding-top: 96px;
+			scroll-padding-top: 108px;
 		}
+	}
+	@media (max-width: 959.98px) {
 		html.menu-open {
 			overflow: hidden;
 		}
@@ -221,12 +237,20 @@ const links = [
 	if (nav && toggle && panel) {
 		const desktop = window.matchMedia('(min-width: 960px)');
 
+		// Everything the open menu covers: page content, footer and the mobile bottom bar.
+		const covered = () =>
+			[...document.body.children].filter(
+				(el): el is HTMLElement => el instanceof HTMLElement && el !== nav && el.tagName !== 'SCRIPT',
+			);
+
 		const setOpen = (open: boolean, restoreFocus = false) => {
 			toggle.setAttribute('aria-expanded', String(open));
 			toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
 			panel.hidden = !open;
 			document.documentElement.classList.toggle('menu-open', open);
-			if (!open && restoreFocus) toggle.focus({ preventScroll: true });
+			for (const el of covered()) el.inert = open;
+			if (open) panel.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+			else if (restoreFocus) toggle.focus({ preventScroll: true });
 		};
 
 		toggle.addEventListener('click', () => {
@@ -234,7 +258,8 @@ const links = [
 		});
 
 		panel.addEventListener('click', (event) => {
-			if ((event.target as Element).closest('a')) setOpen(false, true);
+			// Section links keep the browser's focus move to the target; only close the menu.
+			if ((event.target as Element).closest('a')) setOpen(false);
 		});
 
 		document.addEventListener('keydown', (event) => {

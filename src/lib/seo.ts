@@ -1,7 +1,6 @@
-import { PHONE_E164 } from './contact';
-
 export const SITE_NAME = 'Academia Turing';
-export const SITE_URL = 'https://turing.jahattrinidad.com/';
+/** From `site` in astro.config.mjs, so canonical and JSON-LD URLs cannot drift. */
+export const SITE_URL = new URL('/', import.meta.env.SITE ?? 'https://turing.jahattrinidad.com').href;
 
 const PROGRAM_START = '2027-01-11';
 const PROGRAM_END = '2027-02-12';
@@ -24,18 +23,21 @@ const CAMPUS = {
 /** Activities and fees from openspec/specs/summer-program/spec.md and the landing copy. */
 const ACTIVITIES = [
 	{
+		slug: 'matematica',
 		name: 'Matemática',
 		description: 'Usa la lógica y el pensamiento crítico para comparar soluciones a problemas de la vida diaria.',
 		price: 120,
 		classes: 15,
 	},
 	{
+		slug: 'ingles',
 		name: 'Inglés',
 		description: 'Empieza desde cero o refuerza lo que sabes, hasta conversar en inglés con confianza.',
 		price: 120,
 		classes: 15,
 	},
 	{
+		slug: 'videojuegos',
 		name: 'Creación de videojuegos con inteligencia artificial',
 		description:
 			'Convierte tus ideas en un videojuego. Aprende a usar herramientas de IA de última generación y técnicas actuales de diseño.',
@@ -43,6 +45,7 @@ const ACTIVITIES = [
 		classes: 10,
 	},
 	{
+		slug: 'oratoria',
 		name: 'Oratoria',
 		description: 'Aprende a expresar tus ideas, argumentar, exponer y debatir con seguridad frente a un grupo.',
 		price: 110,
@@ -57,7 +60,6 @@ export function structuredData() {
 		'@id': `${SITE_URL}#academia`,
 		name: SITE_NAME,
 		url: SITE_URL,
-		telephone: PHONE_E164,
 		address: ADDRESS,
 		location: CAMPUS,
 		areaServed: 'Desaguadero, Puno',
@@ -73,7 +75,7 @@ export function structuredData() {
 			category: 'Paid',
 			price: activity.price,
 			priceCurrency: 'PEN',
-			url: SITE_URL,
+			url: `${SITE_URL}#${activity.slug}`,
 		},
 		hasCourseInstance: {
 			'@type': 'CourseInstance',
