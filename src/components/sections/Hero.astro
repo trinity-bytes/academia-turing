@@ -17,11 +17,13 @@ import alpacaUrl from '../../assets/hero/alpaca.svg?url';
 			</div>
 			<div class="hero__facts-cta">
 				<p class="t-body-bold hero__facts">
+					<span>Matemática, Inglés, Videojuegos con IA y Oratoria</span>
 					<span>8 a 17 años · 11 ene – 12 feb</span>
-					<span>Av. Ilo 510, Desaguadero, Puno</span>
+					<span><a class="hero__address" href="#ubicacion">Av. Ilo 510, Desaguadero, Puno</a></span>
 					<span>Cursos S/ 120 · Talleres S/ 110</span>
 				</p>
 				<p class="t-label hero__promo">Promociones por más cursos: ahorra hasta S/ 140</p>
+				<p class="t-small hero__deadline">Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
 				<WhatsAppCta location="hero">
 					<a class="t-label hero__more" href="#talleres">Ver cursos y talleres&nbsp; <span aria-hidden="true">↓</span></a>
 				</WhatsAppCta>
@@ -86,6 +88,15 @@ import alpacaUrl from '../../assets/hero/alpaca.svg?url';
 		padding: 8px 16px;
 		border-radius: 16px;
 		background: var(--color-mint);
+	}
+	.hero__address {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	.hero__deadline {
+		margin: 0 0 -8px;
 	}
 	.hero__more {
 		display: none;

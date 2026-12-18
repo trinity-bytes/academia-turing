@@ -23,21 +23,55 @@ for (const a of waLinks) {
 	expect(attr(a, 'data-umami-event') === 'whatsapp-click', `WhatsApp link without the Umami event: ${a}`);
 	expect(Boolean(attr(a, 'data-umami-event-location')), `WhatsApp link without a location: ${a}`);
 }
-const pricingLinks = waLinks.filter((a) => attr(a, 'data-umami-event-location') === 'pricing');
-expect(pricingLinks.length >= 1, 'expected a pricing WhatsApp link');
+const byLocation = (location) => waLinks.filter((a) => attr(a, 'data-umami-event-location') === location);
+const draft = (a) => new URL(attr(a, 'href').replaceAll('&amp;', '&')).searchParams.get('text') ?? '';
+const defaultDraft = 'Hola, quiero información sobre los cursos y talleres de verano.';
+
+// The pricing CTA serves every tier: its draft must not assume the full package.
+const pricingLinks = byLocation('pricing');
+expect(pricingLinks.length === 1, `expected one pricing WhatsApp link, found ${pricingLinks.length}`);
 for (const a of pricingLinks) {
-	expect(Boolean(attr(a, 'data-umami-event-option')), `pricing link without an option: ${a}`);
+	expect(!/paquete completo/i.test(draft(a)), `pricing draft assumes the full package: ${draft(a)}`);
+	expect(!attr(a, 'data-umami-event-option'), `pricing link should not record a package option: ${a}`);
 }
 
-// S3: phone links next to every WhatsApp CTA.
-const telLinks = anchors.filter((a) => attr(a, 'href') === 'tel:+51986728682');
-expect(telLinks.length >= 3, `expected a phone link in hero, pricing and enrollment, found ${telLinks.length}`);
-for (const a of telLinks) {
-	expect(attr(a, 'data-umami-event') === 'call-click', `phone link without the Umami event: ${a}`);
+// Each activity card has its own WhatsApp link that names the activity.
+const courseLinks = byLocation('course');
+const courses = { matematica: 'Matemática', ingles: 'Inglés', videojuegos: 'Videojuegos con IA', oratoria: 'Oratoria' };
+expect(courseLinks.length === 4, `expected four activity WhatsApp links, found ${courseLinks.length}`);
+for (const [slug, name] of Object.entries(courses)) {
+	const link = courseLinks.find((a) => attr(a, 'data-umami-event-option') === slug);
+	expect(Boolean(link), `missing WhatsApp link for ${slug}`);
+	if (link) expect(draft(link).includes(name), `${slug} draft should name "${name}": ${draft(link)}`);
+	expect(new RegExp(`<li[^>]*id="${slug}"`).test(html), `activity card #${slug} missing`);
 }
-const lineCount = html.match(/WhatsApp y llamadas: <a/g)?.length ?? 0;
-expect(lineCount === telLinks.length, `every phone link should sit in a "WhatsApp y llamadas:" line (${lineCount} lines, ${telLinks.length} links)`);
-expect(!/WhatsApp: \+51/.test(html), 'old "WhatsApp: +51" text still present');
+
+// The schedule note links to WhatsApp to confirm the time.
+expect(byLocation('schedules').length === 1, 'expected a WhatsApp link in the schedule note');
+// The enrollment draft asks for the age and interest the copy requests.
+for (const a of byLocation('enrollment')) {
+	expect(/edad/i.test(draft(a)) && /interesa/i.test(draft(a)), `enrollment draft should ask for age and interest: ${draft(a)}`);
+}
+// The footer offers WhatsApp too.
+expect(byLocation('footer').length === 1, 'expected a WhatsApp link in the footer');
+expect(waLinks.filter((a) => draft(a) === defaultDraft).length >= 1, 'expected the default draft on generic CTAs');
+
+// No phone calls anywhere: no tel: links, no call events, no "llamadas" copy.
+expect(!anchors.some((a) => attr(a, 'href')?.startsWith('tel:')), 'phone (tel:) links must not ship');
+expect(!html.includes('call-click'), 'call-click events must not ship');
+expect(!/llamad/i.test(html), 'the page must not mention phone calls');
+const text = html.replace(/<[^>]+>/g, '');
+const lineCount = text.match(/WhatsApp: \+51 986 728 682/g)?.length ?? 0;
+expect(lineCount >= 3, `expected the number as text next to hero, pricing and enrollment CTAs, found ${lineCount}`);
+
+// Navigation: every in-page link resolves, and the menu reaches the location.
+const hashLinks = [...new Set(anchors.map((a) => attr(a, 'href')).filter((h) => h?.startsWith('#') && h.length > 1))];
+for (const hash of hashLinks) {
+	expect(new RegExp(`\\sid="${hash.slice(1)}"`).test(html), `in-page link ${hash} has no target`);
+}
+expect(/<nav class="site-nav__links"[\s\S]*?href="#ubicacion"/.test(html), 'desktop nav should link to #ubicacion');
+expect(/class="[^"]*hero__address[^"]*"[^>]*href="#ubicacion"|href="#ubicacion"[^>]*class="[^"]*hero__address/.test(html), 'hero address should link to #ubicacion');
+expect(/class="[^"]*hero__deadline[^"]*"[^>]*>Inscripciones hasta el 8 de enero de 2027/.test(html), 'hero should show the enrollment deadline');
 
 // S4: SEO basics.
 const SITE = 'https://turing.jahattrinidad.com/';
@@ -71,9 +105,14 @@ expect(Boolean(ldMatch), 'missing JSON-LD');
 if (ldMatch) {
 	const graph = JSON.parse(ldMatch[1])['@graph'] ?? [];
 	const org = graph.find((node) => node['@type'] === 'EducationalOrganization');
-	expect(org?.telephone === '+51986728682', 'JSON-LD organization should carry the phone');
+	expect(!('telephone' in (org ?? {})), 'JSON-LD organization should not advertise a phone for calls');
 	expect(org?.address?.streetAddress === 'Av. Ilo 510', 'JSON-LD organization should carry the address');
-	expect(graph.filter((node) => node['@type'] === 'Course').length === 4, 'JSON-LD should list four courses');
+	const courseNodes = graph.filter((node) => node['@type'] === 'Course');
+	expect(courseNodes.length === 4, 'JSON-LD should list four courses');
+	for (const node of courseNodes) {
+		const hash = new URL(node.offers?.url ?? SITE).hash;
+		expect(hash.length > 1 && new RegExp(`\\sid="${hash.slice(1)}"`).test(html), `course offer should point to its card: ${node.offers?.url}`);
+	}
 }
 expect(existsSync(dist('robots.txt')) && readFileSync(dist('robots.txt'), 'utf8').includes(`Sitemap: ${SITE}sitemap.xml`), 'robots.txt should point to the sitemap');
 expect(existsSync(dist('sitemap.xml')) && readFileSync(dist('sitemap.xml'), 'utf8').includes(`<loc>${SITE}</loc>`), 'sitemap.xml should list the home page');

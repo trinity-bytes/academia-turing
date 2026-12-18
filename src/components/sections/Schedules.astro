@@ -1,4 +1,6 @@
 ---
+import WhatsAppTextLink from '../WhatsAppTextLink.astro';
+import { WHATSAPP_MESSAGES } from '../../lib/contact';
 import Alpaca from '../../assets/schedules/alpaca-clock.svg';
 import Backdrop from '../../assets/schedules/clock-backdrop.svg';
 
@@ -41,7 +43,7 @@ const groups: Group[] = [
 		<header class="head">
 			<p class="t-eyebrow eyebrow">HORARIOS</p>
 			<h2 id="horarios-title" class="t-h2">Clases por la tarde</h2>
-			<p class="t-lead">Todas las clases son por la tarde (p. m.) y duran 1 hora pedagógica (50 minutos).</p>
+			<p class="t-lead">Todas las clases son por la tarde (p. m.) y duran 1 hora pedagógica (50 minutos). Horario propuesto, sujeto a confirmación.</p>
 		</header>
 
 		<div class="groups">
@@ -79,7 +81,15 @@ const groups: Group[] = [
 			}
 		</div>
 
-		<p class="note t-small">Solo se unirán grupos si hay muy pocos inscritos. El horario se confirmará por WhatsApp.</p>
+		<div class="note t-small">
+			<p>Solo se unirán grupos si hay muy pocos inscritos. El horario se confirmará por WhatsApp.</p>
+			<WhatsAppTextLink
+				class="note__cta"
+				label="Confirmar horario"
+				message={WHATSAPP_MESSAGES.schedules}
+				location="schedules"
+			/>
+		</div>
 
 		<div class="art" aria-hidden="true">
 			<div class="backdrop"><Backdrop /></div>
@@ -165,9 +175,16 @@ const groups: Group[] = [
 
 	/* Mobile: the note sits left of the illustration, which hugs the bottom-right corner. */
 	.note {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
 		color: var(--color-mint);
 		max-width: 202px;
 		min-height: 136px;
+	}
+	.note p {
+		margin: 0;
 	}
 
 	.art {

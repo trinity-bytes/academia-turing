@@ -1,0 +1,53 @@
+---
+// Quiet WhatsApp action for places where a full button would compete with the main CTAs.
+import WhatsAppIcon from '../assets/icons/whatsapp.svg';
+import { whatsappHref, type CtaLocation } from '../lib/contact';
+
+interface Props {
+	label: string;
+	message?: string;
+	location: CtaLocation;
+	/** Recorded with the click, e.g. the activity slug. */
+	option?: string;
+	class?: string;
+}
+
+const { label, message, location, option, class: className } = Astro.props;
+---
+
+<a
+	class:list={['wa-link', 't-label', className]}
+	href={whatsappHref(message)}
+	target="_blank"
+	rel="noopener"
+	data-umami-event="whatsapp-click"
+	data-umami-event-location={location}
+	data-umami-event-option={option}
+>
+	<WhatsAppIcon class="wa-link__icon" width={18} height={18} aria-hidden="true" />
+	<span class="wa-link__label">{label}</span>
+</a>
+
+<style>
+	.wa-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: var(--tap-min);
+		color: inherit;
+		text-decoration: none;
+	}
+	.wa-link__label {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+	@media (hover: hover) {
+		.wa-link:hover .wa-link__label {
+			text-decoration-thickness: 2px;
+		}
+	}
+	.wa-link__icon {
+		flex: none;
+	}
+</style>

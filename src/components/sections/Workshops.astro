@@ -1,4 +1,6 @@
 ---
+import WhatsAppTextLink from '../WhatsAppTextLink.astro';
+import { WHATSAPP_MESSAGES } from '../../lib/contact';
 import mathArt from '../../assets/workshops/matematica.svg?url';
 import englishArt from '../../assets/workshops/ingles.svg?url';
 import gamesArt from '../../assets/workshops/videojuegos.svg?url';
@@ -10,6 +12,7 @@ const workshops = [
 		id: 'matematica',
 		days: 'LUN, MIÉ Y VIE',
 		title: 'Matemática',
+		short: 'Matemática',
 		text: 'Usa la lógica y el pensamiento crítico para comparar soluciones a problemas de la vida diaria.',
 		surface: 'var(--surface-math)',
 		art: { src: mathArt, width: 205, height: 195 },
@@ -18,6 +21,7 @@ const workshops = [
 		id: 'ingles',
 		days: 'LUN, MIÉ Y VIE',
 		title: 'Inglés',
+		short: 'Inglés',
 		text: 'Empieza desde cero o refuerza lo que sabes, hasta conversar en inglés con confianza.',
 		surface: 'var(--surface-english)',
 		art: { src: englishArt, width: 259, height: 242 },
@@ -26,6 +30,7 @@ const workshops = [
 		id: 'videojuegos',
 		days: 'MAR Y JUE',
 		title: 'Creación de videojuegos con inteligencia artificial',
+		short: 'Videojuegos con IA',
 		text: 'Convierte tus ideas en un videojuego. Aprende a usar herramientas de IA de última generación y técnicas actuales de diseño.',
 		surface: 'var(--color-mint)',
 		art: { src: gamesArt, width: 239, height: 234 },
@@ -34,6 +39,7 @@ const workshops = [
 		id: 'oratoria',
 		days: 'MAR Y JUE',
 		title: 'Oratoria',
+		short: 'Oratoria',
 		text: 'Aprende a expresar tus ideas, argumentar, exponer y debatir con seguridad frente a un grupo.',
 		surface: 'var(--surface-oratory)',
 		art: { src: oratoryArt, width: 205, height: 195 },
@@ -53,7 +59,7 @@ const workshops = [
 		<ul class="workshops__grid">
 			{
 				workshops.map((w) => (
-					<li class="workshop-card" style={`--surface: ${w.surface}`}>
+					<li class="workshop-card" id={w.id} style={`--surface: ${w.surface}`}>
 						<div class="workshop-card__head">
 							<div class="workshop-card__title">
 								<p class="t-eyebrow workshop-card__days">{w.days}</p>
@@ -72,6 +78,13 @@ const workshops = [
 							</div>
 						</div>
 						<p class="t-body workshop-card__text">{w.text}</p>
+						<WhatsAppTextLink
+							class="workshop-card__cta"
+							label={`Consultar ${w.short}`}
+							message={WHATSAPP_MESSAGES.course(w.short)}
+							location="course"
+							option={w.id}
+						/>
 					</li>
 				))
 			}
@@ -176,7 +189,7 @@ const workshops = [
 			grid-template-columns: minmax(0, 1fr) var(--slot);
 			/* Days stay at the top; title and text sit centered in the space left when the
 			   card stretches to the tallest card in its row. */
-			grid-template-rows: auto 1fr auto auto 1fr;
+			grid-template-rows: auto 1fr auto auto 1fr auto;
 			column-gap: 16px;
 			row-gap: 0;
 			align-items: start;
@@ -204,6 +217,11 @@ const workshops = [
 			grid-row: 4;
 			max-width: 21.25rem;
 			margin-top: 16px;
+		}
+		.workshop-card :global(.workshop-card__cta) {
+			grid-column: 1;
+			grid-row: 6;
+			margin-top: 8px;
 		}
 		.workshop-card__art {
 			grid-column: 2;
