@@ -69,15 +69,20 @@ import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
 	.enrollment__deadline-end {
 		display: block;
 	}
+	/* Mobile: the alpaca gets its own row, large enough to read as an illustration. */
 	.enrollment__action {
 		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 16px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
 	}
 	.enrollment__alpaca {
 		flex: none;
-		width: 72px;
+		width: 200px;
+	}
+	.enrollment__action > .enrollment__alpaca {
+		align-self: center;
+		margin-bottom: calc(-1 * var(--section-padding));
 	}
 	.enrollment__alpaca img {
 		width: 100%;
