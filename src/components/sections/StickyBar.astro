@@ -3,7 +3,7 @@
 import WhatsAppButton from '../WhatsAppButton.astro';
 ---
 
-<div class="sticky-bar">
+<div class="sticky-bar" data-sticky-bar>
 	<p class="sticky-bar__text">
 		<span class="t-small">Inscripciones hasta</span>
 		<span class="t-body-bold">el 8 de enero</span>
@@ -23,6 +23,17 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 		padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
 		background: var(--color-paper);
 		border-top: 1px solid var(--color-ink);
+		transition:
+			transform 240ms cubic-bezier(0.2, 0, 0, 1),
+			visibility 0s linear 0s;
+	}
+	/* Hidden while the hero CTA is on screen; visibility keeps it out of the tab order. */
+	.sticky-bar.is-hidden {
+		transform: translateY(100%);
+		visibility: hidden;
+		transition:
+			transform 200ms cubic-bezier(0.4, 0, 1, 1),
+			visibility 0s linear 200ms;
 	}
 	.sticky-bar__text {
 		display: flex;
@@ -35,6 +46,22 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 		}
 	}
 </style>
+
+<script>
+	// Shows the bar only when the hero CTA is off screen: the hero already offers the same action.
+	const bar = document.querySelector<HTMLElement>('[data-sticky-bar]');
+	const heroCta = document.querySelector<HTMLElement>('#inicio .wa-cta');
+
+	if (bar && heroCta && 'IntersectionObserver' in window) {
+		// A sliver of the hero button at the fold is not enough: hide only once half of it shows.
+		new IntersectionObserver(
+			([entry]) => {
+				bar.classList.toggle('is-hidden', entry.intersectionRatio >= 0.5);
+			},
+			{ threshold: [0, 0.5] },
+		).observe(heroCta);
+	}
+</script>
 
 <style is:global>
 	/* Keeps the footer clear of the fixed bar: 12 + 48 + 12 + 1 px border + safe area. */

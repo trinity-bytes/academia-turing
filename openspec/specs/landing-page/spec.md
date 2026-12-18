@@ -100,7 +100,7 @@ Each WhatsApp action SHALL prefill a message that matches its context:
 - Schedule note: “Hola, quiero confirmar el horario para la edad de mi hijo o hija.”
 - Enrollment: “Hola, quiero inscribir a mi hijo o hija en verano. Su edad: … Le interesa: …”
 
-A WhatsApp action SHALL stay reachable while scrolling: the mobile bottom bar below 960 px, and the sticky top navigation from 960 px.
+A WhatsApp action SHALL stay reachable while scrolling: the mobile bottom bar below 960 px, and the sticky top navigation from 960 px. The mobile bottom bar SHALL hide while at least half of the hero WhatsApp action is on screen, and SHALL show again once it scrolls away.
 
 #### Scenario: Checking the live handoff
 - **WHEN** a visitor activates the enrollment action
