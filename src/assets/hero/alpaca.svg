@@ -28,7 +28,7 @@
     .smile { transform-origin: 294px 332px; animation-name: grin }
     .spark { transform-origin: 366px 217px; animation-name: shine }
     .wrap { transform-origin: 298px 432px; animation-name: follow-neck }
-    .scarf { transform-origin: 356px 451px; animation-name: swing }
+    .scarf { transform-origin: 346px 450px; animation-name: swing }
   }
   /* Chat → cube → controller → microphone → wink. */
   @keyframes pop {
@@ -202,18 +202,14 @@
 </g>
 <g class="wrap">
 <g class="scarf">
-<path d="M329.7 437.7L380.3 433.3L402.3 531.2L345.1 543.3L329.7 437.7Z" fill="#FF6548" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M340.7 483.9L390.2 472.9L395.7 496L346.2 507L340.7 483.9Z" fill="#8AE4C4" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M350.6 521.3L361.6 505.9L377 516.9L366 532.3L350.6 521.3Z" fill="#073F3D"/>
-<path d="M350.6 542.2L353.9 556.5M366 540L369.3 554.3M381.4 536.7L384.7 551M396.8 533.4L400.1 547.7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M339.4 521.3L341.4 536M351 519.2L353.1 533.9M362.7 517.1L364.7 531.9M374.3 514.8L376.4 529.5" stroke-width="5.46" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M325.7 453.4C327 477 329.8 499.1 333.9 521.3L379.1 513.1C376.4 490.3 372.3 468.2 366.8 447.5Z" fill="#FF6548" stroke-width="7.67" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M329.4 488.8L373.7 480.8L376.4 496.8L331.7 504.7Z" fill="#8AE4C4" stroke-width="4.42" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 <g class="collar">
-<path d="M230.7 410.2C265.9 432.2 320.9 439.9 364.9 412.4L379.2 453.1C334.1 487.2 259.3 475.1 218.6 448.7L230.7 410.2Z" fill="#8AE4C4" stroke-width="7.7" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M228.5 423.4C267 446.5 325.3 454.2 369.3 425.6M223 439.9C267 465.2 329.7 470.7 375.9 444.3" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M247.2 433.3L260.4 447.6L242.8 450.9L235.1 439.9L247.2 433.3Z" fill="#FF6548" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M289 444.3L302.2 456.4L286.8 465.2L273.6 453.1L289 444.3Z" fill="#FF6548" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M336.3 443.2L352.8 448.7L340.7 461.9L325.3 454.2L336.3 443.2Z" fill="#FF6548" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M259.3 448.7L268.1 452L263.7 459.7L259.3 448.7ZM309.9 452H317.6L314.3 461.9L309.9 452Z" fill="#FFF3D9"/>
+<path d="M225.5 406.2C258.4 429.8 333.9 432.8 373.7 403.3C381.9 412.1 387.4 428.3 386 443.1C343.5 481.4 255.7 480 213.2 446C211.1 431.3 217.3 415.1 225.5 406.2Z" fill="#8AE4C4" stroke-width="7.67" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M222.7 415.4C257.8 441.3 336.1 444 376.5 412.4M216 436.9C256.3 468.4 341.3 470.2 383.2 433.9" stroke-width="3.83" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M223.5 429.7L235.7 426.6L240.3 438.2L228.1 441.3ZM253.6 442.6L264.6 436.5L272.1 446.5L261.2 452.7ZM288.9 448.2L298.3 439.9L307.7 448.1L298.3 456.4ZM324.9 446.3L332.3 436.2L343.4 442.1L336 452.3ZM358.1 436.9L362.4 425.1L374.6 427.7L370.4 439.5Z" fill="#FF6548" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 </g>
 <g class="controller">
