@@ -68,17 +68,13 @@
 </g>
 <g>
 <g>
-<path d="M62.1738 95.9729L74.3533 94.9138L79.6487 118.478L65.8806 121.391L62.1738 95.9729Z" fill="#FF6548" stroke-width="1.8534" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M64.8216 107.093L76.7363 104.446L78.0601 110.006L66.1454 112.653L64.8216 107.093Z" fill="#8AE4C4" stroke-width="1.05908" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M67.2045 116.095L69.8522 112.389L73.559 115.036L70.9113 118.743L67.2045 116.095Z" fill="#073F3D"/>
-<path d="M67.2045 121.126L67.9988 124.568M70.9113 120.597L71.7056 124.039M74.6181 119.802L75.4124 123.244M78.3249 119.008L79.1192 122.45" stroke-width="1.32385" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M64.5 116.09L65 119.64M67.31 115.59L67.8 119.14M70.11 115.09L70.61 118.64M72.92 114.52L73.42 118.07" stroke-width="1.31" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M61.2 99.76C61.53 105.44 62.19 110.76 63.18 116.09L74.08 114.13C73.42 108.63 72.43 103.31 71.1 98.34Z" fill="#FF6548" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M62.09 108.28L72.76 106.36L73.42 110.19L62.65 112.11Z" fill="#8AE4C4" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
-<path d="M38.3445 89.3535C46.8171 94.6489 60.0557 96.5023 70.6465 89.8831L74.0885 99.6796C63.2329 107.887 45.2285 104.975 35.432 98.6205L38.3445 89.3535Z" fill="#8AE4C4" stroke-width="1.8534" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M37.8149 92.5308C47.0819 98.0909 61.1147 99.9443 71.7056 93.0603M36.4911 96.5023C47.0819 102.592 62.1738 103.916 73.2942 97.5614" stroke-width="1.05908" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M42.316 94.9138L45.4933 98.3558L41.2569 99.1502L39.4035 96.5024L42.316 94.9138Z" fill="#FF6548" stroke-width="0.794313" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M52.3773 97.5615L55.5545 100.474L51.8478 102.592L48.6705 99.6797L52.3773 97.5615Z" fill="#FF6548" stroke-width="0.794313" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M63.7625 97.2966L67.734 98.6205L64.8215 101.798L61.1147 99.9443L63.7625 97.2966Z" fill="#FF6548" stroke-width="0.794313" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M45.2285 98.6206L47.3467 99.4149L46.2876 101.268L45.2285 98.6206ZM57.4079 99.4149H59.2613L58.467 101.798L57.4079 99.4149Z" fill="#FFF3D9"/>
+<path d="M37.1 88.39C45.02 94.08 63.18 94.79 72.76 87.68C74.74 89.82 76.06 93.72 75.73 97.27C65.49 106.5 44.36 106.15 34.13 97.98C33.63 94.43 35.12 90.53 37.1 88.39Z" fill="#8AE4C4" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M36.42 90.6C44.87 96.85 63.71 97.48 73.44 89.89M34.81 95.78C44.51 103.37 64.96 103.81 75.04 95.07" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<path d="M36.61 94.04L39.54 93.3L40.66 96.11L37.73 96.84ZM43.87 97.16L46.5 95.69L48.31 98.1L45.68 99.58ZM52.35 98.5L54.61 96.5L56.89 98.48L54.62 100.48ZM61.03 98.04L62.81 95.6L65.46 97.04L63.68 99.48ZM69.01 95.77L70.03 92.93L72.99 93.57L71.96 96.41Z" fill="#FF6548" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 </g>
 </g>
