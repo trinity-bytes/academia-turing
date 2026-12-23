@@ -1,4 +1,26 @@
 <svg width="205" height="195" viewBox="0 0 205 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .gaze { animation: solve 8s ease-in-out infinite; }
+    .ear { transform-origin: 53px 65px; animation: perk 8s ease-in-out infinite; }
+    .answer { transform-origin: 191px 42px; animation: reveal 8s ease-in-out infinite; }
+    @keyframes solve {
+      0%, 22%, 100% { transform: none; }
+      5% { transform: translate(1px, -2px); }
+      10%, 17% { transform: translate(3px, -1px); }
+    }
+    @keyframes perk {
+      0%, 8%, 19%, 100% { transform: none; }
+      12% { transform: rotate(11deg); }
+      15% { transform: rotate(-3deg); }
+    }
+    @keyframes reveal {
+      0%, 19%, 100% { opacity: 1; transform: none; }
+      4%, 9% { opacity: 0; transform: scale(.9); }
+      13% { opacity: 1; transform: scale(1.35); }
+    }
+  }
+</style>
 <g>
 <g>
 <g>
@@ -32,8 +54,10 @@
 <path d="M115.417 26.0609L98.5265 56.0304" stroke-width="1.14672" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 <g>
+<g class="ear">
 <path d="M50.2384 69.5796C39.1652 66.2741 27.2741 52.802 27.4869 38.2985C27.5578 33.4641 31.9124 33.2862 36.7114 35.7744C48.9577 41.5149 57.0096 52.9965 57.5788 63.6429L50.2384 69.5796Z" fill="#FFF3D9" stroke-width="2.67568" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M45.8923 60.9327C39.5558 56.1251 34.7122 48.4382 33.4767 42.013C42.1149 46.4917 48.5492 52.8722 50.9756 60.5238L45.8923 60.9327Z" fill="#FF6548"/>
+</g>
 <path d="M91.0997 53.0131C85.1007 41.6825 85.0024 23.6688 92.3782 15.3148C95.3285 11.9733 98.7056 12.5064 100.572 17.1275C106.322 28.938 104.154 44.8634 99.7912 53.8659L91.0997 53.0131Z" fill="#FFF3D9" stroke-width="2.67568" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M94.1032 46.0456C92.1567 38.6429 92.7962 28.0142 96.3952 21.6599C98.9194 30.8844 98.5465 39.8246 97.4803 46.5787L94.1032 46.0456Z" fill="#FF6548"/>
 </g>
@@ -61,10 +85,12 @@
 </g>
 <path d="M63.1641 55.6899C65.9454 50.0864 70.5061 49.3971 74.6661 52.915M96.5327 50.1285C99.6497 50.1757 101.877 47.7658 103.091 45.509" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <g>
+<g class="gaze">
 <path d="M81.4426 80.6056C83.2338 80.3349 84.3635 77.9828 83.9659 75.3521C83.5683 72.7213 81.794 70.8081 80.0028 71.0788C78.2117 71.3495 77.082 73.7016 77.4796 76.3324C77.8772 78.9631 79.6515 80.8763 81.4426 80.6056Z" fill="#073F3D"/>
 <path d="M111.896 69.4722C113.351 69.2523 114.229 67.0775 113.857 64.6146C113.485 62.1518 112.003 60.3336 110.548 60.5535C109.093 60.7735 108.215 62.9483 108.587 65.4111C108.959 67.874 110.441 69.6922 111.896 69.4722Z" fill="#073F3D"/>
 <path d="M81.652 75.1317C82.1838 75.0513 82.5497 74.5551 82.4693 74.0233C82.389 73.4916 81.8928 73.1257 81.361 73.206C80.8293 73.2864 80.4633 73.7826 80.5437 74.3144C80.6241 74.8461 81.1203 75.212 81.652 75.1317Z" fill="white"/>
 <path d="M111.629 64.2775C112.105 64.2056 112.432 63.7617 112.36 63.2859C112.288 62.8101 111.844 62.4827 111.369 62.5546C110.893 62.6265 110.565 63.0705 110.637 63.5463C110.709 64.0221 111.153 64.3495 111.629 64.2775Z" fill="white"/>
+</g>
 <path d="M101.063 90.3911C104.084 87.5157 107.048 86.5495 109.954 87.4923C111.172 88.6905 110.608 90.6762 108.263 93.4494C106.338 94.4314 104.015 93.9187 101.293 91.9113L101.063 90.3911Z" fill="#073F3D"/>
 </g>
 <path d="M107.097 92.589L106.973 95.1993M106.973 95.1993C104.745 97.6093 102.718 97.9156 100.615 97.7152M106.973 95.1993C108.646 95.9831 110.166 95.7533 112.04 94.4335" stroke-width="1.79375" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -91,7 +117,9 @@
 <path d="M157.696 42.5374H163.231M160.464 39.7699V45.3049" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7E8"/>
 <path d="M167.075 39.0781C167.588 35.4906 174.25 35.4906 174.25 39.0781C174.25 42.1531 170.663 41.6406 170.663 44.2031M170.663 47.7906V48.0468" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7E8"/>
 <path d="M178.914 40.6924H183.988M178.914 44.3824H183.988" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7E8"/>
+<g class="answer">
 <path d="M194.135 37.0024H188.6V42.0762C190.906 40.6924 194.135 41.6149 194.596 44.3824C195.058 47.6112 191.368 49.4562 188.6 47.6112" stroke-width="1.845" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF7E8"/>
+</g>
 </g>
 </g>
 </g>
