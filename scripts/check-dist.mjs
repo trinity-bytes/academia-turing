@@ -44,6 +44,12 @@ for (const [slug, name] of Object.entries(courses)) {
 	expect(Boolean(link), `missing WhatsApp link for ${slug}`);
 	if (link) expect(draft(link).includes(name), `${slug} draft should name "${name}": ${draft(link)}`);
 	expect(new RegExp(`<li[^>]*id="${slug}"`).test(html), `activity card #${slug} missing`);
+	const card = html.match(new RegExp(`<li[^>]*id="${slug}"[^>]*>[\\s\\S]*?</li>`))?.[0] ?? '';
+	const image = card.match(/<img\b[^>]*>/)?.[0] ?? '';
+	const src = attr(image, 'src') ?? '';
+	const svg = src.endsWith('.svg') && existsSync(dist(src.slice(1))) ? readFileSync(dist(src.slice(1)), 'utf8') : '';
+	expect(/@keyframes\s/.test(svg) && /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[^@]*animation\s*:/.test(svg),
+		`${slug} alpaca should animate only when motion is allowed`);
 }
 
 // The schedule note links to WhatsApp to confirm the time.

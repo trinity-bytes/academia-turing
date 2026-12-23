@@ -1,4 +1,30 @@
 <svg width="205" height="195" viewBox="0 0 205 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .eyes { animation: glance 8s ease-in-out infinite; }
+  .mouth { transform-origin: 108px 96px; animation: speak 8s ease-in-out infinite; }
+  .mic { transform-origin: 174px 117px; animation: mic 8s ease-in-out infinite; }
+  .sound { animation: sound 8s ease-in-out infinite; }
+
+  @keyframes glance {
+    75%, 97% { transform: none; }
+    79%, 92% { transform: translate(1px, 3px); }
+  }
+  @keyframes speak {
+    78%, 85%, 93%, 97% { transform: none; }
+    81%, 89%, 95% { transform: rotate(-12deg) scaleY(.32) rotate(12deg); }
+  }
+  @keyframes mic {
+    78%, 97% { transform: none; }
+    85% { transform: rotate(-6deg); }
+    93% { transform: rotate(-4deg); }
+  }
+  @keyframes sound {
+    81%, 89%, 97% { transform: none; opacity: 1; }
+    85%, 93% { transform: translate(3px, -6px); opacity: .35; }
+  }
+}
+</style>
 <g>
 <g>
 <g>
@@ -64,13 +90,17 @@
 </g>
 <path d="M70.2124 57.4C72.9457 52.9583 76.1916 51.9333 79.9499 54.325M106.087 51.7625C108.821 48.3458 111.383 47.8333 113.775 50.225" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <g>
+<g class="eyes">
 <path d="M84.5625 81.6925C86.374 81.6925 87.8425 79.5356 87.8425 76.875C87.8425 74.2144 86.374 72.0575 84.5625 72.0575C82.751 72.0575 81.2825 74.2144 81.2825 76.875C81.2825 79.5356 82.751 81.6925 84.5625 81.6925Z" fill="#073F3D"/>
 <path d="M116.337 75.235C117.809 75.235 119.002 73.2158 119.002 70.725C119.002 68.2342 117.809 66.215 116.337 66.215C114.866 66.215 113.672 68.2342 113.672 70.725C113.672 73.2158 114.866 75.235 116.337 75.235Z" fill="#073F3D"/>
 <path d="M85.5875 76.3113C86.1253 76.3113 86.5613 75.8753 86.5613 75.3375C86.5613 74.7997 86.1253 74.3638 85.5875 74.3638C85.0497 74.3638 84.6138 74.7997 84.6138 75.3375C84.6138 75.8753 85.0497 76.3113 85.5875 76.3113Z" fill="white"/>
 <path d="M116.85 70.0587C117.331 70.0587 117.721 69.6686 117.721 69.1874C117.721 68.7062 117.331 68.3162 116.85 68.3162C116.369 68.3162 115.979 68.7062 115.979 69.1874C115.979 69.6686 116.369 70.0587 116.85 70.0587Z" fill="white"/>
+</g>
 <path d="M103.012 91.225C106.429 88.8333 109.504 88.3208 112.237 89.6875C113.262 91.0541 112.408 92.9333 109.675 95.325C107.625 96.0083 105.404 95.1541 103.012 92.7625V91.225Z" fill="#073F3D"/>
+<g class="mouth">
 <path d="M98.9125 97.8875C102.671 98.9125 105.746 98.2292 108.137 95.8375C109.846 96.8625 111.725 96.5208 113.775 94.8125C113.433 101.646 111.212 105.233 107.112 105.575C103.354 105.917 100.621 103.354 98.9125 97.8875Z" fill="#073F3D"/>
 <path d="M103.012 102.5C105.404 100.45 107.967 100.108 110.7 101.475C108.65 105.233 106.087 105.575 103.012 102.5Z" fill="#FF8066"/>
+</g>
 </g>
 <path d="M108.65 94.3L108.137 96.35M108.137 96.35C105.062 99.0834 101.817 99.425 98.3999 97.375M108.137 96.35C110.871 97.7167 112.921 97.0334 114.287 94.3" stroke-width="1.79375" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
@@ -86,14 +116,14 @@
 <path d="M173.738 121.975V172.2" stroke-width="6.15" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M173.738 121.975V172.2" stroke-width="1.5375" stroke-linecap="round" stroke-linejoin="round" stroke="#8AE4C4"/>
 <path d="M155.287 177.325C155.629 172.883 158.192 170.662 162.975 170.662H184.5C188.942 170.662 191.504 172.883 192.187 177.325H155.287Z" fill="#8AE4C4" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<g>
+<g class="mic">
 <path d="M153.774 112.66L178.576 126.297C182.752 124.993 184.663 122.161 184.308 117.8L162.372 99.9131L153.774 112.66Z" fill="#FF6549" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M138.39 92.3919L137.817 93.2416C134.177 98.6387 135.601 105.965 140.998 109.605L147.796 114.191C153.193 117.831 160.519 116.407 164.16 111.01L164.733 110.16C168.373 104.763 166.949 97.4368 161.552 93.7965L154.754 89.2111C149.357 85.5707 142.031 86.9948 138.39 92.3919Z" fill="#8AE4C4" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M141.611 101.364L147.343 92.8667M145.139 106.216L153.163 94.3196M150.099 108.944L157.55 97.8969" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M153.201 113.509L162.945 99.0633L167.194 101.929L157.45 116.375L153.201 113.509Z" fill="#FFF3D9" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 <path d="M173.737 121.462C176.285 121.462 178.35 119.397 178.35 116.85C178.35 114.303 176.285 112.237 173.737 112.237C171.19 112.237 169.125 114.303 169.125 116.85C169.125 119.397 171.19 121.462 173.737 121.462Z" fill="#FFF3D9" stroke-width="2.5625" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M136.838 79.4375L140.425 73.2875M144.525 82L151.188 76.3625" stroke-width="2.81875" stroke-linecap="round" stroke-linejoin="round" stroke="#FF6549"/>
+<path class="sound" d="M136.838 79.4375L140.425 73.2875M144.525 82L151.188 76.3625" stroke-width="2.81875" stroke-linecap="round" stroke-linejoin="round" stroke="#FF6549"/>
 </g>
 </g>
 </g>
