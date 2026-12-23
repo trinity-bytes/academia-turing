@@ -1,4 +1,61 @@
 <svg width="142" height="135" viewBox="0 0 142 135" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .schedule-reach { transform-origin: 33px 105px; transform: rotate(-10deg) }
+  .schedule-foreleg { transform-origin: 73px 100px; transform: rotate(29deg) }
+  @media (prefers-reduced-motion: no-preference) {
+    .schedule-head, .schedule-eyes, .schedule-alarm, .schedule-reach, .schedule-foreleg, .schedule-rays {
+      animation-duration: 6s;
+      animation-iteration-count: infinite;
+      animation-timing-function: cubic-bezier(.77, 0, .175, 1);
+    }
+    .schedule-head { transform-origin: 53px 79px; animation-name: schedule-startle }
+    .schedule-eyes { transform-origin: 61px 54px; animation-name: schedule-blink }
+    .schedule-alarm { transform-origin: 101.5px 120px; animation-name: schedule-ring }
+    .schedule-reach { animation-name: schedule-lift }
+    .schedule-rays { transform-origin: 110px 77px; animation-name: schedule-accent }
+
+    @keyframes schedule-ring {
+      0%, 4%, 26%, 100% { transform: rotate(0deg) }
+      6%, 10%, 14%, 18%, 22% { transform: rotate(-5deg) }
+      8%, 12%, 16%, 20%, 24% { transform: rotate(5deg) }
+    }
+    @keyframes schedule-accent {
+      0%, 4%, 27%, 100% { opacity: 0; transform: scale(.8) }
+      7%, 15%, 23% { opacity: 1; transform: scale(1.08) }
+      11%, 19% { opacity: .55; transform: scale(.94) }
+    }
+    @keyframes schedule-startle {
+      0%, 6%, 47%, 100% { transform: none }
+      11%, 21% { transform: translate(-2px, -3px) rotate(-6deg) }
+      26%, 31% { transform: translateY(1px) rotate(4deg) }
+    }
+    @keyframes schedule-blink {
+      0%, 6%, 10%, 32%, 36%, 100% { transform: scaleY(1) }
+      8%, 34% { transform: scaleY(.08) }
+    }
+    /* The shoulder leads. The elbow folds under the load, then releases. */
+    .schedule-reach, .schedule-foreleg { animation-timing-function: ease-in-out }
+    .schedule-foreleg { animation-name: schedule-tap }
+    @keyframes schedule-lift {
+      0%, 9%, 48%, 100% { transform: translate(0, 0) rotate(-10deg) }
+      12% { transform: translate(-.25px, .25px) rotate(-9deg) }
+      19% { transform: translate(-.5px, -.5px) rotate(-14deg) }
+      26% { transform: translate(0, 0) rotate(-5deg) }
+      28% { transform: translate(.25px, .25px) rotate(-4.5deg) }
+      32% { transform: translate(.25px, 0) rotate(-5deg) }
+      39% { transform: translate(-.25px, -.25px) rotate(-11deg) }
+    }
+    @keyframes schedule-tap {
+      0%, 11%, 50%, 100% { transform: rotate(29deg) }
+      16% { transform: rotate(35deg) }
+      22% { transform: rotate(24deg) }
+      26% { transform: rotate(35deg) }
+      28% { transform: rotate(33deg) }
+      33% { transform: rotate(34deg) }
+      41% { transform: rotate(27deg) }
+    }
+  }
+</style>
 <g>
 <g>
 <g>
@@ -25,7 +82,7 @@
 </g>
 </g>
 </g>
-<g>
+<g class="schedule-head">
 <g>
 <g clip-path="url(#clip1_40_383)">
 <g>
@@ -65,10 +122,12 @@
 </g>
 <path d="M44.0236 33.2571C46.3312 29.8016 50.2086 30.385 51.2577 33.5655M68.4916 36.3211C70.546 33.9 72.7837 33.7167 74.3464 36.2919" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <g>
+<g class="schedule-eyes">
 <path d="M49.144 57.137C50.3629 57.4353 51.7061 56.2259 52.1441 54.4357C52.5822 52.6456 51.9493 50.9526 50.7305 50.6543C49.5116 50.3561 48.1685 51.5655 47.7304 53.3556C47.2923 55.1458 47.9252 56.8388 49.144 57.137Z" fill="#073F3D"/>
 <path d="M71.5864 58.0241C72.5767 58.2664 73.712 57.1043 74.1221 55.4284C74.5322 53.7525 74.0619 52.1975 73.0716 51.9552C72.0813 51.7128 70.946 52.8749 70.5359 54.5508C70.1258 56.2267 70.5961 57.7817 71.5864 58.0241Z" fill="#073F3D"/>
 <path d="M50.7197 53.6853C51.0816 53.7738 51.4467 53.5523 51.5352 53.1904C51.6238 52.8286 51.4022 52.4635 51.0404 52.3749C50.6785 52.2864 50.3134 52.5079 50.2249 52.8698C50.1363 53.2316 50.3579 53.5967 50.7197 53.6853Z" fill="white"/>
 <path d="M72.7835 54.6259C73.1073 54.7051 73.434 54.5069 73.5132 54.1832C73.5924 53.8594 73.3942 53.5327 73.0705 53.4535C72.7467 53.3743 72.42 53.5725 72.3408 53.8963C72.2616 54.22 72.4598 54.5467 72.7835 54.6259Z" fill="white"/>
+</g>
 <path d="M60.3184 63.7458C63.0111 62.6991 65.1644 62.8606 66.7784 64.2302C67.2431 65.3185 66.359 66.4422 64.1261 67.6014C62.6343 67.7236 61.2807 66.7832 60.0653 64.7802L60.3184 63.7458Z" fill="#073F3D"/>
 <path d="M57.7377 69.8113C58.4128 67.0527 60.9953 66.9537 62.4663 68.4101C63.9373 69.8665 63.1778 72.97 61.2005 73.5825C59.2232 74.1951 57.0626 72.5699 57.7377 69.8113Z" fill="#073F3D"/>
 <path d="M58.3875 71.6361C59.5295 71.1512 60.5934 71.2842 61.5792 72.035C60.428 73.1547 59.3641 73.0217 58.3875 71.6361Z" fill="#FF8066"/>
@@ -82,7 +141,7 @@
 </g>
 </g>
 </g>
-<g>
+<g class="schedule-alarm">
 <g>
 <g>
 <path d="M89.389 116.085L86.833 122.475H91.6255L93.862 118.321L89.389 116.085Z" fill="#8AE4C4" stroke-width="1.917" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -111,9 +170,26 @@
 </g>
 </g>
 </g>
-<path d="M106.799 76.6089C107.083 79.6856 106.279 81.3422 104.385 81.5789C103.202 81.8156 102.492 81.4606 102.255 80.5139C101.782 79.0939 101.309 79.0939 100.835 80.5139C100.599 81.4606 99.8887 81.8156 98.7054 81.5789C96.8121 81.3422 96.0074 79.6856 96.2914 76.6089C99.7941 75.6622 103.297 75.6622 106.799 76.6089Z" fill="#073F3D"/>
-<path d="M32.66 104.995C34.79 99.3154 40.115 97.5404 45.795 99.6704C47.215 95.7654 52.185 94.3454 56.09 95.4104C61.06 90.7954 65.675 82.9854 71.71 77.6604C75.26 74.4654 79.165 73.4004 82.36 73.0454C84.49 69.4954 87.685 68.0754 91.945 68.4304C98.69 65.5904 106.855 69.1404 106.855 76.2404H96.205C91.59 76.2404 86.975 80.8554 85.2 84.4054C83.07 92.2154 76.68 102.155 69.935 108.19C66.03 113.16 59.285 115.645 52.895 114.225C48.28 113.515 44.73 111.385 42.955 109.255" fill="#FFF3D9" stroke-width="1.8531" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
-<path d="M113.955 63.1901L117.15 56.0901M119.28 66.7401L126.025 63.1901M121.765 72.0651L128.155 71.7101" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round" stroke="#FF6549"/>
+<defs>
+  <path id="schedule-upper" d="M28 105 Q31 98 42 99 Q46 95 52 96 Q57 93 62 94 L71 92.25 A8 8 0 1 1 75 107.75 Q68 111 62 110 Q55 113 49 111 Q45 111 42 109"/>
+  <path id="schedule-lower" d="M66.6 95.2 Q68 90 72 88 Q73 84 77 81 Q78 77 82 75 L89 81 Q89 85 86 88 Q86 92 83 95 Q83 100 79.4 104.8 A8 8 0 0 1 66.6 95.2Z"/>
+</defs>
+<g transform="translate(4 0)">
+<g class="schedule-reach" fill="#FFF3D9">
+  <!-- Overlap the fills at the elbow to keep the outline continuous. -->
+  <g stroke="#073F3D" stroke-width="3.7" stroke-linejoin="round">
+    <use href="#schedule-upper"/>
+    <use class="schedule-foreleg" href="#schedule-lower"/>
+  </g>
+  <use href="#schedule-upper"/>
+  <path d="M40 107.5 Q41 108.5 42 109" stroke="#073F3D" stroke-width="1.85" stroke-linecap="round"/>
+  <g class="schedule-foreleg">
+    <use href="#schedule-lower"/>
+    <path d="M81 75 Q85 69 88 71 Q90 72 88 74 Q87 76 90 75 Q95 75 89 82Z" fill="#073F3D"/>
+  </g>
+</g>
+</g>
+<path class="schedule-rays" d="M113.955 63.1901L117.15 56.0901M119.28 66.7401L126.025 63.1901M121.765 72.0651L128.155 71.7101" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round" stroke="#FF6549"/>
 </g>
 </g>
 </g>
