@@ -14,6 +14,7 @@ attention and show the tentative timetable, teacher profiles and all eight price
 | [Program](specs/summer-program/spec.md) | Audience, dates, teaching goals, age groups and enrollment options |
 | [Brand](specs/brand-identity/spec.md) | Approved mark, typography, pattern and mascot |
 | [Landing](specs/landing-page/spec.md) | Mobile and desktop design criteria and the WhatsApp handoff |
+| [Social content](specs/social-content/spec.md) | Facebook metrics from 2026-12-18 and the content rules for every reel and post after it |
 
 ## Before publishing
 
