@@ -1,8 +1,25 @@
 ---
+// Parents' questions (Figma 455:8936 mobile, 455:8414 desktop). Native <details>: works without JavaScript.
+// Order: trust and safety first, then learning, payment and what the child takes home.
+import Headline from '../Headline.astro';
+import alpacaUrl from '../../assets/faq/alpaca.svg?url';
+
 const questions = [
 	{
 		question: '¿Puedo inscribir a mi hijo si estudia en otro colegio?',
 		answer: 'Sí, recibimos estudiantes de cualquier colegio. Por convenio, el Colegio Adventista Luciano Chambi es nuestra sede de verano.',
+	},
+	{
+		question: '¿Quién estará a cargo de mi hijo durante las clases?',
+		answer: 'El profesor de cada curso está a cargo de su grupo. El personal del colegio realiza sus propias labores y no supervisa las actividades de la academia.',
+	},
+	{
+		question: '¿Mi hijo puede salir solo?',
+		answer: 'Hasta los 13 años, debe salir con un adulto, salvo que su apoderado solicite expresamente que salga solo. A partir de los 14 años, puede salir por su cuenta.',
+	},
+	{
+		question: '¿Cómo será el ingreso al colegio?',
+		answer: 'La primera semana, nuestro equipo recibe a los estudiantes en la puerta. Desde la segunda semana, entran por su cuenta.',
 	},
 	{
 		question: '¿Qué necesita saber para empezar Inglés o Matemática?',
@@ -25,18 +42,6 @@ const questions = [
 		answer: 'Avísanos si no podrá asistir. Las clases a las que falte no se recuperan.',
 	},
 	{
-		question: '¿Cómo será el ingreso al colegio?',
-		answer: 'La primera semana, nuestro equipo recibe a los estudiantes en la puerta. Desde la segunda semana, entran por su cuenta.',
-	},
-	{
-		question: '¿Quién estará a cargo de mi hijo durante las clases?',
-		answer: 'El profesor de cada curso está a cargo de su grupo. El personal del colegio realiza sus propias labores y no supervisa las actividades de la academia.',
-	},
-	{
-		question: '¿Mi hijo puede salir solo?',
-		answer: 'Hasta los 13 años, debe salir con un adulto, salvo que su apoderado solicite expresamente que salga solo. A partir de los 14 años, puede salir por su cuenta.',
-	},
-	{
 		question: '¿Cómo mostrarán lo que aprendieron?',
 		answer: 'En Oratoria e Inglés, los estudiantes harán presentaciones. En Videojuegos con IA, prepararán un proyecto final.',
 	},
@@ -47,14 +52,23 @@ const questions = [
 ];
 ---
 
-<section class="faq" id="preguntas-frecuentes" aria-labelledby="faq-title">
-	<div class="inner">
-		<h2 class="t-h2" id="faq-title">Preguntas frecuentes</h2>
-		<div>
-			{questions.map(({ question, answer }) => (
-				<details>
-					<summary class="t-body-bold">{question}</summary>
-					<p class="t-body">{answer}</p>
+<section class="section faq" id="preguntas-frecuentes" aria-labelledby="faq-title">
+	<div class="section__inner inner">
+		<div class="intro">
+			<Headline id="faq-title" first="Preguntas" strip="frecuentes" tone="sun" />
+			<img class="intro__art" src={alpacaUrl} width="360" height="326" alt="" loading="lazy" decoding="async" />
+		</div>
+		<div class="card list">
+			{questions.map(({ question, answer }, index) => (
+				<details open={index === 0}>
+					<summary class="t-body-bold">
+						<span>{question}</span>
+						<svg class="sign" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+							<path d="M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+							<path class="sign__bar" d="M10 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+						</svg>
+					</summary>
+					<p>{answer}</p>
 				</details>
 			))}
 		</div>
@@ -63,40 +77,80 @@ const questions = [
 
 <style>
 	.faq {
-		background: var(--surface-white);
-		color: var(--color-ink);
-		padding: var(--section-padding) var(--page-margin);
+		background: var(--surface-english);
 	}
-
 	.inner {
 		display: grid;
 		gap: 32px;
-		max-width: var(--content-max);
-		margin-inline: auto;
 	}
-
-	details {
-		border-bottom: 1px solid var(--color-ink);
+	.intro__art {
+		display: none;
 	}
-
+	.list {
+		padding: 8px 18px;
+	}
+	details + details {
+		border-top: 2px solid var(--color-hairline);
+	}
+	/* The whole row toggles the answer. */
 	summary {
-		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
 		min-height: var(--tap-min);
 		padding-block: 16px;
+		cursor: pointer;
+		list-style: none;
+		-webkit-tap-highlight-color: transparent;
 	}
-
+	summary::-webkit-details-marker {
+		display: none;
+	}
 	summary:focus-visible {
-		outline: 2px solid currentColor;
-		outline-offset: 2px;
+		border-radius: 8px;
 	}
-
+	@media (hover: hover) {
+		summary:hover span {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+	.sign {
+		flex: none;
+	}
+	.sign__bar {
+		transform-origin: center;
+		transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	[open] .sign__bar {
+		transform: scaleY(0);
+	}
 	details p {
-		padding-bottom: 20px;
+		max-width: 65ch;
+		margin-top: -8px;
+		padding-bottom: 18px;
 	}
 
 	@media (min-width: 960px) {
 		.inner {
-			grid-template-columns: 1fr 2fr;
+			grid-template-columns: minmax(0, 380fr) minmax(0, 780fr);
+			align-items: start;
+			gap: 56px;
+		}
+		.intro {
+			display: flex;
+			flex-direction: column;
+			gap: 32px;
+		}
+		.intro__art {
+			display: block;
+			width: 100%;
+			max-width: 360px;
+			height: auto;
+		}
+		.list {
+			padding: 12px 32px;
 		}
 	}
 </style>
