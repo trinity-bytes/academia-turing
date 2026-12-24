@@ -1,0 +1,102 @@
+---
+const questions = [
+	{
+		question: '¿Puedo inscribir a mi hijo si estudia en otro colegio?',
+		answer: 'Sí, recibimos estudiantes de cualquier colegio. Por convenio, el Colegio Adventista Luciano Chambi es nuestra sede de verano.',
+	},
+	{
+		question: '¿Qué necesita saber para empezar Inglés o Matemática?',
+		answer: 'En Inglés empezamos desde cero. Para Matemática basta con que tu hijo maneje las nociones básicas que corresponden a su edad.',
+	},
+	{
+		question: '¿Necesita experiencia para participar en Oratoria?',
+		answer: 'No necesita conocimientos ni experiencia previa. El taller es tanto para quienes quieren aprender a hablar en público como para quienes ya tienen experiencia y quieren mejorar.',
+	},
+	{
+		question: '¿Cuándo y cómo puedo pagar?',
+		answer: 'El pago se realiza en su totalidad al inscribir a tu hijo. Puedes hacerlo por Yape, Plin, transferencia bancaria o en efectivo.',
+	},
+	{
+		question: '¿En qué casos hay devolución del dinero?',
+		answer: 'Solo te devolvemos el importe de una clase si la academia no la dicta. Si tu hijo deja de asistir, no hay devolución.',
+	},
+	{
+		question: '¿Qué hago si mi hijo va a faltar?',
+		answer: 'Avísanos si no podrá asistir. Las clases a las que falte no se recuperan.',
+	},
+	{
+		question: '¿Cómo será el ingreso al colegio?',
+		answer: 'La primera semana, nuestro equipo recibe a los estudiantes en la puerta. Desde la segunda semana, entran por su cuenta.',
+	},
+	{
+		question: '¿Quién estará a cargo de mi hijo durante las clases?',
+		answer: 'El profesor de cada curso está a cargo de su grupo. El personal del colegio realiza sus propias labores y no supervisa las actividades de la academia.',
+	},
+	{
+		question: '¿Mi hijo puede salir solo?',
+		answer: 'Hasta los 13 años, debe salir con un adulto, salvo que su apoderado solicite expresamente que salga solo. A partir de los 14 años, puede salir por su cuenta.',
+	},
+	{
+		question: '¿Cómo mostrarán lo que aprendieron?',
+		answer: 'En Oratoria e Inglés, los estudiantes harán presentaciones. En Videojuegos con IA, prepararán un proyecto final.',
+	},
+	{
+		question: '¿Recibirá un diploma por cada curso?',
+		answer: 'Sí, por cada curso tu hijo recibirá un diploma en formato físico y digital.',
+	},
+];
+---
+
+<section class="faq" id="preguntas-frecuentes" aria-labelledby="faq-title">
+	<div class="inner">
+		<h2 class="t-h2" id="faq-title">Preguntas frecuentes</h2>
+		<div>
+			{questions.map(({ question, answer }) => (
+				<details>
+					<summary class="t-body-bold">{question}</summary>
+					<p class="t-body">{answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq {
+		background: var(--surface-white);
+		color: var(--color-ink);
+		padding: var(--section-padding) var(--page-margin);
+	}
+
+	.inner {
+		display: grid;
+		gap: 32px;
+		max-width: var(--content-max);
+		margin-inline: auto;
+	}
+
+	details {
+		border-bottom: 1px solid var(--color-ink);
+	}
+
+	summary {
+		cursor: pointer;
+		min-height: var(--tap-min);
+		padding-block: 16px;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	details p {
+		padding-bottom: 20px;
+	}
+
+	@media (min-width: 960px) {
+		.inner {
+			grid-template-columns: 1fr 2fr;
+		}
+	}
+</style>

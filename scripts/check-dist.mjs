@@ -79,6 +79,15 @@ expect(/<nav class="site-nav__links"[\s\S]*?href="#ubicacion"/.test(html), 'desk
 expect(/class="[^"]*hero__address[^"]*"[^>]*href="#ubicacion"|href="#ubicacion"[^>]*class="[^"]*hero__address/.test(html), 'hero address should link to #ubicacion');
 expect(/class="[^"]*hero__deadline[^"]*"[^>]*>Inscripciones hasta el 8 de enero de 2027/.test(html), 'hero should show the enrollment deadline');
 
+// Parents can read the answers without JavaScript.
+const answers = [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)]
+	.map(([, body]) => body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+expect(html.includes('Preguntas frecuentes'), 'missing FAQ heading');
+expect(answers.some((a) => /Oratoria/i.test(a) && /experiencia/i.test(a)), 'missing Oratoria prerequisites');
+expect(answers.some((a) => /personal del colegio/i.test(a) && /profesor|docente/i.test(a)), 'missing staff clarification');
+expect(answers.some((a) => /diploma/i.test(a) && /físico/i.test(a) && /digital/i.test(a)), 'missing diploma formats');
+expect(!answers.some((a) => /Matemática/i.test(a) && /muestra|presentación final/i.test(a)), 'Matemática showcase is not confirmed');
+
 // S4: SEO basics.
 const SITE = 'https://turing.jahattrinidad.com/';
 const meta = (key, value) => html.match(new RegExp(`<meta[^>]*(?:name|property)="${key}"[^>]*content="([^"]*)"`))?.[1] ?? value;
@@ -113,6 +122,17 @@ if (ldMatch) {
 	const org = graph.find((node) => node['@type'] === 'EducationalOrganization');
 	expect(!('telephone' in (org ?? {})), 'JSON-LD organization should not advertise a phone for calls');
 	expect(org?.address?.streetAddress === 'Av. Ilo 510', 'JSON-LD organization should carry the address');
+	const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+	for (const [label, profile] of Object.entries({
+		Facebook: 'https://www.facebook.com/academiaturing.desaguadero',
+		TikTok: 'https://www.tiktok.com/@turing.desaguadero',
+	})) {
+		const link = footer.match(/<a\b[^>]*>[\s\S]*?<\/a>/g)?.find((a) => attr(a, 'href') === profile) ?? '';
+		const handle = label === 'Facebook' ? '@academiaturing.desaguadero' : '@turing.desaguadero';
+		expect(attr(link, 'aria-label') === `${label}: ${handle}` && /<svg\b[^>]*aria-hidden="true"/.test(link), `missing accessible ${label} icon link`);
+		expect(link.replace(/<[^>]+>/g, '').trim() === handle, `missing visible ${label} handle`);
+		expect(org?.sameAs?.includes(profile), `missing organization profile: ${profile}`);
+	}
 	const courseNodes = graph.filter((node) => node['@type'] === 'Course');
 	expect(courseNodes.length === 4, 'JSON-LD should list four courses');
 	for (const node of courseNodes) {

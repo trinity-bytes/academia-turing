@@ -1,3 +1,5 @@
+import { SOCIAL_PROFILES } from './social';
+
 export const SITE_NAME = 'Academia Turing';
 /** From `site` in astro.config.mjs, so canonical and JSON-LD URLs cannot drift. */
 export const SITE_URL = new URL('/', import.meta.env.SITE ?? 'https://turing.jahattrinidad.com').href;
@@ -60,6 +62,7 @@ export function structuredData() {
 		'@id': `${SITE_URL}#academia`,
 		name: SITE_NAME,
 		url: SITE_URL,
+		sameAs: SOCIAL_PROFILES.map(({ href }) => href),
 		address: ADDRESS,
 		location: CAMPUS,
 		areaServed: 'Desaguadero, Puno',
