@@ -1,0 +1,50 @@
+---
+// Tilted pill with ink outline (Figma "Sticker"). Coral ones stay above 18.66 px bold: ink on coral is 4:1.
+interface Props {
+	tone?: 'coral' | 'mint' | 'paper';
+	/** Degrees; negative leans to the left. */
+	tilt?: number;
+	class?: string;
+}
+
+const { tone = 'coral', tilt = -2, class: className } = Astro.props;
+---
+
+<p class:list={['sticker', `sticker--${tone}`, className]} style={`--tilt: ${tilt}deg`}><slot /></p>
+
+<style>
+	.sticker {
+		width: fit-content;
+		padding: 0.36em 0.84em;
+		border: 0.09em solid var(--color-ink);
+		/* Pill on one line, rounded card if a long label wraps on a very narrow screen. */
+		border-radius: 1.3em;
+		box-shadow: 0 0.15em 0 var(--color-ink);
+		color: var(--color-ink);
+		font-size: var(--sticker-size, 1rem);
+		font-weight: 700;
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+		rotate: var(--tilt);
+	}
+	.sticker--coral {
+		background: var(--color-coral);
+		font-size: var(--sticker-size, 1.1875rem);
+	}
+	.sticker--mint {
+		background: var(--color-mint);
+	}
+	.sticker--paper {
+		background: var(--color-paper);
+	}
+
+	@media (min-width: 960px) {
+		.sticker {
+			font-size: var(--sticker-size, 1.125rem);
+		}
+		.sticker--coral {
+			font-size: var(--sticker-size, 1.25rem);
+		}
+	}
+</style>

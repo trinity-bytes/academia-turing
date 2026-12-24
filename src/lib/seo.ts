@@ -1,3 +1,4 @@
+import { ACTIVITIES } from './activities';
 import { SOCIAL_PROFILES } from './social';
 
 export const SITE_NAME = 'Academia Turing';
@@ -22,39 +23,6 @@ const CAMPUS = {
 	geo: { '@type': 'GeoCoordinates', latitude: -16.568344, longitude: -69.04408 },
 } as const;
 
-/** Activities and fees from openspec/specs/summer-program/spec.md and the landing copy. */
-const ACTIVITIES = [
-	{
-		slug: 'matematica',
-		name: 'Matemática',
-		description: 'Usa la lógica y el pensamiento crítico para comparar soluciones a problemas de la vida diaria.',
-		price: 120,
-		classes: 15,
-	},
-	{
-		slug: 'ingles',
-		name: 'Inglés',
-		description: 'Empieza desde cero o refuerza lo que sabes, hasta conversar en inglés con confianza.',
-		price: 120,
-		classes: 15,
-	},
-	{
-		slug: 'videojuegos',
-		name: 'Creación de videojuegos con inteligencia artificial',
-		description:
-			'Convierte tus ideas en un videojuego. Aprende a usar herramientas de IA de última generación y técnicas actuales de diseño.',
-		price: 110,
-		classes: 10,
-	},
-	{
-		slug: 'oratoria',
-		name: 'Oratoria',
-		description: 'Aprende a expresar tus ideas, argumentar, exponer y debatir con seguridad frente a un grupo.',
-		price: 110,
-		classes: 10,
-	},
-] as const;
-
 /** JSON-LD graph: the academy plus one Course per activity. */
 export function structuredData() {
 	const organization = {
@@ -69,7 +37,7 @@ export function structuredData() {
 	};
 	const courses = ACTIVITIES.map((activity) => ({
 		'@type': 'Course',
-		name: activity.name,
+		name: `${activity.kind} de ${activity.name}`,
 		description: activity.description,
 		inLanguage: 'es',
 		provider: { '@id': organization['@id'] },
