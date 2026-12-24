@@ -1,0 +1,30 @@
+---
+import { MAPS_URL } from '../lib/campus';
+---
+
+<a class="maps-link t-body-bold" href={MAPS_URL} target="_blank" rel="noopener">
+	<span class="maps-link__label">Abrir en Google Maps</span>
+	<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+		<path d="M2 1.5h8.5V10M10 2 1.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+	<span class="visually-hidden">(se abre en una pestaña nueva)</span>
+</a>
+
+<style>
+	.maps-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		text-decoration: none;
+	}
+	.maps-link__label {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	@media (hover: hover) {
+		.maps-link:hover .maps-link__label {
+			text-decoration-thickness: 2px;
+		}
+	}
+</style>
