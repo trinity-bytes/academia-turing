@@ -1,0 +1,207 @@
+---
+// One teacher: framed photo scene plus three proofs in plain words (Figma "Perfil").
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Headline from './Headline.astro';
+import Sticker from './Sticker.astro';
+
+interface Proof {
+	icon: string;
+	title: string;
+	text: string;
+}
+
+interface Props {
+	id: string;
+	subjects: string;
+	first: string;
+	name: string;
+	tone: 'mint' | 'sun';
+	credential: string;
+	teaches: string;
+	proofs: Proof[];
+	photo: ImageMetadata;
+	photoAlt: string;
+	/** The frame leans left (-2) or right (2). */
+	lean: -2 | 2;
+	/** Photo on the right from 960 px. */
+	reversed?: boolean;
+}
+
+const { id, subjects, first, name, tone, credential, teaches, proofs, photo, photoAlt, lean, reversed = false } =
+	Astro.props;
+---
+
+<article class:list={['profile', reversed && 'profile--reversed']} aria-labelledby={id}>
+	<div class="scene">
+		<div class="scene__board">
+			<slot name="behind" />
+			<div class="frame" style={`rotate: ${lean}deg`}>
+				<Image
+					class="frame__photo"
+					src={photo}
+					alt={photoAlt}
+					widths={[420, 640, 840]}
+					sizes="(min-width: 960px) 420px, 80vw"
+					loading="lazy"
+				/>
+				<i class="rivet rivet--tl"></i><i class="rivet rivet--tr"></i><i class="rivet rivet--bl"></i><i
+					class="rivet rivet--br"></i>
+			</div>
+			<slot name="props" />
+		</div>
+	</div>
+	<div class="about">
+		<Sticker>{subjects}</Sticker>
+		<Headline as="h3" id={id} first={first} strip={name} tone={tone} size="name" />
+		<p class="t-body-bold">{credential}</p>
+		<p class="t-lead">{teaches}</p>
+		<ul class="card proofs">
+			{
+				proofs.map((proof) => (
+					<li>
+						<div class="proofs__icon">
+							<img src={proof.icon} width="84" height="84" alt="" loading="lazy" decoding="async" />
+						</div>
+						<div>
+							<h4 class="t-h4">{proof.title}</h4>
+							<p>{proof.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</article>
+
+<style>
+	.profile {
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		max-width: var(--content-max);
+		margin-inline: auto;
+	}
+	/* The scene is drawn on a 520x650 board; every measure scales with it (1cqw = 5.2 px in Figma). */
+	.scene {
+		container-type: inline-size;
+		width: 100%;
+		max-width: 520px;
+		margin-inline: auto;
+	}
+	.scene__board {
+		position: relative;
+		aspect-ratio: 520 / 650;
+	}
+	.scene__board :global(.prop) {
+		position: absolute;
+		max-width: none;
+		height: auto;
+	}
+	.frame {
+		position: absolute;
+		top: 2.72%;
+		left: 7.6%;
+		width: 86.54%;
+		height: 86.15%;
+		padding: 2.02cqw;
+		border: 0.92cqw solid var(--color-ink);
+		border-radius: 6.3cqw;
+		background: var(--color-gold);
+		box-shadow:
+			inset 0 0 0 0.35cqw var(--color-gold),
+			inset 0 0 0 0.9cqw var(--surface-oratory),
+			0 1.66cqw 0 var(--color-ink);
+	}
+	.frame :global(.frame__photo) {
+		width: 100%;
+		height: 100%;
+		border: 0.92cqw solid var(--color-ink);
+		border-radius: 4cqw;
+		object-fit: cover;
+	}
+	.rivet {
+		position: absolute;
+		width: 4.42cqw;
+		height: 4.42cqw;
+		border: 0.83cqw solid var(--color-ink);
+		border-radius: 50%;
+		background: var(--color-coral);
+	}
+	.rivet--tl,
+	.rivet--tr {
+		top: -0.55cqw;
+	}
+	.rivet--bl,
+	.rivet--br {
+		bottom: -0.55cqw;
+	}
+	.rivet--tl,
+	.rivet--bl {
+		left: -0.55cqw;
+	}
+	.rivet--tr,
+	.rivet--br {
+		right: -0.55cqw;
+	}
+
+	.about {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 18px;
+		min-width: 0;
+	}
+	.proofs {
+		width: 100%;
+		margin: 0;
+		padding: 6px 20px 6px 16px;
+		list-style: none;
+	}
+	.proofs li {
+		display: grid;
+		grid-template-columns: 64px minmax(0, 1fr);
+		align-items: center;
+		gap: 14px;
+		padding-block: 18px;
+	}
+	.proofs li + li {
+		border-top: 2px solid var(--color-hairline);
+	}
+	.proofs__icon img {
+		width: 100%;
+		height: 64px;
+		object-fit: contain;
+	}
+	.proofs p {
+		margin-top: 4px;
+	}
+
+	@media (min-width: 960px) {
+		.profile {
+			display: grid;
+			grid-template-columns: minmax(0, 520fr) minmax(0, 632fr);
+			align-items: center;
+			gap: clamp(40px, 4.4vw, 64px);
+		}
+		.profile--reversed {
+			grid-template-columns: minmax(0, 632fr) minmax(0, 520fr);
+		}
+		.profile--reversed .scene {
+			order: 2;
+		}
+		.about {
+			gap: 22px;
+		}
+		.proofs {
+			padding: 8px 28px 8px 24px;
+		}
+		.proofs li {
+			grid-template-columns: 84px minmax(0, 1fr);
+			gap: 20px;
+		}
+		.proofs__icon img {
+			height: 84px;
+		}
+	}
+</style>

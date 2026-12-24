@@ -26,14 +26,5 @@ export default defineConfig({
 			subsets: ['latin'],
 			fallbacks: ['sans-serif'],
 		},
-		{
-			name: 'IBM Plex Mono',
-			cssVariable: '--font-mono',
-			provider: fontProviders.fontsource(),
-			weights: [700],
-			styles: ['normal'],
-			subsets: ['latin'],
-			fallbacks: ['monospace'],
-		},
 	],
 });

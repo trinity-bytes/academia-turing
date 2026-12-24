@@ -40,9 +40,20 @@ a {
 	color: inherit;
 }
 
+::selection {
+	background: var(--color-ink);
+	color: var(--color-paper);
+}
+
+/* Two rings: ink reads on the light sections and paper on the dark ones. */
 :focus-visible {
-	outline: 3px solid var(--color-coral);
+	outline: 3px solid var(--color-ink);
 	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--color-paper);
+}
+.on-dark :focus-visible {
+	outline-color: var(--color-mint);
+	box-shadow: none;
 }
 
 /* Text styles. Names match the Figma styles without the breakpoint prefix. */
@@ -64,12 +75,26 @@ a {
 .t-body-bold { font-size: var(--text-body); line-height: 1.5; font-weight: 700; letter-spacing: -0.02em; }
 .t-small { font-size: var(--text-small); line-height: 1.45; }
 .t-label { font-size: var(--text-label); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
-.t-eyebrow {
-	font-family: var(--font-mono);
-	font-weight: 700;
-	font-size: var(--text-eyebrow);
-	line-height: 1.3;
-	letter-spacing: 0.05em;
+
+/* Shared pieces of the playful style (Figma "Landing v2"). */
+
+/* Section shell: flat color, centered content. */
+.section {
+	padding: var(--section-top) var(--page-margin) var(--section-bottom);
+	color: var(--color-ink);
+}
+.section__inner {
+	max-width: var(--content-max);
+	margin-inline: auto;
+}
+
+/* Cream card with ink outline and solid drop. */
+.card {
+	border: 3px solid var(--color-ink);
+	border-radius: var(--card-radius);
+	background: var(--color-paper);
+	color: var(--color-ink);
+	box-shadow: 0 var(--card-drop) 0 var(--card-drop-color, var(--color-ink));
 }
 
 .visually-hidden {

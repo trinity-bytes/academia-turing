@@ -96,7 +96,8 @@ The full package SHALL also include academy merchandise, with the specific item 
 
 ### Requirement: Afternoon timetable
 The program SHALL treat the [weekly schedule](#weekly-schedule) as a proposal
-that may change with demand.
+that may change with demand. The academy SHALL confirm each family's schedule on WhatsApp
+no later than Sunday, January 10, 2027, one day before classes start.
 
 #### Scenario: Planning both courses for group B
 - **WHEN** a parent checks the Monday, Wednesday and Friday schedule
