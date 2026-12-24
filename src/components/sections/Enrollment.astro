@@ -1,33 +1,33 @@
 ---
-import WhatsAppCta from '../WhatsAppCta.astro';
-import { WHATSAPP_MESSAGES } from '../../lib/contact';
+// Closing call to action (Figma 455:9011 mobile, 455:8652 desktop).
+import Headline from '../Headline.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { PHONE_DISPLAY, WHATSAPP_MESSAGES } from '../../lib/contact';
 import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
 ---
 
-<section class="enrollment" id="matriculas" aria-labelledby="enrollment-title">
-	<div class="enrollment__inner">
-		<div class="enrollment__text">
-			<header class="enrollment__header">
-				<p class="t-eyebrow">MATRÍCULAS</p>
-				<h2 class="t-h2" id="enrollment-title">¿Qué quiere aprender tu hijo o hija este verano?</h2>
-				<p class="t-lead">
-					Cuéntanos su edad y qué le interesa aprender. Te ayudamos a elegir un grupo y confirmar el horario.
-				</p>
-			</header>
-			<div class="enrollment__closing">
-				<p class="t-body-bold enrollment__deadline">
-					<span>Inscripciones hasta el 8 de enero de 2027</span>{' '}
-					<span class="enrollment__deadline-end">o hasta agotar vacantes.</span>
-				</p>
-				<div class="enrollment__action">
-					<WhatsAppCta location="enrollment" message={WHATSAPP_MESSAGES.enrollment} />
-					<div class="enrollment__alpaca" aria-hidden="true">
-						<img src={alpacaUrl} width="268" height="255" alt="" loading="lazy" decoding="async" />
-					</div>
+<section class="section enrollment" id="matriculas" aria-labelledby="enrollment-title">
+	<div class="section__inner inner">
+		<div class="text">
+			<Headline
+				class="enrollment__title"
+				id="enrollment-title"
+				first="¡Que no se queden"
+				strip="sin su lugar!"
+				tone="sun"
+			/>
+			<p class="t-lead">
+				Escríbenos sin compromiso y te ayudamos a elegir el grupo y el horario para tus hijos.
+			</p>
+			<div class="action">
+				<div class="contact">
+					<WhatsAppButton location="enrollment" message={WHATSAPP_MESSAGES.enrollment} />
+					<p class="t-h4 number"><span class="visually-hidden">WhatsApp: </span>{PHONE_DISPLAY}</p>
 				</div>
+				<p>Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
 			</div>
 		</div>
-		<div class="enrollment__alpaca enrollment__alpaca--wide" aria-hidden="true">
+		<div class="art" aria-hidden="true">
 			<img src={alpacaUrl} width="268" height="255" alt="" loading="lazy" decoding="async" />
 		</div>
 	</div>
@@ -35,80 +35,94 @@ import alpacaUrl from '../../assets/enrollment/alpaca.svg?url';
 
 <style>
 	.enrollment {
+		padding-bottom: 0;
 		background: var(--color-mint);
-		color: var(--color-ink);
-		padding: var(--section-padding) var(--page-margin);
+		overflow: hidden;
 	}
-	.enrollment__inner {
-		max-width: var(--content-max);
-		margin-inline: auto;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	.enrollment__text {
+	.text {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 32px;
-		width: 100%;
-		max-width: 640px;
+		gap: 22px;
 	}
-	.enrollment__header {
+	.action {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: 16px;
 	}
-	.enrollment__closing {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
-		width: 100%;
-	}
-	.enrollment__deadline-end {
-		display: block;
-	}
-	/* Mobile: the alpaca gets its own row, large enough to read as an illustration. */
-	.enrollment__action {
+	.contact {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 24px;
+		gap: 12px;
 	}
-	.enrollment__alpaca {
-		flex: none;
-		width: 200px;
+	.number {
+		white-space: nowrap;
+		user-select: all;
 	}
-	.enrollment__action > .enrollment__alpaca {
-		align-self: center;
-		margin-bottom: calc(-1 * var(--section-padding));
+	/* The circle sinks behind the woven band; only the mascot is animated. */
+	.art {
+		position: relative;
+		width: 270px;
+		height: 237px;
+		margin: 32px auto 0;
 	}
-	.enrollment__alpaca img {
-		width: 100%;
+	.art::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		aspect-ratio: 1;
+		border: 4px solid var(--color-ink);
+		border-radius: 50%;
+		background: var(--color-sun);
+	}
+	.art img {
+		position: absolute;
+		top: 5.6%;
+		left: 4%;
+		width: 98%;
+		max-width: none;
 		height: auto;
-	}
-	/* The large illustration only exists in the desktop layout. */
-	.enrollment__alpaca--wide {
-		display: none;
 	}
 
 	@media (min-width: 960px) {
-		.enrollment__text {
-			gap: 48px;
+		.enrollment {
+			padding-top: 0;
 		}
-		.enrollment__header {
-			gap: 24px;
+		.inner {
+			display: grid;
+			grid-template-columns: minmax(0, 660fr) minmax(0, 556fr);
+			align-items: end;
 		}
-		.enrollment__deadline-end {
-			display: inline;
+		.text {
+			gap: 32px;
+			padding-block: 112px;
 		}
-		.enrollment__action > .enrollment__alpaca {
-			display: none;
+		/* Figma sets this one headline at the display size on desktop. */
+		.enrollment :global(.enrollment__title) {
+			font-size: clamp(3.25rem, 5.55vw, 5rem);
+			line-height: 0.96;
 		}
-		.enrollment__alpaca--wide {
-			display: block;
-			width: 268px;
+		.action {
+			gap: 20px;
+		}
+		.contact {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 12px 28px;
+		}
+		.art {
+			width: min(500px, 100%);
+			height: auto;
+			aspect-ratio: 500 / 470;
+			margin: 0 0 0 auto;
+		}
+		.art::before {
+			border-width: 5px;
+		}
+		.art img {
+			top: 4.8%;
 		}
 	}
 </style>

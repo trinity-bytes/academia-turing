@@ -3,14 +3,14 @@
 ## Purpose
 
 Guide Spanish-speaking parents from a campaign ad to an informed WhatsApp
-inquiry. The criteria describe the design target, not implemented behavior.
+inquiry. The criteria describe landing v2 (approved on 2026-12-24) as implemented.
 
 ## Faculty reference for landing copy
 
-These profiles summarize the [academy brief](https://docs.google.com/document/d/1eEU2Au2XtFmly2mKXzo2xACoudkkUJ9LAkGln-taIQI/edit?usp=sharing); they do not assign additional teaching roles.
+Facts confirmed by the academy. The landing states them in plain words; it does not assign additional teaching roles.
 
-- **Andrea Céspedes:** Political scientist (UPC) with a bachelor's degree in Philosophy, Politics, Economics and Law from the University of Arizona. Four years at St. George's College in Lima as lead teacher and MUN debate program coordinator. Experience teaching English to schoolchildren and participating in international events. Cambridge C1 Advanced.
-- **Jahat Trinidad:** Software Engineering student at UPC. Designed and taught an introductory web development and content creation course for secondary students in Madre de Dios. Built web and mobile applications, including Viora, an AI-assisted platform for olive growers in southern Peru. More than three years of prior graphic design experience.
+- **Andrea Céspedes (Oratoria e Inglés):** advanced English certificate (Cambridge C1 Advanced). In 2026 the students she trained won 46 awards in debate events, mostly in English. She travelled with them to Switzerland, where they visited the UN headquarters, and twice to Panama. She also studied in Colombia and in Slovenia, where she took a course in English and earned the top grade. Do not name the school in Lima.
+- **Jahat Trinidad (Videojuegos con IA y Matemática):** studies engineering at UPC. Taught secondary students and completed a 120-hour teacher training course. Won first place with his team in a 2026 university contest with a proposal for early huaico warnings; always credit the team. Builds video games, mobile apps and websites.
 
 ## Requirements
 
@@ -21,44 +21,63 @@ for parents first and students second.
 #### Scenario: Arriving from a digital ad
 - **WHEN** a parent opens either layout
 - **THEN** they can identify the season, dates and location, compare the four activities by age, review schedules and find teacher credentials
-- **AND** the hero shows “Cursos y talleres” and “Av. Ilo 510, Desaguadero, Puno”
-- **AND** the English and public speaking teacher's profile highlights Model United Nations (MUN) experience and Cambridge C1 Advanced certification
+- **AND** the hero shows “¡Vacaciones útiles 2027!”, the four activities, the ages, the dates, the prices and “Colegio Luciano Chambi, Av. Ilo 510”
 
-#### Scenario: Reviewing activities and teachers
+#### Scenario: Following the page
+- **WHEN** a family scrolls through either layout
+- **THEN** the sections appear in this order: hero, activities, schedules, prices, teachers, location, frequent questions and enrollment
+- **AND** a single row of the woven pattern closes the hero and precedes the footer
+
+#### Scenario: Reviewing activities
 - **WHEN** a family browses the activities
 - **THEN** Matemática and Inglés appear together first, followed by Videojuegos con IA and Oratoria
-- **AND** Jahat Trinidad is labeled “Matemática y Tecnología”; his bio covers teaching web development to secondary students, studying Software Engineering at UPC and developing web and mobile software such as Viora
 
 #### Scenario: Comparing enrollment costs
 - **WHEN** a parent compares individual activities and bundles
 - **THEN** the class counts, prices and savings match the [program fees](../summer-program/spec.md#requirement-program-fees)
-- **AND** the full package highlights 50 classes of 50 minutes (15 per course and 10 per workshop), averaging S/ 6.40 per class
+- **AND** the full package highlights 50 classes of 50 minutes (15 per course and 10 per workshop)
 - **AND** shared materials and incentives appear above the options, while the full package mentions a branded souvenir without specifying the item
 
 #### Scenario: Comparing learning outcomes
 - **WHEN** a family reads the activity cards
-- **THEN** Matemática reads “Usa la lógica y el pensamiento crítico para comparar soluciones a problemas de la vida diaria.”
-- **AND** Inglés reads “Empieza desde cero o refuerza lo que sabes, hasta conversar en inglés con confianza.”
-- **AND** “Creación de videojuegos con inteligencia artificial” reads “Convierte tus ideas en un videojuego. Aprende a usar herramientas de IA de última generación y técnicas actuales de diseño.”
-- **AND** Oratoria reads “Aprende a expresar tus ideas, argumentar, exponer y debatir con seguridad frente a un grupo.”
+- **THEN** Matemática reads “Tu hijo aprenderá a pensar paso a paso y a resolver problemas de la vida diaria.”
+- **AND** Inglés reads “Tu hijo podrá empezar desde cero o reforzar lo que sabe, hasta conversar en inglés con confianza.”
+- **AND** Videojuegos con IA reads “Tu hijo creará su propio videojuego con ayuda de la inteligencia artificial.”
+- **AND** Oratoria reads “Tu hijo aprenderá a expresar sus ideas, exponer y debatir con seguridad frente a un grupo.”
 
 #### Scenario: Exploring the video game workshop
 - **WHEN** a parent reviews the landing page
 - **THEN** neither the workshop card nor the pricing section displays the prerequisites
 - **AND** the [workshop requirements](../summer-program/spec.md#requirement-included-benefits-and-equipment) are reserved for the parent PDF and individual consultation
 
+### Requirement: Plain teacher profiles
+The page SHALL present Miss Andrea first and Profe Jahat second, each with an approved photo, the subjects they teach and three proofs that a parent can understand without knowing certificates or acronyms.
+
+#### Scenario: Reading a credential
+- **WHEN** a parent reads a teacher's profile
+- **THEN** every credential explains what it means for their children, as in “Tiene certificado de inglés avanzado”
+- **AND** the text does not mention C1, MUN, Cambridge or any other unexplained term
+
+### Requirement: Calm visual language
+The page SHALL use the campaign's playful style (flat section colors, tilted headline strips, stickers and cards with a solid drop) with less decoration than social posts.
+
+#### Scenario: Reviewing decoration
+- **WHEN** a reviewer follows the page on mobile or desktop
+- **THEN** light rays appear only inside the hero circle, and no sparkles sit behind content
+
 ### Requirement: Mascot scenes
-Both layouts SHALL use the six reusable alpaca illustrations as section-specific guides.
+Both layouts SHALL use the alpaca illustrations as section-specific guides.
 
 #### Scenario: Reviewing the illustration set
 - **WHEN** a reviewer follows the page on mobile or desktop
-- **THEN** one scene accompanies each of the four activities, one accompanies schedules and one accompanies enrollment
+- **THEN** a scene accompanies the hero, each activity, each teacher and enrollment
+- **AND** desktop screens also show one beside the schedules, the prices and the questions when there is room
 
 ### Requirement: Personal attention in small groups
 Both heroes SHALL lead with personalized teaching, not enrollment numbers.
 The headline SHALL read “Atención personalizada para tus hijos.”
 The subtitle SHALL explain how small groups support individualized teaching:
-“Grupos reducidos de hasta 15 estudiantes para adaptar cada clase al ritmo de cada estudiante.”
+“Grupos de hasta 15 estudiantes, para atender a cada uno a su ritmo.”
 
 #### Scenario: A parent checks group size
 - **WHEN** a parent reads the hero subtitle
@@ -67,24 +86,39 @@ The subtitle SHALL explain how small groups support individualized teaching:
 
 ### Requirement: Schedule accuracy
 Both layouts SHALL show the start and end of every [afternoon slot](../summer-program/spec.md#weekly-schedule)
-and state “1 hora pedagógica (50 minutos)” per class in the schedule and full package.
+and state that classes take place in the afternoon and last 50 minutes.
+The section SHALL commit to the [confirmation deadline](../summer-program/spec.md#requirement-afternoon-timetable).
 
 #### Scenario: Reading the schedule note
 - **WHEN** a parent checks pickup times
-- **THEN** the only caveat is “Solo se unirán grupos si hay muy pocos inscritos. El horario se confirmará por WhatsApp.”
+- **THEN** the introduction reads “Te confirmaremos el horario por WhatsApp, a más tardar el domingo 10 de enero.”
+- **AND** the only caveat is “Solo se unirán grupos si hay muy pocos inscritos. Aun así, serán de hasta 15 estudiantes.”
+- **AND** the link below it reads “Preguntar por el horario”
 
 #### Scenario: Comparing video game groups
 - **WHEN** a parent checks the proposed Tuesday and Thursday sessions
 - **THEN** Videojuegos 1 is listed at 4:00–4:50 PM and Videojuegos 2 at 5:00–5:50 PM without guaranteeing either slot
 
 ### Requirement: Campus location
-Both layouts SHALL show “Dónde encontrarnos” between pricing and enrollment,
-with a reference map and the address in readable text.
+Both layouts SHALL show “Dónde encontrarnos” between the teachers and the frequent questions,
+with a sketch map from the Plaza de Armas, the walking steps and the address in readable text.
 
 #### Scenario: Finding the school
 - **WHEN** a family checks the location
 - **THEN** the section identifies Colegio Adventista Luciano Chambi, Av. Ilo 510, Desaguadero, Puno
-- **AND** the marker on the attributed OpenStreetMap preview and the [Google Maps link](https://www.google.com/maps/search/?api=1&query=-16.568344%2C-69.04408) point to the same campus coordinates
+- **AND** the sketch shows the route along Av. Ilo, Jr. Cristo Rey and Av. Cultura, stays legible on a phone and credits OpenStreetMap as its data source
+- **AND** the [Google Maps link](https://www.google.com/maps/search/?api=1&query=-16.568344%2C-69.04408) points to the campus coordinates
+
+#### Scenario: Walking from the plaza
+- **WHEN** a parent does not use the map
+- **THEN** three numbered steps explain the 8-minute walk from the Plaza de Armas
+
+### Requirement: Frequent questions
+Both layouts SHALL answer eleven parents' questions before enrollment, with safety and trust first and the first answer open.
+
+#### Scenario: Opening an answer
+- **WHEN** a parent selects a question by touch or keyboard
+- **THEN** its answer opens without JavaScript and the others keep their state
 
 ### Requirement: WhatsApp enrollment
 The primary enrollment action SHALL direct families to WhatsApp for an inquiry.
@@ -121,11 +155,11 @@ Notices, conditions, deadlines and disclaimers SHALL use impersonal phrasing.
 
 #### Scenario: Reading an invitation
 - **WHEN** the copy invites a parent to act or speaks to them directly
-- **THEN** it uses “tú”, as in “Cuéntanos su edad y qué le interesa aprender.”
+- **THEN** it uses “tú”, as in “Escríbenos sin compromiso y te ayudamos a elegir el grupo y el horario para tus hijos.”
 
 #### Scenario: Reading a condition
 - **WHEN** the copy states a condition, deadline or caveat
-- **THEN** it is impersonal, as in “Solo se unirán grupos si hay muy pocos inscritos. El horario se confirmará por WhatsApp.” and “Descuento según la cantidad de actividades”
+- **THEN** it is impersonal, as in “Solo se unirán grupos si hay muy pocos inscritos.”
 
 #### Scenario: Comparing breakpoints
 - **WHEN** a reviewer compares the mobile and desktop layouts
@@ -133,11 +167,11 @@ Notices, conditions, deadlines and disclaimers SHALL use impersonal phrasing.
 
 ### Requirement: Pricing ladder
 Both layouts SHALL group prices by activity count in four tiers (1, 2, 3 and 4 activities), with visual emphasis increasing toward the full package.
-The full package SHALL show “Recomendado”, the separate total S/ 460 struck through, S/ 320, “Ahorras S/ 140 · 30%” and “50 clases · S/ 6.40 por clase”.
+The full package SHALL show “Recomendado”, the separate total S/ 460 struck through, S/ 320, “Ahorras S/ 140 · 30%” and “50 clases de 50 minutos”.
 
 #### Scenario: Comparing tiers
 - **WHEN** a parent scans the pricing section
-- **THEN** each tier shows its savings (S/ 30, S/ 60 or S/ 140) and its starting price, and each combination keeps its class count, final price and struck list price
+- **THEN** each discounted tier shows its savings (S/ 30, S/ 60 or S/ 140), and each combination keeps its class count, final price and struck list price
 
 #### Scenario: Recognizing activities in the package
 - **WHEN** a parent reads the full package
@@ -145,12 +179,12 @@ The full package SHALL show “Recomendado”, the separate total S/ 460 struck 
 
 #### Scenario: Reading the tiers
 - **WHEN** the section is viewed on either layout
-- **THEN** the tiers appear in descending order (4, 3, 2, 1 activities): top to bottom on mobile, left to right on desktop
+- **THEN** the tiers appear in descending order (4, 3, 2, 1 activities): top to bottom on mobile, left to right on wide desktop screens; between both, the full package takes its own row
 - **AND** “¿Ya elegiste tres? Por S/ 30 o S/ 40 más, llevas las cuatro.” appears inside the 3-activity tier
 
 #### Scenario: Seeing the promotion in the hero
 - **WHEN** a parent reads the hero facts on either layout
-- **THEN** a highlighted line below them reads “Promociones por más cursos: ahorra hasta S/ 140”
+- **THEN** a highlighted sticker reads “Las 4 por S/ 320”
 
 ### Requirement: Honest pricing persuasion
 The pricing section SHALL state “¿Ya elegiste tres? Por S/ 30 o S/ 40 más, llevas las cuatro.”

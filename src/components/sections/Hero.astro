@@ -1,41 +1,56 @@
 ---
+// Hero (Figma 451:6472 mobile, 451:5591 desktop). Rays stay inside the circle; nothing else sparkles.
+import Headline from '../Headline.astro';
+import Sticker from '../Sticker.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
+import { money } from '../../lib/activities';
 import alpacaUrl from '../../assets/hero/alpaca.svg?url';
 ---
 
 <section id="inicio" class="hero" aria-labelledby="hero-title">
 	<div class="hero__inner">
 		<div class="hero__text">
-			<div class="hero__intro">
-				<p class="t-eyebrow hero__eyebrow">VACACIONES ÚTILES · VERANO 2027 · DESAGUADERO</p>
-				<h1 id="hero-title" class="t-display hero__title">
-					<span>Atención</span> <span>personalizada</span> <span>para tus hijos.</span>
-				</h1>
-				<p class="t-lead hero__lead">
-					Grupos reducidos de hasta 15 estudiantes para adaptar cada clase al ritmo de cada estudiante.
-				</p>
+			<Sticker class="hero__sticker">¡Vacaciones útiles 2027!</Sticker>
+			<Headline
+				as="h1"
+				id="hero-title"
+				size="display"
+				class="hero__title"
+				first="Atención personalizada"
+				strip="para tus hijos."
+			/>
+			<div class="hero__offer">
+				<p class="hero__activities">Matemática, Inglés, Oratoria y Videojuegos con IA</p>
+				<p class="t-lead">Grupos de hasta 15 estudiantes, para atender a cada uno a su ritmo.</p>
 			</div>
-			<div class="hero__facts-cta">
-				<p class="t-body-bold hero__facts">
-					<span>Matemática, Inglés, Videojuegos con IA y Oratoria</span>
-					<span>8 a 17 años · 11 ene – 12 feb</span>
-					<span><a class="hero__address" href="#ubicacion">Av. Ilo 510, Desaguadero, Puno</a></span>
-					<span>Cursos S/ 120 · Talleres S/ 110</span>
-				</p>
-				<p class="t-label hero__promo">Promociones por más cursos: ahorra hasta S/ 140</p>
-				<p class="t-small hero__deadline">Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
+			<div class="hero__facts">
+				<Sticker tone="paper" tilt={1.5}>8 a 17 años</Sticker>
+				<Sticker tone="paper" tilt={-1.5}>11 ene – 12 feb</Sticker>
+				<Sticker tone="mint" tilt={1.5}>Las 4 por {money(320)}</Sticker>
+			</div>
+			<div class="hero__place">
+				<p class="t-body-bold">Cursos {money(120)} · Talleres {money(110)}</p>
+				<p><a class="hero__address" href="#ubicacion">Colegio Luciano Chambi, Av. Ilo 510</a></p>
+			</div>
+			<div class="hero__action">
 				<WhatsAppCta location="hero">
-					<a class="t-label hero__more" href="#talleres">Ver cursos y talleres&nbsp; <span aria-hidden="true">↓</span></a>
+					<a class="t-label hero__more" href="#talleres">
+						Ver cursos y talleres
+						<svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+							<path d="M7 1.5v13M1.5 9 7 14.5 12.5 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</a>
 				</WhatsAppCta>
+				<p class="t-small hero__deadline">Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
 			</div>
 		</div>
 		<picture class="hero__art">
 			<img
 				class="hero__img"
 				src={alpacaUrl}
-				width="600"
-				height="626"
-				alt="Alpaca con gafas rojas y un lápiz detrás de la oreja, rodeada de un cubo, un control de videojuegos y globos de conversación."
+				width="768"
+				height="660"
+				alt="Alpaca con gafas rojas y bufanda, rodeada de un control de videojuegos, un cubo con signos de sumar y multiplicar, un globo de diálogo y un micrófono."
 				fetchpriority="high"
 				decoding="async"
 			/>
@@ -45,131 +60,131 @@ import alpacaUrl from '../../assets/hero/alpaca.svg?url';
 
 <style>
 	.hero {
-		background: var(--color-paper);
+		background: var(--surface-oratory);
 		color: var(--color-ink);
 		overflow: hidden;
 	}
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
-		gap: 32px;
-		padding-top: var(--section-padding);
+		gap: 28px;
+		padding: 40px var(--page-margin) 0;
 	}
 	.hero__text {
 		display: flex;
 		flex-direction: column;
-		gap: 32px;
-		padding-inline: var(--page-margin);
-	}
-	.hero__intro {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-	}
-	.hero__title {
-		/* Figma breaks the headline in three lines at every size. */
-		font-size: clamp(var(--text-display), 5.6vw, 5rem);
-	}
-	.hero__title span {
-		display: block;
-	}
-	.hero__facts-cta {
-		display: flex;
-		flex-direction: column;
 		align-items: flex-start;
-		gap: 24px;
+		gap: 22px;
 	}
-	.hero__facts span {
-		display: block;
+	.hero :global(.hero__title) {
+		gap: 0.14em;
 	}
-	.hero__promo {
-		align-self: stretch;
-		margin: 0;
-		padding: 8px 16px;
-		border-radius: 16px;
-		background: var(--color-mint);
+	.hero :global(.hero__title .headline__first) {
+		/* "Atención / personalizada" on every width. */
+		max-width: 6.6em;
+	}
+	.hero__offer {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.hero__activities {
+		font-size: var(--text-lead);
+		font-weight: 700;
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+	}
+	.hero__facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
 	}
 	.hero__address {
-		color: inherit;
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		/* Keeps the taller tap area out of the text rhythm. */
+		margin-block: -8px;
 		text-underline-offset: 4px;
 	}
-	/* Mobile: the sticky bar already shows the deadline. */
-	.hero__deadline {
-		display: none;
-		margin: 0 0 -8px;
-	}
+	/* Mobile: the sticky bar already shows the deadline and the courses follow the hero. */
+	.hero__deadline,
 	.hero__more {
 		display: none;
-		align-items: center;
-		min-height: var(--tap-min);
-		color: var(--color-ink);
-		text-decoration: none;
-	}
-	.hero__more:hover {
-		text-decoration: underline;
 	}
 	.hero__art {
 		display: block;
-		width: 100%;
-		/* Smaller on mobile so the Andean band follows the CTA after a short scroll. */
-		max-width: 300px;
-		margin-inline: auto;
+		width: 108%;
+		max-width: 480px;
+		margin-inline: -4%;
 	}
-	.hero__art img {
-		display: block;
+	.hero__img {
 		width: 100%;
 		height: auto;
+	}
+
+	@media (min-width: 480px) and (max-width: 959.98px) {
+		.hero__art {
+			align-self: center;
+		}
 	}
 
 	@media (min-width: 960px) {
 		.hero__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 596px) minmax(0, 1fr);
-			align-items: center;
-			column-gap: 32px;
-			/* Scale vertical rhythm with viewport height so the Andean band below
-			   stays above the fold on common laptop and desktop screens. */
-			padding-block: clamp(32px, 6svh, var(--section-padding));
-			padding-inline: var(--page-margin);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: 0;
 			max-width: calc(var(--content-max) + 2 * var(--page-margin));
 			margin-inline: auto;
+			padding-top: 0;
 		}
+		/* The vertical rhythm follows the viewport height so the CTA stays above the fold on laptops. */
 		.hero__text {
-			gap: clamp(24px, 3.6svh, 48px);
-			padding-inline: 0;
+			gap: clamp(12px, 2.4svh, 28px);
+			padding-block: clamp(20px, calc(16svh - 88px), 72px);
 		}
-		.hero__intro {
-			gap: clamp(16px, 2.2svh, 24px);
+		.hero :global(.hero__title) {
+			font-size: clamp(3rem, min(5.55vw, 8.6svh), 5rem);
 		}
-		.hero__title {
-			font-size: clamp(3.5rem, min(5.6vw, 7.4svh), 5rem);
-		}
-		.hero__facts-cta {
-			gap: clamp(16px, 2.2svh, 24px);
-		}
-		.hero__lead {
-			max-width: 36rem;
+		.hero__action {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
 		}
 		.hero__deadline {
 			display: block;
 		}
-		.hero__promo {
-			align-self: flex-start;
-			padding: 4px 12px;
-			border-radius: 999px;
+		.hero__facts {
+			--sticker-size: 0.9375rem;
+		}
+		.hero__more:hover {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+		/* The circle runs past the right margin and sinks behind the woven band. */
+		.hero__art {
+			align-self: end;
+			justify-self: center;
+			width: 117%;
+			max-width: min(768px, 92svh);
+			margin-inline: -3.4% -13.6%;
+		}
+	}
+	@media (min-width: 1200px) {
+		.hero__inner {
+			grid-template-columns: minmax(0, 560fr) minmax(0, 656fr);
+		}
+		.hero__facts {
+			--sticker-size: 1.125rem;
 		}
 		.hero__more {
 			display: inline-flex;
-			margin-left: 16px;
-		}
-		.hero__art {
-			justify-self: end;
-			max-width: min(600px, 64svh);
-			margin-inline: 0;
-			/* Figma: the artboard overhangs the 112 px margin (right edge at 67 px). */
-			margin-right: calc(var(--page-margin) * -0.4);
+			align-items: center;
+			gap: 8px;
+			min-height: var(--tap-min);
+			margin-left: 12px;
+			text-decoration: none;
+			white-space: nowrap;
 		}
 	}
 </style>

@@ -1,17 +1,12 @@
 ---
+// Prices by number of activities (Figma 455:8815 mobile, 455:8109 desktop).
+// Amounts come from openspec/specs/summer-program/spec.md.
+import Headline from '../Headline.astro';
+import Sticker from '../Sticker.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
+import { money } from '../../lib/activities';
 import { WHATSAPP_MESSAGES } from '../../lib/contact';
-
-// Prices come from openspec/specs/summer-program/spec.md. "S/" is followed by a
-// non-breaking space so a price never splits across lines.
-const money = (amount: number | string) => `S/ ${amount}`;
-
-interface Combo {
-	label: string;
-	classes: string;
-	price: string;
-	list: string;
-}
+import mathAlpaca from '../../assets/workshops/matematica.svg?url';
 
 const activityChips = [
 	{ label: '15 Matemática', tone: 'math' },
@@ -20,247 +15,160 @@ const activityChips = [
 	{ label: '10 Videojuegos con IA', tone: 'games' },
 ] as const;
 
-const fullPackage = {
-	badge: 'Recomendado',
-	eyebrow: 'LAS 4 · PAQUETE COMPLETO',
-	listPrice: money(460),
-	price: money(320),
-	saving: `Ahorras ${money(140)} · 30%`,
-	perClass: `50 clases · ${money('6.40')} por clase`,
-	hour: '1 hora pedagógica (50 minutos)',
-	souvenir: 'Incluye un recuerdo de Academia Turing.',
-};
-
-const comboTiers: {
-	id: string;
-	title: string;
-	eyebrow: string;
-	saving: string;
-	from: string;
-	combos: Combo[];
-	bridge?: string;
-	tint: 24 | 16;
-}[] = [
+const comboTiers = [
 	{
 		id: 'three',
 		title: '3 actividades',
-		eyebrow: '3 ACTIVIDADES',
-		saving: `Ahorras ${money(60)}`,
-		from: `desde ${money(280)}`,
-		tint: 24,
+		saving: money(60),
 		combos: [
-			{ label: '2 cursos + 1 taller', classes: '40 clases', price: money(290), list: money(350) },
-			{ label: '1 curso + 2 talleres', classes: '35 clases', price: money(280), list: money(340) },
+			{ label: '2 cursos + 1 taller', classes: 40, price: 290, list: 350 },
+			{ label: '1 curso + 2 talleres', classes: 35, price: 280, list: 340 },
 		],
 		bridge: `¿Ya elegiste tres? Por ${money(30)} o ${money(40)} más, llevas las cuatro.`,
 	},
 	{
 		id: 'two',
 		title: '2 actividades',
-		eyebrow: '2 ACTIVIDADES',
-		saving: `Ahorras ${money(30)}`,
-		from: `desde ${money(190)}`,
-		tint: 16,
+		saving: money(30),
 		combos: [
-			{ label: '2 cursos', classes: '30 clases', price: money(210), list: money(240) },
-			{ label: '1 curso + 1 taller', classes: '25 clases', price: money(200), list: money(230) },
-			{ label: '2 talleres', classes: '20 clases', price: money(190), list: money(220) },
+			{ label: 'Matemática + Inglés', classes: 30, price: 210, list: 240 },
+			{ label: '1 curso + 1 taller', classes: 25, price: 200, list: 230 },
+			{ label: 'Videojuegos + Oratoria', classes: 20, price: 190, list: 220 },
 		],
 	},
 ];
 
-const singleTier = {
-	title: '1 actividad',
-	eyebrow: '1 ACTIVIDAD',
-	rows: [
-		{ label: 'Curso · 15 clases', price: money(120) },
-		{ label: 'Taller · 10 clases', price: money(110) },
-	],
-	notes: [
-		'Cursos: matemática e inglés. Talleres: oratoria y videojuegos con IA.',
-		`${money(8)} por clase en cursos · ${money(11)} en talleres`,
-	],
-};
-
-const urgency = 'Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027.';
+const singles = [
+	{ label: 'Matemática o Inglés', classes: 15, price: 120 },
+	{ label: 'Videojuegos u Oratoria', classes: 10, price: 110 },
+];
 ---
 
-<section class="pricing" id="precios" aria-labelledby="pricing-title">
-	<div class="pricing__inner">
-		<header class="pricing__header">
-			<p class="t-eyebrow pricing__eyebrow">PRECIOS</p>
-			<h2 class="t-h2" id="pricing-title">Elige una actividad o un paquete</h2>
-			<p class="t-lead pricing__lead">
-				Todas las actividades incluyen materiales y premios por participación o desempeño.
+<section class="section pricing on-dark" id="precios" aria-labelledby="pricing-title">
+	<div class="section__inner">
+		<header class="head">
+			<Headline id="pricing-title" first="¡Llévate las 4" strip={`por ${money(320)}!`} tone="coral" centered />
+			<p class="t-lead">
+				Es un solo pago por todas las clases. Incluye materiales y premios por participar o destacar.
 			</p>
-			<p class="t-small pricing__note">Descuento según la cantidad de actividades.</p>
 		</header>
 
 		<div class="ladder">
-			<!-- 4 activities: the recommended package, with its own emphasis. -->
-			<article class="tier tier--package" aria-labelledby="tier-package">
-				<p class="tier__badge t-label">{fullPackage.badge}</p>
-				<h3 class="tier__eyebrow t-eyebrow" id="tier-package">{fullPackage.eyebrow}</h3>
-				<p class="t-body tier__anchor">
-					Por separado
-					<s><span class="visually-hidden">antes </span>{fullPackage.listPrice}</s>
+			<article class="card tier tier--package" aria-labelledby="tier-package">
+				<h3 class="t-h4" id="tier-package">Las 4 · Paquete completo</h3>
+				<p>
+					Por separado <s><span class="visually-hidden">antes </span>{money(460)}</s>
 				</p>
-				<p class="t-price tier__price">
-					<span class="visually-hidden">Ahora </span>{fullPackage.price}
-				</p>
-				<p class="tier__pill t-label">{fullPackage.saving}</p>
-				<p class="t-body-bold">{fullPackage.perClass}</p>
-				<p class="t-body">{fullPackage.hour}</p>
-				<ul class="chips" aria-label="Actividades incluidas">
-					{
-						activityChips.map((chip) => (
-							<li class={`chip chip--${chip.tone} t-small`}>{chip.label}</li>
-						))
-					}
+				<p class="t-price tier__price"><span class="visually-hidden">Ahora </span>{money(320)}</p>
+				<Sticker tone="mint" tilt={2}>Ahorras {money(140)} · 30%</Sticker>
+				<p class="t-body-bold">50 clases de 50 minutos</p>
+				<ul class="chips" aria-label="Clases incluidas">
+					{activityChips.map((chip) => <li class={`chip chip--${chip.tone}`}>{chip.label}</li>)}
 				</ul>
-				<p class="t-body">{fullPackage.souvenir}</p>
+				<p>Incluye un recuerdo de Academia Turing.</p>
+				<Sticker class="tier__badge" tilt={3}>Recomendado</Sticker>
 			</article>
 
-			<!-- 3 and 2 activities: same pattern, shorter. -->
 			{
 				comboTiers.map((tier) => (
-					<article class={`tier tier--combos tier--tint-${tier.tint}`} aria-labelledby={`tier-${tier.id}`}>
-						<h3 class="tier__eyebrow t-eyebrow" id={`tier-${tier.id}`}>
-							{tier.eyebrow}
-						</h3>
-						<p class="tier__pill t-label">{tier.saving}</p>
-						<p class="t-h3">{tier.from}</p>
-						<ul class="combos">
+					<article class={`card tier tier--${tier.id}`} aria-labelledby={`tier-${tier.id}`}>
+						<h3 class="t-h4" id={`tier-${tier.id}`}>{tier.title}</h3>
+						<Sticker class="tier__saving" tone="mint" tilt={2}>Ahorras {tier.saving}</Sticker>
+						<ul class="rows">
 							{tier.combos.map((combo) => (
-								<li class="combo">
-									<p class="combo__name">
-										<span class="combo__label">{combo.label}</span>
-										<span class="combo__classes t-small">{combo.classes}</span>
+								<li class="row">
+									<p class="row__what">
+										<span class="row__label">{combo.label}</span>
+										<span>{combo.classes} clases</span>
 									</p>
-									<p class="combo__price">
-										<span class="combo__now">
-											<span class="visually-hidden">Ahora </span>
-											{combo.price}
-										</span>
-										<s class="combo__list t-small">
-											<span class="visually-hidden">antes </span>
-											{combo.list}
-										</s>
+									<p class="row__price">
+										<span class="row__now"><span class="visually-hidden">Ahora </span>{money(combo.price)}</span>
+										<s><span class="visually-hidden">antes </span>{money(combo.list)}</s>
 									</p>
 								</li>
 							))}
 						</ul>
-						{tier.bridge && <p class="tier__bridge t-body-bold">{tier.bridge}</p>}
+						{tier.bridge && <p class="tier__bridge">{tier.bridge}</p>}
 					</article>
 				))
 			}
 
-			<!-- 1 activity. -->
-			<article class="tier tier--single" aria-labelledby="tier-single">
-				<h3 class="tier__eyebrow t-eyebrow" id="tier-single">{singleTier.eyebrow}</h3>
-				<ul class="rows">
-					{
-						singleTier.rows.map((row) => (
+			<div class="single">
+				<div class="single__art" aria-hidden="true">
+					<img src={mathAlpaca} width="205" height="195" alt="" loading="lazy" decoding="async" />
+				</div>
+				<article class="card tier tier--single" aria-labelledby="tier-single">
+					<h3 class="t-h4" id="tier-single">1 actividad</h3>
+					<ul class="rows rows--plain">
+						{singles.map((single) => (
 							<li class="row">
-								<span class="t-body">{row.label}</span>
-								<span class="t-label">{row.price}</span>
+								<p class="row__what">
+									<span>{single.label}</span>
+									<span>{single.classes} clases</span>
+								</p>
+								<p class="row__now">{money(single.price)}</p>
 							</li>
-						))
-					}
-				</ul>
-				{singleTier.notes.map((note) => <p class="t-small">{note}</p>)}
-			</article>
+						))}
+					</ul>
+				</article>
+			</div>
 		</div>
 
 		<div class="closing">
-			<p class="t-small closing__urgency">{urgency}</p>
-			<WhatsAppCta
-				class="closing__cta"
-				tone="dark"
-				location="pricing"
-				message={WHATSAPP_MESSAGES.pricing}
-			/>
+			<WhatsAppCta tone="dark" location="pricing" message={WHATSAPP_MESSAGES.pricing} />
+			<p>Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027.</p>
 		</div>
 	</div>
 </section>
 
 <style>
 	.pricing {
+		--card-drop-color: var(--color-mint);
 		background: var(--color-ink);
 		color: var(--color-paper);
-		padding: var(--section-padding) var(--page-margin);
 	}
-	.pricing__inner {
-		max-width: var(--content-max);
-		margin-inline: auto;
+	.head {
 		display: flex;
 		flex-direction: column;
-		gap: 32px;
+		gap: 18px;
+		margin-bottom: 48px;
 	}
-	.pricing__header {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 16px;
-	}
-	.pricing__eyebrow,
-	.pricing__note {
-		color: var(--color-mint);
-	}
-	.pricing__lead {
-		max-width: 640px;
-	}
-
 	.ladder {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
+		display: grid;
+		gap: 26px;
 	}
-
 	.tier {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 12px;
-		padding: 24px;
-		border-radius: 20px;
-		border: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
-		background: color-mix(in srgb, var(--color-mint) 8%, transparent);
-	}
-	.tier--tint-16 {
-		background: color-mix(in srgb, var(--color-mint) 16%, transparent);
-	}
-	.tier--tint-24 {
-		background: color-mix(in srgb, var(--color-mint) 24%, transparent);
+		padding: 26px 22px;
 	}
 	.tier--package {
-		background: var(--color-paper);
-		color: var(--color-ink);
-		border-color: transparent;
+		padding-top: 40px;
 	}
-	.tier__eyebrow {
-		margin: 0;
+	.tier--three {
+		background: var(--surface-oratory);
 	}
-	.tier__badge {
-		margin: 0;
-		padding: 4px 12px;
-		border-radius: 999px;
-		background: var(--color-ink);
-		color: var(--color-paper);
+	.tier--two {
+		background: var(--surface-english);
 	}
-	.tier__pill {
-		margin: 0;
-		padding: 4px 12px;
-		border-radius: 999px;
-		background: var(--color-mint);
-		color: var(--color-ink);
-	}
-	.tier__anchor {
-		display: flex;
-		gap: 8px;
+	.tier--single {
+		background: var(--surface-math);
 	}
 	.tier__price {
+		/* The full package is the one price drawn above the scale. */
+		font-size: min(5rem, 20.5vw);
 		white-space: nowrap;
+	}
+	.pricing :global(.tier__badge) {
+		position: absolute;
+		top: -24px;
+		left: 18px;
+	}
+	.pricing :global(.tier__saving) {
+		--sticker-size: 0.9375rem;
 	}
 
 	.chips {
@@ -272,10 +180,9 @@ const urgency = 'Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de e
 		list-style: none;
 	}
 	.chip {
-		padding: 8px 12px;
+		padding: 4px 11px;
+		border: 1.5px solid var(--color-ink);
 		border-radius: 999px;
-		border: 1px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
-		color: var(--color-ink);
 	}
 	.chip--math {
 		background: var(--surface-math);
@@ -290,109 +197,153 @@ const urgency = 'Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de e
 		background: var(--color-mint);
 	}
 
-	.combos,
 	.rows {
-		display: flex;
-		flex-direction: column;
 		width: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.combos {
-		gap: 12px;
-	}
-	.rows {
-		gap: 8px;
-	}
-	.combo {
+	.row {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-start;
-		gap: 12px;
+		gap: 8px;
+		padding-block: 14px;
+		border-bottom: 2px solid var(--color-hairline);
 	}
-	.combo__name,
-	.combo__price {
+	.row:first-child {
+		padding-top: 2px;
+	}
+	.row:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.rows--plain .row {
+		padding-block: 0 12px;
+		border-bottom: 0;
+	}
+	.rows--plain .row:last-child {
+		padding-bottom: 0;
+	}
+	.row__what,
+	.row__price {
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
 	}
-	.combo__price {
+	.row__price {
 		align-items: flex-end;
-		text-align: right;
+		white-space: nowrap;
 	}
-	.combo__label,
-	.combo__now {
-		font-size: var(--text-body);
-		line-height: 1.5;
+	.row__label,
+	.row__now {
 		font-weight: 700;
 		letter-spacing: -0.02em;
+		white-space: nowrap;
 	}
-	.row {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 12px;
+	.row__label {
+		white-space: normal;
 	}
 	.tier__bridge {
 		width: 100%;
-		margin-top: 0;
-		padding-top: 16px;
-		border-top: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
+		padding-top: 14px;
+		border-top: 2px solid var(--color-hairline);
+		font-weight: 700;
+		letter-spacing: -0.02em;
 	}
-
+	.single__art {
+		display: none;
+	}
 	.closing {
 		display: flex;
 		flex-direction: column;
-		gap: 32px;
+		gap: 18px;
+		margin-top: 40px;
 	}
 
-	@media (min-width: 960px) {
-		.pricing__inner {
-			gap: 48px;
-		}
-		.pricing__header {
-			gap: 24px;
-		}
+	@media (min-width: 720px) {
 		.ladder {
-			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			align-items: end;
-			gap: 24px;
+			gap: 24px 20px;
 		}
 		.tier {
-			border-radius: 28px;
+			padding-inline: 20px;
 		}
 		.tier--package {
 			grid-column: 1 / -1;
+			padding-inline: 32px;
 		}
-		.combo__label {
+		.row {
 			font-size: var(--text-small);
 			line-height: 1.45;
+		}
+		.row__label {
 			font-weight: 400;
-			letter-spacing: normal;
+			letter-spacing: inherit;
+		}
+		.row__now {
+			font-size: var(--text-body);
+		}
+	}
+	@media (min-width: 960px) {
+		.head {
+			align-items: center;
+			gap: 24px;
+			margin-bottom: 64px;
+			text-align: center;
+		}
+		.head p {
+			max-width: 680px;
+		}
+		.tier__price {
+			font-size: 6.5rem;
+		}
+		.chip {
+			padding-block: 6px;
+			font-size: var(--text-small);
 		}
 		.closing {
 			flex-direction: row;
 			align-items: center;
-			gap: 48px;
-		}
-		.closing__urgency {
-			order: 2;
-			max-width: 640px;
-		}
-		.closing__cta {
-			order: 1;
+			gap: 40px;
+			margin-top: 64px;
 		}
 	}
-
-	/* Figma's 1440 frame: package 400 px, the three other tiers 248 px each. */
+	/* Figma's 1440 frame: package 400 px, the other tiers 248 px each. */
 	@media (min-width: 1280px) {
 		.ladder {
 			grid-template-columns: 400fr 248fr 248fr 248fr;
+			gap: 24px;
 		}
 		.tier--package {
 			grid-column: auto;
+			padding: 44px 32px 32px;
+		}
+		.single {
+			position: relative;
+		}
+		/* The mascot sits behind the smallest tier, filling the step of the ladder. */
+		.single__art {
+			display: block;
+			position: absolute;
+			bottom: calc(100% - 30px);
+			left: -16px;
+			width: 290px;
+		}
+		.single__art::before {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 8px;
+			width: 270px;
+			height: 270px;
+			border-radius: 50%;
+			background: var(--color-mint);
+		}
+		.single__art img {
+			position: relative;
+			width: 100%;
+			height: auto;
 		}
 	}
 </style>

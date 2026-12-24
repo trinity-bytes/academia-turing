@@ -1,5 +1,5 @@
 ---
-// Mobile-only fixed bottom bar (Figma "Barra fija / WhatsApp" 187:3060).
+// Mobile-only fixed bottom bar (Figma "Barra fija / WhatsApp" 457:8766).
 import WhatsAppButton from '../WhatsAppButton.astro';
 ---
 
@@ -22,7 +22,7 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 		gap: 12px;
 		padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
 		background: var(--color-paper);
-		border-top: 1px solid var(--color-ink);
+		border-top: 3px solid var(--color-ink);
 		transition:
 			transform 240ms cubic-bezier(0.2, 0, 0, 1),
 			visibility 0s linear 0s;
@@ -64,14 +64,14 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 </script>
 
 <style is:global>
-	/* Keeps the footer clear of the fixed bar: 12 + 48 + 12 + 1 px border + safe area. */
+	/* Keeps the footer clear of the fixed bar: 12 + 48 + 12 + 3 px border + safe area. */
 	@media (max-width: 959.98px) {
 		body {
-			padding-bottom: calc(73px + env(safe-area-inset-bottom));
+			padding-bottom: calc(75px + env(safe-area-inset-bottom));
 		}
 		/* Focused links and anchored sections stay clear of the bar. */
 		html {
-			scroll-padding-bottom: calc(73px + env(safe-area-inset-bottom));
+			scroll-padding-bottom: calc(75px + env(safe-area-inset-bottom));
 		}
 	}
 </style>

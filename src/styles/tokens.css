@@ -4,29 +4,32 @@
 	--color-paper: #fff7e8;
 	--color-mint: #8ae4c4;
 	--color-coral: #ff6548;
+	--color-sun: #ffd978;
+	--color-gold: #ffc23d;
 	--surface-math: #ddf6ea;
 	--surface-english: #ffe1cd;
 	--surface-oratory: #ffe8b0;
 	--surface-white: #ffffff;
-	--illustration-cream: #fff3d9;
-	--illustration-sand: #e9d7af;
-	--illustration-highlight: #fff9eb;
+	--color-hairline: rgb(7 63 61 / 0.18);
 
 	/* Mobile type scale (Figma Mobile/*). */
-	--text-display: 2.75rem;
-	--text-h2: 2.25rem;
-	--text-h3: 1.5rem;
+	/* Below 390 px the headline strips shrink with the screen so they never overflow. */
+	--text-display: min(2.75rem, 11.2vw);
+	--text-h2: min(2.25rem, 9.2vw);
+	--text-h3: min(1.5rem, 6.4vw);
 	--text-h4: 1.25rem;
 	--text-lead: 1.125rem;
 	--text-body: 1rem;
 	--text-small: 0.875rem;
-	--text-eyebrow: 0.75rem;
 	--text-label: 1rem;
 	--text-price: 4rem;
 
 	/* Layout (Figma spacing sheet). */
 	--page-margin: 24px;
-	--section-padding: 48px;
+	--section-top: 56px;
+	--section-bottom: 64px;
+	--card-radius: 22px;
+	--card-drop: 6px;
 	--content-max: 1216px;
 	--tap-min: 48px;
 }
@@ -35,17 +38,19 @@
 	:root {
 		/* Desktop type scale (Figma Desktop/*). */
 		--text-display: 5rem;
-		--text-h2: 3.5rem;
-		--text-h3: 2rem;
+		--text-h2: clamp(2.5rem, 4.4vw, 3.5rem);
+		--text-h3: clamp(1.625rem, 2.5vw, 2rem);
 		--text-h4: 1.5rem;
 		--text-lead: 1.25rem;
 		--text-body: 1.125rem;
 		--text-small: 0.9375rem;
-		--text-eyebrow: 0.875rem;
 		--text-label: 1.125rem;
 		--text-price: 5rem;
 
-		--page-margin: 112px;
-		--section-padding: 88px;
+		--page-margin: clamp(48px, 7.78vw, 112px);
+		--section-top: 96px;
+		--section-bottom: 104px;
+		--card-radius: 28px;
+		--card-drop: 8px;
 	}
 }

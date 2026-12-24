@@ -79,6 +79,42 @@ expect(/<nav class="site-nav__links"[\s\S]*?href="#ubicacion"/.test(html), 'desk
 expect(/class="[^"]*hero__address[^"]*"[^>]*href="#ubicacion"|href="#ubicacion"[^>]*class="[^"]*hero__address/.test(html), 'hero address should link to #ubicacion');
 expect(/class="[^"]*hero__deadline[^"]*"[^>]*>Inscripciones hasta el 8 de enero de 2027/.test(html), 'hero should show the enrollment deadline');
 
+// Section order follows the approved design: prices before the teachers, questions before enrolling.
+const order = ['inicio', 'talleres', 'horarios', 'precios', 'docentes', 'ubicacion', 'preguntas-frecuentes', 'matriculas'];
+const positions = order.map((id) => html.search(new RegExp(`<section[^>]*\\sid="${id}"`)));
+expect(positions.every((at, i) => at > (positions[i - 1] ?? 0)), `sections missing or out of order: ${order.map((id, i) => `${id}@${positions[i]}`).join(', ')}`);
+
+// Teachers: Miss Andrea first, credentials in plain words, photos described.
+const teachers = text.slice(text.indexOf('quiénes son?'), text.indexOf('encontrarnos'));
+expect(teachers.includes('Miss Andrea!') && teachers.indexOf('Miss Andrea!') < teachers.indexOf('Profe Jahat!'), 'teachers should introduce Miss Andrea and then Profe Jahat');
+expect(/46 premios/.test(teachers) && /con su equipo/.test(teachers), 'teachers should show their proofs');
+expect(!/\bC1\b|\bMUN\b|Cambridge|politóloga/i.test(teachers), 'teachers should not use credentials parents cannot decode');
+for (const name of ['Andrea Céspedes', 'Jahat Trinidad']) {
+	expect(new RegExp(`<img[^>]*alt="[^"]*${name}`).test(html), `missing described photo of ${name}`);
+}
+
+// Times are confirmed at most one day before classes start.
+expect(/a más tardar el\s+domingo 10 de enero/.test(text), 'schedules should state when the time is confirmed');
+
+// The sketch map is decorative help: the directions also exist as text, with the data attribution.
+const location = html.match(/<section[^>]*id="ubicacion"[\s\S]*?<\/section>/)?.[0] ?? '';
+expect(/Desde la Plaza de Armas: 8 minutos a pie/.test(location) && (location.match(/<li\b/g) ?? []).length === 3, 'location should give the walking steps as text');
+expect(/<img\b[^>]*alt="Croquis[^"]+"/.test(location), 'the sketch map needs a text alternative');
+expect(/openstreetmap\.org\/copyright/.test(location), 'the sketch map should credit OpenStreetMap');
+
+// The laptop requirement is explained by WhatsApp and in the PDF, not on the page.
+expect(!/laptop/i.test(text), 'the page should not mention the laptop requirement');
+
+// Parents can read the answers without JavaScript.
+const answers = [...html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)]
+	.map(([, body]) => body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+expect(/Preguntas\s+frecuentes/.test(text), 'missing FAQ heading');
+expect(/<details\b[^>]*\sopen/.test(html.match(/<details\b[^>]*>/)?.[0] ?? ''), 'the first answer should be open');
+expect(answers.some((a) => /Oratoria/i.test(a) && /experiencia/i.test(a)), 'missing Oratoria prerequisites');
+expect(answers.some((a) => /personal del colegio/i.test(a) && /profesor|docente/i.test(a)), 'missing staff clarification');
+expect(answers.some((a) => /diploma/i.test(a) && /físico/i.test(a) && /digital/i.test(a)), 'missing diploma formats');
+expect(!answers.some((a) => /Matemática/i.test(a) && /muestra|presentación final/i.test(a)), 'Matemática showcase is not confirmed');
+
 // S4: SEO basics.
 const SITE = 'https://turing.jahattrinidad.com/';
 const meta = (key, value) => html.match(new RegExp(`<meta[^>]*(?:name|property)="${key}"[^>]*content="([^"]*)"`))?.[1] ?? value;
@@ -90,7 +126,7 @@ expect((meta('description') ?? '').length >= 70, 'meta description should be at 
 // Local search term: Peruvian parents search "vacaciones útiles".
 expect(/<title>[^<]*Vacaciones útiles[^<]*<\/title>/i.test(html), 'title should include "Vacaciones útiles"');
 expect(/vacaciones útiles/i.test(meta('description') ?? ''), 'meta description should include "vacaciones útiles"');
-expect(/class="[^"]*hero__eyebrow[^"]*"[^>]*>[^<]*VACACIONES ÚTILES/.test(html), 'hero eyebrow should include "VACACIONES ÚTILES"');
+expect(/class="[^"]*hero__sticker[^"]*"[^>]*>[^<]*Vacaciones útiles 2027/.test(html), 'hero sticker should include "Vacaciones útiles 2027"');
 // The hero shows the animated mascot on every viewport, and it respects reduced motion.
 const heroArt = html.match(/<img\b[^>]*class="hero__img"[^>]*>/)?.[0] ?? '';
 const heroSrc = attr(heroArt, 'src') ?? '';
@@ -113,6 +149,17 @@ if (ldMatch) {
 	const org = graph.find((node) => node['@type'] === 'EducationalOrganization');
 	expect(!('telephone' in (org ?? {})), 'JSON-LD organization should not advertise a phone for calls');
 	expect(org?.address?.streetAddress === 'Av. Ilo 510', 'JSON-LD organization should carry the address');
+	const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+	for (const [label, profile] of Object.entries({
+		Facebook: 'https://www.facebook.com/academiaturing.desaguadero',
+		TikTok: 'https://www.tiktok.com/@turing.desaguadero',
+	})) {
+		const link = footer.match(/<a\b[^>]*>[\s\S]*?<\/a>/g)?.find((a) => attr(a, 'href') === profile) ?? '';
+		const handle = label === 'Facebook' ? '@academiaturing.desaguadero' : '@turing.desaguadero';
+		expect(attr(link, 'aria-label') === `${label}: ${handle}` && /<svg\b[^>]*aria-hidden="true"/.test(link), `missing accessible ${label} icon link`);
+		expect(link.replace(/<[^>]+>/g, '').trim() === handle, `missing visible ${label} handle`);
+		expect(org?.sameAs?.includes(profile), `missing organization profile: ${profile}`);
+	}
 	const courseNodes = graph.filter((node) => node['@type'] === 'Course');
 	expect(courseNodes.length === 4, 'JSON-LD should list four courses');
 	for (const node of courseNodes) {

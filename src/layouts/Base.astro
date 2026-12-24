@@ -51,7 +51,6 @@ const siteHost = new URL(Astro.site ?? 'https://turing.jahattrinidad.com').hostn
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<Font cssVariable="--font-display" preload={[{ weight: 800 }]} />
 		<Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
-		<Font cssVariable="--font-mono" />
 		{
 			umamiSrc && umamiWebsiteId && (
 				<script is:inline defer src={umamiSrc} data-website-id={umamiWebsiteId} data-domains={siteHost} />

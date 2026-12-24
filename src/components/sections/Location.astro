@@ -1,185 +1,141 @@
 ---
-import { Image } from 'astro:assets';
-import map from '../../assets/location/map.png';
-import Pin from '../../assets/location/pin.svg';
+// Venue and walking directions (Figma 455:8915 mobile, 455:8393 desktop).
+// The sketch is drawn from OpenStreetMap data, so the credit is required.
+import Headline from '../Headline.astro';
+import MapsLink from '../MapsLink.astro';
+import sketchTall from '../../assets/location/sketch-tall.svg?url';
+import sketchWide from '../../assets/location/sketch-wide.svg?url';
 
-const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=-16.568344%2C-69.04408';
+const steps = [
+	'Sal de la plaza y ve hasta la Av. Ilo.',
+	'Sigue derecho 4 cuadras.',
+	'Llegaste: es la esquina con el Jr. Cristo Rey.',
+];
 ---
 
-<section id="ubicacion" class="location" aria-labelledby="ubicacion-title">
-	<div class="inner">
+<section id="ubicacion" class="section location" aria-labelledby="ubicacion-title">
+	<div class="section__inner inner">
 		<div class="venue">
-			<p class="t-eyebrow">UBICACIÓN</p>
-			<h2 id="ubicacion-title" class="t-h2">Dónde encontrarnos</h2>
-			<address class="address">
+			<Headline id="ubicacion-title" first="Dónde" strip="encontrarnos" />
+			<address>
 				<p class="t-h4">Colegio Adventista Luciano Chambi</p>
-				<p class="t-body">Av. Ilo 510, Desaguadero, Puno</p>
+				<p>Av. Ilo 510, Desaguadero, Puno</p>
 			</address>
-			<a class="maps-link t-label" href={MAPS_URL} target="_blank" rel="noopener">
-				Abrir en Google Maps ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span>
-			</a>
+			<div class="directions">
+				<h3 class="t-body-bold">Desde la Plaza de Armas: 8 minutos a pie</h3>
+				<ol>
+					{steps.map((step) => <li>{step}</li>)}
+				</ol>
+				<p>¿Vienes en carro? Está a una cuadra de la Av. Cultura.</p>
+			</div>
+			<MapsLink />
 		</div>
 
-		<div class="map">
-			<Image
-				class="mosaic"
-				src={map}
-				width={512}
-				height={512}
-				loading="lazy"
-				alt="Mapa de referencia de Desaguadero con la ubicación marcada del Colegio Adventista Luciano Chambi, en Av. Ilo 510"
-			/>
-			<div class="pin" aria-hidden="true"><Pin /></div>
-			<p class="pin-label t-small" aria-hidden="true">Luciano Chambi</p>
-			<p class="credit t-small">
-				<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
-			</p>
-		</div>
+		<figure>
+			<picture class="card sketch">
+				<source media="(min-width: 720px)" srcset={sketchWide} width="680" height="460" />
+				<img
+					src={sketchTall}
+					width="342"
+					height="520"
+					alt="Croquis del camino a pie: desde la Plaza de Armas hasta la Av. Ilo, cuatro cuadras derecho, hasta el Colegio Luciano Chambi, en la esquina con el Jr. Cristo Rey. La Av. Cultura, la carretera, pasa a una cuadra."
+					loading="lazy"
+					decoding="async"
+				/>
+			</picture>
+			<figcaption class="t-small">
+				Croquis basado en datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+			</figcaption>
+		</figure>
 	</div>
 </section>
 
 <style>
 	.location {
 		background: var(--color-paper);
-		color: var(--color-ink);
-		padding: var(--section-padding) var(--page-margin);
 	}
-
 	.inner {
-		display: flex;
-		flex-direction: column;
-		gap: 32px;
-		max-width: var(--content-max);
-		margin-inline: auto;
+		display: grid;
+		gap: 28px;
 	}
-
 	.venue {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 16px;
+		gap: 18px;
 	}
-
-	.address {
+	address {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: 4px;
 		font-style: normal;
 	}
-
-	.maps-link {
-		display: inline-flex;
+	.directions,
+	ol {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+	}
+	li {
+		display: flex;
 		align-items: center;
-		min-height: var(--tap-min);
-		text-decoration: none;
+		gap: 14px;
+		counter-increment: step;
 	}
-
-	.maps-link:hover {
-		text-decoration: underline;
-	}
-
-	/* The map is a 512 px mosaic of four OSM tiles; the pin anchor decides which part is shown. */
-	.map {
-		--map-min: 512px;
-		--anchor-x: 43.76cqw;
-		--anchor-y: 60.63cqh;
-		position: relative;
-		container-type: size;
-		height: 268px;
-		overflow: hidden;
-		border-radius: 18px;
-		background: var(--surface-white);
-	}
-
-	.map :global(.mosaic) {
-		--s: max(var(--map-min), 100cqw);
-		position: absolute;
-		width: var(--s);
-		max-width: none;
-		height: var(--s);
-		left: clamp(calc(100cqw - var(--s)), calc(var(--anchor-x) - 0.4544 * var(--s)), 0px);
-		top: clamp(calc(100cqh - var(--s)), calc(var(--anchor-y) - 0.5557 * var(--s)), 0px);
-	}
-
-	.pin {
-		position: absolute;
-		left: var(--anchor-x);
-		top: var(--anchor-y);
-		width: 29px;
-		height: 29px;
-		transform: translate(-50%, -50%);
-	}
-
-	.pin-label {
-		position: absolute;
-		left: var(--anchor-x);
-		top: var(--anchor-y);
-		width: 128px;
-		padding-block: 7px;
-		border-radius: 9px;
+	li::before {
+		content: counter(step);
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
 		background: var(--color-ink);
 		color: var(--color-paper);
-		text-align: center;
-		white-space: nowrap;
-		transform: translate(-50%, calc(-100% - 19px));
+		font-weight: 700;
 	}
-
-	.credit {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		width: 220px;
-		background: var(--color-paper);
-		text-align: center;
-		white-space: nowrap;
+	figure {
+		min-width: 0;
+		margin: 0;
 	}
-
-	.credit a {
-		position: relative;
-		text-decoration: none;
+	.sketch {
+		display: block;
+		overflow: hidden;
+		border-width: 4px;
 	}
-
-	/* Larger hit area without changing the credit's look. */
-	.credit a::after {
-		content: '';
-		position: absolute;
-		inset: -14px -6px;
+	.sketch img {
+		width: 100%;
+		height: auto;
+	}
+	figcaption {
+		margin-top: calc(var(--card-drop) + 8px);
+	}
+	figcaption a {
+		/* Taller tap area without moving the line. */
+		display: inline-block;
+		padding-block: 12px;
+		margin-block: -12px;
+		text-underline-offset: 3px;
 	}
 
 	@media (min-width: 960px) {
 		.inner {
-			flex-direction: row;
+			grid-template-columns: minmax(0, 472fr) minmax(0, 680fr);
 			align-items: center;
-			gap: 24px;
+			gap: clamp(32px, 4.4vw, 64px);
 		}
-
 		.venue {
-			flex: 1 1 0;
 			gap: 24px;
-			min-width: 0;
 		}
-
-		.maps-link {
-			margin-block: -13px;
-		}
-
-		.map {
-			--map-min: 600px;
-			--anchor-x: 45.74cqw;
-			--anchor-y: 59.38cqh;
-			flex: 1 1 0;
-			min-width: 0;
-			height: 356px;
-			border-radius: 26px;
-		}
-
-		.pin-label {
-			width: 154px;
-			transform: translate(-50%, calc(-100% - 18px));
-		}
-
-		.credit {
-			width: 234px;
+		.directions,
+		ol {
+			gap: 14px;
 		}
 	}
 </style>

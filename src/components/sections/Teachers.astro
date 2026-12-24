@@ -1,205 +1,213 @@
 ---
-import { Image } from 'astro:assets';
+// Teachers (Figma 453:8153 and 453:8492 mobile, 453:7447 and 453:7786 desktop).
+// Copy rule: explain every credential in words a parent uses; no certificates or acronyms on their own.
+import Headline from '../Headline.astro';
+import Sticker from '../Sticker.astro';
+import TeacherProfile from '../TeacherProfile.astro';
+import andreaPhoto from '../../assets/teachers/andrea-cespedes.jpg';
+import jahatPhoto from '../../assets/teachers/jahat-trinidad.jpg';
+import oratoryAlpaca from '../../assets/workshops/oratoria.svg?url';
+import gamesAlpaca from '../../assets/workshops/videojuegos.svg?url';
+import app from '../../assets/teachers/app.svg?url';
+import books from '../../assets/teachers/books.svg?url';
+import cap from '../../assets/teachers/cap.svg?url';
+import controller from '../../assets/teachers/controller.svg?url';
+import cube from '../../assets/teachers/cube.svg?url';
+import flag from '../../assets/teachers/flag.svg?url';
+import flags from '../../assets/teachers/flags.svg?url';
+import medal from '../../assets/teachers/medal.svg?url';
+import plane from '../../assets/teachers/plane.svg?url';
+import suitcase from '../../assets/teachers/suitcase.svg?url';
+import trophy from '../../assets/teachers/trophy.svg?url';
 
-// Approved photos go in src/assets/teachers/<slug>.(jpg|jpeg|png|webp); until then initials are shown.
-const photoModules = import.meta.glob<{ default: ImageMetadata }>(
-	'../../assets/teachers/*.{jpg,jpeg,png,webp}',
-	{ eager: true },
-);
-
-function findPhoto(slug: string): ImageMetadata | undefined {
-	const match = Object.entries(photoModules).find(([path]) =>
-		new RegExp(`/${slug}\\.(jpg|jpeg|png|webp)$`).test(path),
-	);
-	return match?.[1].default;
-}
-
-interface Teacher {
-	slug: string;
-	name: string;
-	initials: string;
-	role: string;
-	bio: string;
-	tone: 'english' | 'math';
-	photo?: ImageMetadata;
-}
-
-const teachers: Teacher[] = [
+const andreaProofs = [
 	{
-		slug: 'andrea-cespedes',
-		name: 'Andrea Céspedes',
-		initials: 'AC',
-		role: 'Inglés y Oratoria',
-		bio: 'Coordinó durante cuatro años el programa de debate de Modelo de Naciones Unidas (MUN) en St. George’s College, donde también fue docente. Tiene certificación Cambridge C1 Advanced y es politóloga por la UPC.',
-		tone: 'english',
+		icon: trophy,
+		title: 'Sus alumnos ganaron 46 premios',
+		text: 'Todos en el 2026. Ella les enseña a debatir, sobre todo en inglés.',
 	},
 	{
-		slug: 'jahat-trinidad',
-		name: 'Jahat Trinidad',
-		initials: 'JT',
-		role: 'Matemática y Videojuegos con IA',
-		bio: 'Diseñó y dictó un curso de desarrollo web para estudiantes de secundaria en Madre de Dios. Ha desarrollado aplicaciones web y móviles, entre ellas Viora, una plataforma con IA para productores de aceituna. Estudia Ingeniería de Software en la UPC.',
-		tone: 'math',
+		icon: flags,
+		title: 'Viajó con ellos a Suiza y Panamá',
+		text: 'En Suiza conocieron la sede de la ONU. A Panamá fueron dos veces, a debatir.',
 	},
-].map((teacher) => ({ ...teacher, photo: findPhoto(teacher.slug) })) as Teacher[];
+	{
+		icon: cap,
+		title: 'También estudió en otros países',
+		text: 'En Colombia y en Eslovenia, un país de Europa. Allí llevó un curso en inglés y sacó la nota más alta.',
+	},
+];
+
+const jahatProofs = [
+	{
+		icon: books,
+		title: 'Ya fue profesor de secundaria',
+		text: 'Y llevó un curso de 120 horas para enseñar mejor matemática, ciencia y comunicación.',
+	},
+	{
+		icon: medal,
+		title: 'Ganó el primer puesto con su equipo',
+		text: 'En un concurso de su universidad, en el 2026. Propusieron cómo avisar a tiempo cuando viene un huaico.',
+	},
+	{
+		icon: app,
+		title: 'Hace sus propios videojuegos',
+		text: 'También crea aplicaciones para celular y páginas web.',
+	},
+];
 ---
 
 <section id="docentes" class="teachers" aria-labelledby="docentes-title">
-	<div class="inner">
+	<div class="section teacher teacher--andrea">
 		<header class="head">
-			<p class="t-eyebrow">DOCENTES</p>
-			<h2 id="docentes-title" class="t-h2">Conoce a los docentes</h2>
+			<Headline id="docentes-title" first="¿Y ellos" strip="quiénes son?" tone="sun" centered />
+			<p class="t-lead">Conoce a los profes de tus hijos este verano.</p>
 		</header>
+		<TeacherProfile
+			id="miss-andrea"
+			subjects="Oratoria e Inglés"
+			first="¡Ella es"
+			name="Miss Andrea!"
+			tone="mint"
+			credential="Andrea Céspedes · Tiene certificado de inglés avanzado"
+			teaches="Les enseña a tus hijos a hablar en público con seguridad y a conversar en inglés."
+			proofs={andreaProofs}
+			photo={andreaPhoto}
+			photoAlt="Andrea Céspedes sonríe en Ginebra, Suiza."
+			lean={-2}
+		>
+			<svg slot="behind" class="route" viewBox="0 0 153 96" fill="none" aria-hidden="true">
+				<path d="M-520 70C-330 150 -110 148 0 94C70 60 60 6 150 3" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 12" />
+			</svg>
+			<Fragment slot="props">
+				<img class="prop alpaca-oratory" src={oratoryAlpaca} width="205" height="195" alt="" loading="lazy" decoding="async" />
+				<img class="prop flag" src={flag} width="110" height="122" alt="" loading="lazy" decoding="async" />
+				<img class="prop suitcase" src={suitcase} width="85" height="84" alt="" loading="lazy" decoding="async" />
+				<img class="prop plane" src={plane} width="111" height="82" alt="" loading="lazy" decoding="async" />
+				<div class="prop place"><Sticker tone="paper" tilt={-4}>Ginebra, Suiza</Sticker></div>
+			</Fragment>
+		</TeacherProfile>
+	</div>
 
-		<div class="list">
-			{
-				teachers.map((teacher) => (
-					<article class="teacher">
-						<div class="identity-row">
-							<div class={`photo tone-${teacher.tone}`} data-slot={`Foto / ${teacher.name}`}>
-								{teacher.photo ? (
-									<Image
-										src={teacher.photo}
-										alt={`Foto de ${teacher.name}`}
-										width={320}
-										height={400}
-										loading="lazy"
-									/>
-								) : (
-									<span class="t-h2 initials" aria-hidden="true">{teacher.initials}</span>
-								)}
-							</div>
-							<div class="identity">
-								<span class="accent" aria-hidden="true" />
-								<div class="name">
-									<h3 class="t-h3">{teacher.name}</h3>
-									<p class="t-eyebrow">{teacher.role.toUpperCase()}</p>
-								</div>
-							</div>
-						</div>
-						<p class="t-body bio">{teacher.bio}</p>
-					</article>
-				))
-			}
-		</div>
+	<div class="section teacher teacher--jahat">
+		<TeacherProfile
+			id="profe-jahat"
+			subjects="Videojuegos con IA y Matemática"
+			first="¡Él es el"
+			name="Profe Jahat!"
+			tone="sun"
+			credential="Jahat Trinidad · Estudia ingeniería en la universidad UPC"
+			teaches="Les enseña a tus hijos a crear videojuegos con inteligencia artificial (IA) y a usar la matemática en la vida diaria."
+			proofs={jahatProofs}
+			photo={jahatPhoto}
+			photoAlt="Jahat Trinidad, con lentes, saco y corbata."
+			lean={2}
+			reversed
+		>
+			<Fragment slot="props">
+				<!-- The cable leaves from the top centre of the controller and runs off the page. -->
+				<svg class="cable" viewBox="0 0 520 650" fill="none" aria-hidden="true">
+					<path
+						d="M440.2 33.1C430.2 -26.9 460.2 -61.9 530.2 -36.9C610.2 -6.9 640.2 23.1 860.2 -6.9S1100 -60 1300 -20"
+						stroke="currentColor"
+						stroke-width="9"
+						stroke-linecap="round"
+					/>
+				</svg>
+				<img class="prop controller" src={controller} width="157" height="121" alt="" loading="lazy" decoding="async" />
+				<img class="prop alpaca-games" src={gamesAlpaca} width="239" height="234" alt="" loading="lazy" decoding="async" />
+				<img class="prop cube" src={cube} width="96" height="101" alt="" loading="lazy" decoding="async" />
+			</Fragment>
+		</TeacherProfile>
 	</div>
 </section>
 
 <style>
-	.teachers {
-		background: var(--color-paper);
-		color: var(--color-ink);
-		padding: var(--section-padding) var(--page-margin);
+	.teacher {
+		overflow: hidden;
 	}
-
-	.inner {
-		display: flex;
-		flex-direction: column;
-		gap: 32px;
-		max-width: var(--content-max);
-		margin-inline: auto;
+	.teacher--andrea {
+		background: var(--surface-oratory);
 	}
-
+	.teacher--jahat {
+		background: var(--color-mint);
+	}
 	.head {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 18px;
+		margin-bottom: 28px;
 	}
 
-	.list {
-		display: flex;
-		flex-direction: column;
-		gap: 32px;
+	/* Positions are percentages of the 520x650 board. */
+	.alpaca-oratory {
+		top: 57.6%;
+		left: -6.5%;
+		width: 55.8%;
 	}
-
-	.teacher {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		min-width: 0;
+	.flag {
+		top: 61.3%;
+		left: 80%;
+		width: 21.2%;
 	}
-
-	.identity-row {
-		display: flex;
-		align-items: flex-end;
-		gap: 24px;
+	.suitcase {
+		top: 22.9%;
+		left: -3.75%;
+		width: 16.4%;
 	}
-
-	.photo {
-		flex: none;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 112px;
-		aspect-ratio: 4 / 5;
-		border-radius: 24px;
-		overflow: hidden;
+	.plane {
+		top: -0.2%;
+		left: 79.5%;
+		width: 21.3%;
 	}
-
-	.photo :global(img) {
+	.place {
+		--sticker-size: max(0.875rem, 3.85cqw);
+		top: 84%;
+		left: 52.2%;
+	}
+	.route {
+		display: none;
+	}
+	.cable {
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
-		/* Portraits are 3:4; keep the face in the 4:5 slot. */
-		object-position: center 20%;
+		max-width: none;
+		overflow: visible;
 	}
-
-	.tone-english {
-		background: var(--surface-english);
+	.controller {
+		top: 4.6%;
+		left: 71.4%;
+		width: 30.2%;
 	}
-
-	.tone-math {
-		background: var(--surface-math);
+	.alpaca-games {
+		/* Figma draws a 320x304 box at (-40, 346); this export carries more margin around the same drawing. */
+		top: 48.5%;
+		left: -12.8%;
+		width: 71.7%;
 	}
-
-	.initials {
-		white-space: nowrap;
-	}
-
-	.identity {
-		display: flex;
-		flex: 1 1 0;
-		flex-direction: column;
-		gap: 16px;
-		min-width: 0;
-	}
-
-	.accent {
-		width: 54px;
-		height: 5px;
-		background: var(--color-coral);
-	}
-
-	.name {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
+	.cube {
+		top: 72.7%;
+		left: 80.8%;
+		width: 18.5%;
 	}
 
 	@media (min-width: 960px) {
-		.inner {
-			gap: 48px;
-		}
-
 		.head {
+			align-items: center;
 			gap: 24px;
+			margin-bottom: 56px;
+			text-align: center;
 		}
-
-		.list {
-			flex-direction: row;
-			gap: 24px;
-		}
-
-		.teacher {
-			flex: 1 1 0;
-		}
-
-		.photo {
-			width: 160px;
-		}
-
-		.bio {
-			text-align: justify;
+		.route {
+			display: block;
+			position: absolute;
+			top: 19.5%;
+			left: -21.5%;
+			width: 28.8%;
+			max-width: none;
+			overflow: visible;
 		}
 	}
 </style>
