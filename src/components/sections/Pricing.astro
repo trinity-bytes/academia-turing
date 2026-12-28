@@ -32,7 +32,7 @@ const comboTiers = [
 		saving: money(30),
 		combos: [
 			{ label: 'Matemática + Inglés', classes: 30, price: 210, list: 240 },
-			{ label: '1 curso + 1 taller', classes: 25, price: 200, list: 230 },
+			{ label: 'Inglés o Matemática + Videojuegos u Oratoria', classes: 25, price: 200, list: 230 },
 			{ label: 'Videojuegos + Oratoria', classes: 20, price: 190, list: 220 },
 		],
 	},
@@ -47,7 +47,7 @@ const singles = [
 <section class="section pricing on-dark" id="precios" aria-labelledby="pricing-title">
 	<div class="section__inner">
 		<header class="head">
-			<Headline id="pricing-title" first="¡Llévate las 4" strip={`por ${money(320)}!`} tone="coral" centered />
+			<Headline id="pricing-title" first="¡Llévate las 4" strip={`por ${money(320)}!`} tone="red" centered />
 			<p class="t-lead">
 				Es un solo pago por todas las clases. Incluye materiales y premios por participar o destacar.
 			</p>
@@ -60,7 +60,7 @@ const singles = [
 					Por separado <s><span class="visually-hidden">antes </span>{money(460)}</s>
 				</p>
 				<p class="t-price tier__price"><span class="visually-hidden">Ahora </span>{money(320)}</p>
-				<Sticker tone="mint" tilt={2}>Ahorras {money(140)} · 30%</Sticker>
+				<Sticker tone="gold" tilt={2}>Ahorras {money(140)} · 30%</Sticker>
 				<p class="t-body-bold">50 clases de 50 minutos</p>
 				<ul class="chips" aria-label="Clases incluidas">
 					{activityChips.map((chip) => <li class={`chip chip--${chip.tone}`}>{chip.label}</li>)}
@@ -73,7 +73,7 @@ const singles = [
 				comboTiers.map((tier) => (
 					<article class={`card tier tier--${tier.id}`} aria-labelledby={`tier-${tier.id}`}>
 						<h3 class="t-h4" id={`tier-${tier.id}`}>{tier.title}</h3>
-						<Sticker class="tier__saving" tone="mint" tilt={2}>Ahorras {tier.saving}</Sticker>
+						<Sticker class="tier__saving" tone="gold" tilt={2}>Ahorras {tier.saving}</Sticker>
 						<ul class="rows">
 							{tier.combos.map((combo) => (
 								<li class="row">
@@ -103,7 +103,7 @@ const singles = [
 						{singles.map((single) => (
 							<li class="row">
 								<p class="row__what">
-									<span>{single.label}</span>
+									<span class="row__label">{single.label}</span>
 									<span>{single.classes} clases</span>
 								</p>
 								<p class="row__now">{money(single.price)}</p>
@@ -116,7 +116,7 @@ const singles = [
 
 		<div class="closing">
 			<WhatsAppCta tone="dark" location="pricing" message={WHATSAPP_MESSAGES.pricing} />
-			<p>Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027.</p>
+			<p>Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.</p>
 		</div>
 	</div>
 </section>
@@ -135,6 +135,7 @@ const singles = [
 	}
 	.ladder {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 26px;
 	}
 	.tier {
@@ -182,7 +183,7 @@ const singles = [
 	.chip {
 		padding: 4px 11px;
 		border: 1.5px solid var(--color-ink);
-		border-radius: 999px;
+		border-radius: 1.3em;
 	}
 	.chip--math {
 		background: var(--surface-math);
@@ -194,7 +195,7 @@ const singles = [
 		background: var(--surface-oratory);
 	}
 	.chip--games {
-		background: var(--color-mint);
+		background: var(--surface-white);
 	}
 
 	.rows {
@@ -242,6 +243,7 @@ const singles = [
 	}
 	.row__label {
 		white-space: normal;
+		text-wrap: balance;
 	}
 	.tier__bridge {
 		width: 100%;
@@ -253,6 +255,10 @@ const singles = [
 	.single__art {
 		display: none;
 	}
+	.closing :global(.wa-cta) {
+		flex: none;
+		max-width: 100%;
+	}
 	.closing {
 		display: flex;
 		flex-direction: column;
@@ -260,32 +266,69 @@ const singles = [
 		margin-top: 40px;
 	}
 
-	@media (min-width: 720px) {
+	/* Enlarged text on a phone: prices go under the name. */
+	@media (max-width: 18em) {
+		.tier--package {
+			padding-top: 26px;
+		}
+		.pricing :global(.tier__badge) {
+			position: static;
+			order: -1;
+		}
+		.row {
+			flex-direction: column;
+		}
+		.row__price {
+			flex-flow: row wrap;
+			align-items: baseline;
+			gap: 0 12px;
+		}
+	}
+	@media (min-width: 45em) {
 		.ladder {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			align-items: end;
 			gap: 24px 20px;
 		}
 		.tier {
-			padding-inline: 20px;
+			padding-inline: 16px;
 		}
 		.tier--package {
 			grid-column: 1 / -1;
 			padding-inline: 32px;
 		}
+		/* Narrow columns: the name takes the full width; classes and price share the next line. */
 		.row {
-			font-size: var(--text-small);
-			line-height: 1.45;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: baseline;
+			gap: 4px 8px;
+			font-size: 1rem;
+			line-height: 1.4;
+		}
+		.row__what {
+			display: contents;
 		}
 		.row__label {
-			font-weight: 400;
-			letter-spacing: inherit;
+			grid-column: 1 / -1;
+			text-wrap: wrap;
+		}
+		.row__what > :last-child {
+			white-space: nowrap;
+		}
+		.row__price s {
+			font-size: 0.875rem;
+		}
+		.row__price {
+			flex-direction: row-reverse;
+			align-items: baseline;
+			gap: 6px;
 		}
 		.row__now {
-			font-size: var(--text-body);
+			font-size: 1.0625rem;
 		}
 	}
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.head {
 			align-items: center;
 			gap: 24px;
@@ -310,7 +353,7 @@ const singles = [
 		}
 	}
 	/* Figma's 1440 frame: package 400 px, the other tiers 248 px each. */
-	@media (min-width: 1280px) {
+	@media (min-width: 80em) {
 		.ladder {
 			grid-template-columns: 400fr 248fr 248fr 248fr;
 			gap: 24px;

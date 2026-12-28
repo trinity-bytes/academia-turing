@@ -1,67 +1,164 @@
 <svg width="268" height="255" viewBox="0 0 268 255" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
-  .open { opacity: 0 }
+  /* Rest pose: both arms folded. It is also the still image for reduced motion. */
+  .arm { transform-origin: 160px 199px; transform: rotate(23deg) }
+  .forearm { transform-origin: 205px 187px; transform: rotate(-111deg) }
+  .limb { transform-origin: 205px 187px; transform: scaleY(.763) }
+  .hoof { transform-origin: 198px 139px; transform: translateY(11.4px) }
+  .crease { transform: translateY(2.7px) }
+  .edge { stroke-width: 7px }
+  .armpit, .rays { opacity: 0 }
+  .wink { opacity: 0 }
   @media (prefers-reduced-motion: no-preference) {
-    .arm, .forearm, .head, .open, .wink, .rays, .eyes {
-      animation-duration: 6s;
-      animation-iteration-count: infinite;
-      animation-timing-function: cubic-bezier(.77, 0, .175, 1);
+    .waving, .waving .forearm, .waving .limb, .waving .hoof, .waving .crease, .waving .edge, .waving .armpit, .rays {
+      animation: raise 6s cubic-bezier(.65, 0, .35, 1) infinite;
     }
-    .arm { transform-origin: 160px 199px; animation-name: lift }
-    .forearm { transform-origin: 205px 187px; animation-name: wave }
-    .head { transform-origin: 113px 152px; animation-name: tilt }
-    .eyes { transform-origin: 82px 102px; animation-name: blink }
-    .open { animation-name: look }
-    .wink { animation-name: wink }
-    .rays { transform-origin: 204px 129px; animation-name: accent }
-    @keyframes lift {
-      0%, 38%, 100% { transform: rotate(3deg) }
-      6%, 28% { transform: rotate(-5deg) }
+    .waving .forearm { animation-name: bend }
+    .waving .limb { animation-name: unfold }
+    .waving .hoof { animation-name: hoof }
+    .waving .crease { animation-name: crease }
+    .waving .edge { animation-name: edge }
+    .waving .armpit { animation-name: armpit }
+    .waving .rays { animation-name: rays }
+    .head { transform-origin: 113px 152px; animation: tilt 6s cubic-bezier(.65, 0, .35, 1) infinite, breathe 3s cubic-bezier(.37, 0, .63, 1) infinite }
+    .scarf { animation: breathe-scarf 3s cubic-bezier(.37, 0, .63, 1) infinite }
+    .tail { transform-origin: 140px 184px; animation: trail 6s cubic-bezier(.37, 0, .63, 1) infinite }
+    .eyes { transform-origin: 107px 97px; animation: blink 6s ease-out infinite }
+    .lid { transform-origin: 82.8px 101.6px; animation: squint 6s ease-out infinite }
+    .open { animation: look 6s infinite }
+    .wink { animation: wink 6s infinite }
+    /* A small dip, half a second to rise, the waves, and back to the fold. */
+    @keyframes raise {
+      0%, 8%, 54.7%, 100% { transform: rotate(23deg) }
+      10.8% { transform: rotate(24.5deg) }
+      18.6% { transform: rotate(-7deg) }
+      22.4% { transform: rotate(-3deg) }
+      44.7% { transform: rotate(-2deg) }
     }
-    @keyframes wave {
-      0%, 38%, 100% { transform: rotate(10deg) }
-      7%, 21% { transform: rotate(-17deg) }
-      14%, 28% { transform: rotate(27deg) }
-      34% { transform: rotate(6deg) }
+    @keyframes bend {
+      0%, 9.1%, 55.8%, 100% { transform: rotate(-111deg) }
+      11.9% { transform: rotate(-116deg) }
+      20.8% { transform: rotate(28deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+      25.8% { transform: rotate(-17deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+      30.8% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+      35.8% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+      40.8% { transform: rotate(14deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+      44.7% { transform: rotate(6deg) }
+    }
+    @keyframes unfold {
+      0%, 12.4%, 54.7%, 100% { transform: scaleY(.763) }
+      17.4%, 48% { transform: scaleY(1) }
+    }
+    @keyframes hoof {
+      0%, 12.4%, 54.7%, 100% { transform: translateY(11.4px) }
+      17.4% { transform: translateY(0) rotate(-9deg) }
+      23.3% { transform: translateY(0) rotate(7deg) }
+      28.3% { transform: translateY(0) rotate(-7deg) }
+      33.3% { transform: translateY(0) rotate(6deg) }
+      38.3% { transform: translateY(0) rotate(-4deg) }
+      42.7% { transform: translateY(0) rotate(1deg) }
+      48% { transform: translateY(0) rotate(4deg) }
+    }
+    @keyframes crease {
+      0%, 12.4%, 54.7%, 100% { transform: translateY(2.7px) }
+      17.4%, 48% { transform: none }
+    }
+    @keyframes edge {
+      0%, 15.2%, 50.2%, 100% { stroke-width: 7px }
+      18%, 47.4% { stroke-width: 0px }
+    }
+    @keyframes armpit {
+      0%, 15.2%, 49.7%, 100% { opacity: 0 }
+      18%, 46.9% { opacity: 1 }
+    }
+    @keyframes rays {
+      0%, 19.1%, 45.2%, 100% { opacity: 0 }
+      23.3% { opacity: 1 }
+      25.8% { opacity: .35 }
+      28.3% { opacity: 1 }
+      30.8% { opacity: .35 }
+      33.3% { opacity: 1 }
+      35.8% { opacity: .35 }
+      38.3% { opacity: 1 }
+      40.8% { opacity: .35 }
     }
     @keyframes tilt {
-      0%, 34%, 100% { transform: rotate(4deg) }
-      10%, 22% { transform: rotate(-2deg) }
+      0%, 6.9%, 56.9%, 100% { transform: rotate(1deg) }
+      11.9% { transform: rotate(2.6deg) }
+      20.2% { transform: rotate(-3deg) }
+      44.7% { transform: rotate(-3.8deg) }
+      84% { transform: rotate(2deg) }
     }
-    @keyframes look { 0%, 9%, 23%, 100% { opacity: 1 } 11%, 21% { opacity: 0 } }
-    @keyframes wink { 0%, 9%, 23%, 100% { opacity: 0 } 11%, 21% { opacity: 1 } }
+    @keyframes trail {
+      0%, 9.1%, 64.7%, 100% { transform: none }
+      19.1% { transform: rotate(2.4deg) }
+      25.8% { transform: rotate(-.8deg) }
+      55.8% { transform: rotate(-2deg) }
+    }
+    /* Breathing uses `translate`, so it adds to the head tilt. The body stays grounded. */
+    @keyframes breathe { 50% { translate: 0 -1.2px } }
+    @keyframes breathe-scarf { 50% { translate: 0 -.5px } }
+    /* The lid drops fast and opens slower. */
     @keyframes blink {
-      0%, 66%, 70%, 100% { transform: scaleY(1) }
-      68% { transform: rotate(-9deg) scaleY(.08) }
+      0%, 3%, 6%, 68%, 71%, 90%, 93%, 100% { transform: rotate(-9deg) scaleY(1) rotate(9deg) }
+      4%, 4.4%, 69%, 69.4%, 91%, 91.4% { transform: rotate(-9deg) scaleY(.1) rotate(9deg) }
     }
-    @keyframes accent {
-      0%, 4%, 14%, 18%, 28%, 100% { opacity: 0; transform: scale(.65) }
-      7%, 21% { opacity: 1; transform: scale(1) }
+    /* The lid closes before the smile line replaces the eye, so both never overlap. */
+    @keyframes squint {
+      0%, 23%, 36%, 100% { transform: scaleY(1) }
+      24.8%, 33.6% { transform: scaleY(.1) }
+    }
+    @keyframes look {
+      0%, 24.6%, 33.8%, 100% { opacity: 1 }
+      25%, 33.4% { opacity: 0 }
+    }
+    @keyframes wink {
+      0%, 24.6%, 33.8%, 100% { opacity: 0 }
+      25%, 33.4% { opacity: 1 }
     }
   }
 </style>
 <g clip-path="url(#enrollment-alpaca-clip)">
 <defs>
   <path id="upper-arm" d="M142 181 Q153 176 166 181 Q176 178 183 179 L199 172 A16 16 0 1 1 211 202 Q197 210 184 209 Q180 211 176 210"/>
-  <path id="forearm" d="M189 187 Q186 179 188 170 Q185 163 190 154 Q189 146 190 138 L205 134 Q212 141 213 149 C219 156 220 163 219 170 Q223 179 221 187 A16 16 0 0 1 189 187Z"/>
+  <!-- The forearm shortens when folded; the round elbow is separate, so it keeps its shape. -->
+  <path id="forelimb" d="M189 187 Q186 179 188 170 Q185 163 190 154 Q189 146 190 138 L205 134 Q212 141 213 149 C219 156 220 163 219 170 Q223 179 221 187Z"/>
+  <circle id="elbow" cx="205" cy="187" r="16"/>
 </defs>
 <path d="M88.44 140.03C85.09 158.12 85.76 170.18 78.39 180.23C64.99 180.9 58.96 186.26 58.29 194.3C48.91 193.63 41.54 200.33 42.88 209.04C34.17 213.06 36.85 224.45 45.56 227.398H182.24C190.28 225.79 193.63 218.42 189.61 211.72Q188 202 167 196 L154.77 180.23C150.08 169.51 148.07 152.76 146.73 140.03H88.44Z" fill="#FFF3D9" stroke-width="3.4974" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M56.28 216.41C61.64 213.283 65.8834 214.623 69.01 220.43" stroke-width="2.4991" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<!-- Rests on both folded arms, always in view. The right one goes up to wave. -->
+<g transform="translate(234 0) scale(-1 1)">
 <g class="arm" fill="#FFF3D9">
-  <!-- Both links share a circular elbow. Paint the outlines before the fills. -->
   <g stroke="#073F3D" stroke-width="7" stroke-linejoin="round">
     <use href="#upper-arm"/>
-    <use class="forearm" href="#forearm"/>
+    <g class="forearm"><use class="limb" href="#forelimb"/><use href="#elbow"/></g>
   </g>
   <use href="#upper-arm"/>
-  <path d="M176 211.75 Q178 212.25 180 212" stroke="#073F3D" stroke-width="3.5" stroke-linecap="round"/>
+  <path class="armpit" d="M176 211.75 Q178 212.25 180 212" stroke="#073F3D" stroke-width="3.5" stroke-linecap="round"/>
   <g class="forearm">
-    <use href="#forearm"/>
-    <path d="M187 170 Q185 177 191 182" stroke="#073F3D" stroke-linecap="round" stroke-width="2.5" fill="none"/>
-    <path d="M189 139 C186 132 187 129 190 128 Q193 127 195 130 Q197 132 197 129 C197 124 205 123 206 135 Q198 139 189 139Z" fill="#073F3D"/>
-    <g class="rays">
-      <path d="M213 117L219 108 M221 129L232 126" stroke="#FF6549" stroke-width="4" stroke-linecap="round"/>
-    </g>
+    <!-- Folded, the forearm crosses in front of the upper arm and needs its own outline. -->
+    <g class="edge" stroke="#073F3D" stroke-linejoin="round"><use class="limb" href="#forelimb"/><use href="#elbow"/></g>
+    <use class="limb" href="#forelimb"/><use href="#elbow"/>
+    <path class="crease" d="M187 170 Q185 177 191 182" stroke="#073F3D" stroke-linecap="round" stroke-width="2.5" fill="none"/>
+    <path class="hoof" d="M189 139 C186 132 187 129 190 128 Q193 127 195 130 Q197 132 197 129 C197 124 205 123 206 135 Q198 139 189 139Z" fill="#073F3D"/>
+  </g>
+</g>
+</g>
+<g class="arm waving" fill="#FFF3D9">
+  <g stroke="#073F3D" stroke-width="7" stroke-linejoin="round">
+    <use href="#upper-arm"/>
+    <g class="forearm"><use class="limb" href="#forelimb"/><use href="#elbow"/></g>
+  </g>
+  <use href="#upper-arm"/>
+  <path class="armpit" d="M176 211.75 Q178 212.25 180 212" stroke="#073F3D" stroke-width="3.5" stroke-linecap="round"/>
+  <g class="forearm">
+    <!-- Folded, the forearm crosses in front of the upper arm and needs its own outline. -->
+    <g class="edge" stroke="#073F3D" stroke-linejoin="round"><use class="limb" href="#forelimb"/><use href="#elbow"/></g>
+    <use class="limb" href="#forelimb"/><use href="#elbow"/>
+    <path class="crease" d="M187 170 Q185 177 191 182" stroke="#073F3D" stroke-linecap="round" stroke-width="2.5" fill="none"/>
+    <path class="hoof" d="M189 139 C186 132 187 129 190 128 Q193 127 195 130 Q197 132 197 129 C197 124 205 123 206 135 Q198 139 189 139Z" fill="#073F3D"/>
+    <path class="rays" d="M213 117L219 108 M221 129L232 126" stroke="#FF6549" stroke-width="4" stroke-linecap="round"/>
   </g>
 </g>
 <path d="M97.0803 149.957C106.575 159.451 124.564 161.95 137.057 150.956L141.055 170.945C128.062 180.939 106.075 176.442 94.082 166.447L97.0803 149.957Z" fill="#E9D7AF"/>
@@ -90,10 +187,10 @@
 <g class="eyes">
 <path d="M83.7182 107.575C85.8989 107.23 87.2467 104.298 86.7286 101.027C86.2106 97.7564 84.0228 95.3847 81.8421 95.7301C79.6615 96.0755 78.3137 99.0071 78.8317 102.278C79.3498 105.549 81.5376 107.921 83.7182 107.575Z" fill="#073F3D"/>
 <path d="M84.1827 100.925C84.8641 100.817 85.3116 100.066 85.182 99.2485C85.0525 98.4308 84.3951 97.8553 83.7136 97.9633C83.0322 98.0712 82.5847 98.8216 82.7143 99.6394C82.8438 100.457 83.5012 101.033 84.1827 100.925Z" fill="#FFF9EB"/>
-<g class="open" transform="translate(49 -8)">
+<g class="open" transform="translate(49 -8)"><g class="lid">
 <path d="M83.7182 107.575C85.8989 107.23 87.2467 104.298 86.7286 101.027C86.2106 97.7564 84.0228 95.3847 81.8421 95.7301C79.6615 96.0755 78.3137 99.0071 78.8317 102.278C79.3498 105.549 81.5376 107.921 83.7182 107.575Z" fill="#073F3D"/>
 <path d="M84.1827 100.925C84.8641 100.817 85.3116 100.066 85.182 99.2485C85.0525 98.4308 84.3951 97.8553 83.7136 97.9633C83.0322 98.0712 82.5847 98.8216 82.7143 99.6394C82.8438 100.457 83.5012 101.033 84.1827 100.925Z" fill="#FFF9EB"/>
-</g>
+</g></g>
 </g>
 <g>
 <path d="M55.112 99.458L63.3998 100.675M148.785 87.1514L156.887 80.8087" stroke-width="4.99708" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -110,8 +207,8 @@
 <path d="M111.107 123.981L111.811 128.423M111.811 128.423C108.211 133.378 104.73 133.761 101.368 129.571M111.811 128.423C116.385 131.746 119.952 130.844 122.513 125.716" stroke-width="2.49854" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 </g>
 </g>
-<g>
-<g>
+<g class="scarf">
+<g class="tail">
 <path d="M136.69 214.4L137.69 221.1M142.38 213.46L143.39 220.16M148.08 212.53L149.08 219.23M153.77 211.45L154.78 218.15" stroke-width="2.48" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M129.99 183.58C130.66 194.3 132 204.35 134.01 214.4L156.12 210.72C154.78 200.33 152.77 190.28 150.09 180.9Z" fill="#FF6548" stroke-width="3.48" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M131.8 199.66L153.44 196.04L154.78 203.28L132.94 206.9Z" fill="#8AE4C4" stroke-width="2.01" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>

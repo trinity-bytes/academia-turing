@@ -33,7 +33,7 @@ const steps = [
 
 		<figure>
 			<picture class="card sketch">
-				<source media="(min-width: 720px)" srcset={sketchWide} width="680" height="460" />
+				<source media="(min-width: 45em)" srcset={sketchWide} width="680" height="460" />
 				<img
 					src={sketchTall}
 					width="342"
@@ -124,7 +124,8 @@ const steps = [
 		text-underline-offset: 3px;
 	}
 
-	@media (min-width: 960px) {
+	/* Side by side only when the labels of the wide sketch stay readable. */
+	@media (min-width: 75em) {
 		.inner {
 			grid-template-columns: minmax(0, 472fr) minmax(0, 680fr);
 			align-items: center;

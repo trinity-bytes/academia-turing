@@ -1,29 +1,65 @@
 <svg width="205" height="195" viewBox="0 0 205 195" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
-@media (prefers-reduced-motion: no-preference) {
-  .eyes { animation: glance 8s ease-in-out infinite; }
-  .mouth { transform-origin: 108px 96px; animation: speak 8s ease-in-out infinite; }
-  .mic { transform-origin: 174px 117px; animation: mic 8s ease-in-out infinite; }
-  .sound { animation: sound 8s ease-in-out infinite; }
-
-  @keyframes glance {
-    75%, 97% { transform: none; }
-    79%, 92% { transform: translate(1px, 3px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .head { transform-origin: 78px 128px; animation: nod 8s cubic-bezier(.65, 0, .35, 1) infinite, breathe 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .scarf { animation: breathe-scarf 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .tail { transform-origin: 98px 143px; animation: trail 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .lids { transform-origin: 100.5px 73.8px; animation: blink 8s ease-out infinite; }
+    .eyes { animation: glance 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .mouth { transform-origin: 108px 96px; animation: speak 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .mic { transform-origin: 174px 117px; animation: mic 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .sound { animation: sound 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    /* Breathing uses `translate`, so it adds to each acting `transform`. The body stays grounded. */
+    @keyframes breathe { 50% { translate: 0 -1px; } }
+    @keyframes breathe-scarf { 50% { translate: 0 -.5px; } }
+    /* The lid drops fast and opens slower. */
+    @keyframes blink {
+      0%, 27%, 30%, 60%, 63%, 86.5%, 89.5%, 100% { transform: rotate(-11.1deg) scaleY(1) rotate(11.1deg); }
+      28%, 28.3%, 61%, 61.3%, 87.5%, 87.8% { transform: rotate(-11.1deg) scaleY(.12) rotate(11.1deg); }
+    }
+    /* Leans to the microphone and nods with the phrase. */
+    @keyframes nod {
+      0%, 76%, 100% { transform: none; }
+      81% { transform: rotate(2deg); }
+      85.5% { transform: rotate(.6deg); }
+      90% { transform: rotate(2.4deg); }
+      94% { transform: rotate(1.2deg); }
+      22% { transform: rotate(-.9deg); }
+      50% { transform: rotate(.5deg); }
+    }
+    @keyframes trail {
+      0%, 77%, 100% { transform: none; }
+      83% { transform: rotate(-1.6deg); }
+      88% { transform: rotate(.4deg); }
+      92% { transform: rotate(-1.4deg); }
+      97% { transform: rotate(.6deg); }
+      24% { transform: rotate(.6deg); }
+      52% { transform: rotate(-.4deg); }
+    }
+    @keyframes glance {
+      0%, 75%, 97%, 100% { transform: none; }
+      79%, 92% { transform: translate(1px, 3px); }
+    }
+    /* Syllables of uneven length and opening. */
+    @keyframes speak {
+      0%, 78%, 97.5%, 100% { transform: rotate(-12deg) scaleY(1) rotate(12deg); }
+      79.8%, 89.6% { transform: rotate(-12deg) scaleY(.36) rotate(12deg); }
+      82%, 91.6% { transform: rotate(-12deg) scaleY(.94) rotate(12deg); }
+      84% { transform: rotate(-12deg) scaleY(.58) rotate(12deg); }
+      86.4% { transform: rotate(-12deg) scaleY(1) rotate(12deg); }
+      94.2% { transform: rotate(-12deg) scaleY(.5) rotate(12deg); }
+    }
+    @keyframes mic {
+      0%, 78%, 98%, 100% { transform: none; }
+      83% { transform: rotate(-5deg); }
+      87.5% { transform: rotate(-3.4deg); }
+      92% { transform: rotate(-4.4deg); }
+    }
+    @keyframes sound {
+      0%, 81%, 89%, 97%, 100% { transform: none; opacity: 1; }
+      85%, 93% { transform: translate(3px, -6px); opacity: .35; }
+    }
   }
-  @keyframes speak {
-    78%, 85%, 93%, 97% { transform: none; }
-    81%, 89%, 95% { transform: rotate(-12deg) scaleY(.32) rotate(12deg); }
-  }
-  @keyframes mic {
-    78%, 97% { transform: none; }
-    85% { transform: rotate(-6deg); }
-    93% { transform: rotate(-4deg); }
-  }
-  @keyframes sound {
-    81%, 89%, 97% { transform: none; opacity: 1; }
-    85%, 93% { transform: translate(3px, -6px); opacity: .35; }
-  }
-}
 </style>
 <g>
 <g>
@@ -39,8 +75,8 @@
 <path d="M35.0978 169.131C39.3024 167.22 43.1248 168.749 44.6538 172.189M115.75 169.514C118.808 166.074 123.013 166.456 125.306 169.131" stroke-width="1.9112" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M66.0592 118.294C73.3217 125.556 87.0824 127.467 96.6383 119.058L99.6963 134.348C89.758 141.992 72.9395 138.552 63.7657 130.907L66.0592 118.294Z" fill="#E9D7AF"/>
 </g>
-<g>
-<g>
+<g class="scarf">
+<g class="tail">
 <path d="M93.12 167.59L93.83 172.71M97.17 166.87L97.88 172M101.22 166.15L101.94 171.28M105.27 165.33L105.99 170.46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M88.35 144.01C88.83 152.21 89.78 159.9 91.21 167.59L106.94 164.77C105.99 156.83 104.56 149.14 102.65 141.96Z" fill="#FF6548" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M89.64 156.31L105.03 153.55L105.99 159.08L90.45 161.85Z" fill="#8AE4C4" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -51,7 +87,7 @@
 </g>
 </g>
 </g>
-<g>
+<g class="head">
 <g>
 <g>
 <g>
@@ -90,12 +126,12 @@
 </g>
 <path d="M70.2124 57.4C72.9457 52.9583 76.1916 51.9333 79.9499 54.325M106.087 51.7625C108.821 48.3458 111.383 47.8333 113.775 50.225" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <g>
-<g class="eyes">
+<g class="eyes"><g class="lids">
 <path d="M84.5625 81.6925C86.374 81.6925 87.8425 79.5356 87.8425 76.875C87.8425 74.2144 86.374 72.0575 84.5625 72.0575C82.751 72.0575 81.2825 74.2144 81.2825 76.875C81.2825 79.5356 82.751 81.6925 84.5625 81.6925Z" fill="#073F3D"/>
 <path d="M116.337 75.235C117.809 75.235 119.002 73.2158 119.002 70.725C119.002 68.2342 117.809 66.215 116.337 66.215C114.866 66.215 113.672 68.2342 113.672 70.725C113.672 73.2158 114.866 75.235 116.337 75.235Z" fill="#073F3D"/>
 <path d="M85.5875 76.3113C86.1253 76.3113 86.5613 75.8753 86.5613 75.3375C86.5613 74.7997 86.1253 74.3638 85.5875 74.3638C85.0497 74.3638 84.6138 74.7997 84.6138 75.3375C84.6138 75.8753 85.0497 76.3113 85.5875 76.3113Z" fill="white"/>
 <path d="M116.85 70.0587C117.331 70.0587 117.721 69.6686 117.721 69.1874C117.721 68.7062 117.331 68.3162 116.85 68.3162C116.369 68.3162 115.979 68.7062 115.979 69.1874C115.979 69.6686 116.369 70.0587 116.85 70.0587Z" fill="white"/>
-</g>
+</g></g>
 <path d="M103.012 91.225C106.429 88.8333 109.504 88.3208 112.237 89.6875C113.262 91.0541 112.408 92.9333 109.675 95.325C107.625 96.0083 105.404 95.1541 103.012 92.7625V91.225Z" fill="#073F3D"/>
 <g class="mouth">
 <path d="M98.9125 97.8875C102.671 98.9125 105.746 98.2292 108.137 95.8375C109.846 96.8625 111.725 96.5208 113.775 94.8125C113.433 101.646 111.212 105.233 107.112 105.575C103.354 105.917 100.621 103.354 98.9125 97.8875Z" fill="#073F3D"/>

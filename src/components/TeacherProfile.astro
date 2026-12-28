@@ -16,7 +16,6 @@ interface Props {
 	subjects: string;
 	first: string;
 	name: string;
-	tone: 'mint' | 'sun';
 	credential: string;
 	teaches: string;
 	proofs: Proof[];
@@ -28,7 +27,7 @@ interface Props {
 	reversed?: boolean;
 }
 
-const { id, subjects, first, name, tone, credential, teaches, proofs, photo, photoAlt, lean, reversed = false } =
+const { id, subjects, first, name, credential, teaches, proofs, photo, photoAlt, lean, reversed = false } =
 	Astro.props;
 ---
 
@@ -42,7 +41,7 @@ const { id, subjects, first, name, tone, credential, teaches, proofs, photo, pho
 					src={photo}
 					alt={photoAlt}
 					widths={[420, 640, 840]}
-					sizes="(min-width: 960px) 420px, 80vw"
+					sizes="(min-width: 60em) 420px, 80vw"
 					loading="lazy"
 				/>
 				<i class="rivet rivet--tl"></i><i class="rivet rivet--tr"></i><i class="rivet rivet--bl"></i><i
@@ -53,7 +52,7 @@ const { id, subjects, first, name, tone, credential, teaches, proofs, photo, pho
 	</div>
 	<div class="about">
 		<Sticker>{subjects}</Sticker>
-		<Headline as="h3" id={id} first={first} strip={name} tone={tone} size="name" />
+		<Headline as="h3" id={id} first={first} strip={name} size="name" />
 		<p class="t-body-bold">{credential}</p>
 		<p class="t-lead">{teaches}</p>
 		<ul class="card proofs">
@@ -160,9 +159,9 @@ const { id, subjects, first, name, tone, credential, teaches, proofs, photo, pho
 	}
 	.proofs li {
 		display: grid;
-		grid-template-columns: 64px minmax(0, 1fr);
+		grid-template-columns: 48px minmax(0, 1fr);
 		align-items: center;
-		gap: 14px;
+		gap: 12px;
 		padding-block: 18px;
 	}
 	.proofs li + li {
@@ -170,14 +169,14 @@ const { id, subjects, first, name, tone, credential, teaches, proofs, photo, pho
 	}
 	.proofs__icon img {
 		width: 100%;
-		height: 64px;
+		height: 48px;
 		object-fit: contain;
 	}
 	.proofs p {
 		margin-top: 4px;
 	}
 
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.profile {
 			display: grid;
 			grid-template-columns: minmax(0, 520fr) minmax(0, 632fr);
