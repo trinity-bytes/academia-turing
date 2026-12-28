@@ -2,6 +2,7 @@
 // Parents' questions (Figma 455:8936 mobile, 455:8414 desktop). Native <details>: works without JavaScript.
 // Order: trust and safety first, then learning, payment and what the child takes home.
 import Headline from '../Headline.astro';
+import { PHONE_DISPLAY } from '../../lib/contact';
 import alpacaUrl from '../../assets/faq/alpaca.svg?url';
 
 const questions = [
@@ -30,12 +31,16 @@ const questions = [
 		answer: 'No necesita conocimientos ni experiencia previa. El taller es tanto para quienes quieren aprender a hablar en público como para quienes ya tienen experiencia y quieren mejorar.',
 	},
 	{
+		question: '¿Cómo separo un cupo?',
+		answer: `Escríbenos por WhatsApp al ${PHONE_DISPLAY} con los datos de tu hijo y separa su cupo con S/ 50. El saldo se paga hasta el viernes 8 de enero.`,
+	},
+	{
 		question: '¿Cuándo y cómo puedo pagar?',
-		answer: 'El pago se realiza en su totalidad al inscribir a tu hijo. Puedes hacerlo por Yape, Plin, transferencia bancaria o en efectivo.',
+		answer: 'Separas el cupo de tu hijo con S/ 50 y pagas el saldo hasta el viernes 8 de enero de 2027. Puedes pagar por Yape, Plin, transferencia bancaria o en efectivo.',
 	},
 	{
 		question: '¿En qué casos hay devolución del dinero?',
-		answer: 'Solo te devolvemos el importe de una clase si la academia no la dicta. Si tu hijo deja de asistir, no hay devolución.',
+		answer: 'Los S/ 50 de separación no son reembolsables. Del resto del pago, solo te devolvemos el importe de una clase si la academia no la dicta. Si tu hijo deja de asistir, no hay devolución.',
 	},
 	{
 		question: '¿Qué hago si mi hijo va a faltar?',
