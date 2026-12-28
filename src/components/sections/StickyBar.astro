@@ -40,7 +40,16 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 		flex-direction: column;
 		white-space: nowrap;
 	}
-	@media (min-width: 960px) {
+	/* Enlarged text on a phone: the button keeps the whole bar; the deadline is in the page. */
+	@media (max-width: 18em) {
+		.sticky-bar__text {
+			display: none;
+		}
+		.sticky-bar :global(.wa-button) {
+			width: 100%;
+		}
+	}
+	@media (min-width: 60em) {
 		.sticky-bar {
 			display: none;
 		}
@@ -65,7 +74,7 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 
 <style is:global>
 	/* Keeps the footer clear of the fixed bar: 12 + 48 + 12 + 3 px border + safe area. */
-	@media (max-width: 959.98px) {
+	@media (max-width: 59.99875em) {
 		body {
 			padding-bottom: calc(75px + env(safe-area-inset-bottom));
 		}

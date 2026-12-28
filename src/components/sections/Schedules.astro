@@ -12,11 +12,12 @@ interface Group {
 	rows: { age: string; times: string[] }[];
 }
 
+// Soft hyphens: with enlarged text the headings break by syllables instead of leaving the card.
 const groups: Group[] = [
 	{
 		id: 'lmv',
 		days: 'Lunes, miércoles y viernes',
-		columns: ['Matemática', 'Inglés'],
+		columns: ['Mate\u00ADmática', 'Inglés'],
 		rows: [
 			{ age: '8 a 10', times: ['4:00–4:50', '3:00–3:50'] },
 			{ age: '11 a 13', times: ['5:00–5:50', '4:00–4:50'] },
@@ -26,7 +27,7 @@ const groups: Group[] = [
 	{
 		id: 'mj',
 		days: 'Martes y jueves',
-		columns: ['Videojuegos', 'Oratoria'],
+		columns: ['Video\u00ADjuegos', 'Ora\u00ADtoria'],
 		rows: [
 			{ age: '8 a 12', times: ['4:00–4:50', '5:00–5:50'] },
 			{ age: '13 a 17', times: ['5:00–5:50', '4:00–4:50'] },
@@ -38,7 +39,7 @@ const groups: Group[] = [
 <section id="horarios" class="section schedules" aria-labelledby="horarios-title">
 	<div class="section__inner inner">
 		<header class="head">
-			<Headline id="horarios-title" first="¡Toma nota:" strip="clases por la tarde!" tone="coral" />
+			<Headline id="horarios-title" first="¡Toma nota:" strip="clases por la tarde!" tone="red" />
 			<p class="t-lead">
 				Todas las clases son por la tarde y duran 50 minutos. Te confirmaremos el horario por WhatsApp, a más tardar el <strong>domingo 10 de enero</strong>.
 			</p>
@@ -121,10 +122,9 @@ const groups: Group[] = [
 	}
 	th,
 	td {
-		padding: 12px 0;
+		padding: 12px 6px 12px 0;
 		border-top: 2px solid var(--color-hairline);
 		text-align: left;
-		white-space: nowrap;
 	}
 	th {
 		font-weight: 400;
@@ -132,7 +132,7 @@ const groups: Group[] = [
 	th:first-child {
 		width: 28%;
 	}
-	@media (max-width: 359.98px) {
+	@media (max-width: 22.49875em) {
 		table {
 			font-size: 0.875rem;
 		}
@@ -153,6 +153,9 @@ const groups: Group[] = [
 		overflow: hidden;
 		clip-path: inset(50%);
 	}
+	.note p {
+		max-width: 34em;
+	}
 	.note {
 		display: flex;
 		flex-direction: column;
@@ -160,12 +163,12 @@ const groups: Group[] = [
 		margin-top: 28px;
 	}
 
-	@media (min-width: 720px) {
+	@media (min-width: 45em) {
 		.groups {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.head {
 			gap: 24px;
 			margin-bottom: 52px;
@@ -199,7 +202,7 @@ const groups: Group[] = [
 		}
 	}
 	/* The mascot leans on the second card when the introduction leaves room for it. */
-	@media (min-width: 1200px) {
+	@media (min-width: 75em) {
 		.head p {
 			max-width: min(740px, 58%);
 		}

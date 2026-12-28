@@ -51,8 +51,12 @@ a {
 	outline-offset: 3px;
 	box-shadow: 0 0 0 3px var(--color-paper);
 }
+.on-dark ::selection {
+	background: var(--color-sun);
+	color: var(--color-ink);
+}
 .on-dark :focus-visible {
-	outline-color: var(--color-mint);
+	outline-color: var(--color-sun);
 	box-shadow: none;
 }
 

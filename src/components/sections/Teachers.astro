@@ -60,7 +60,7 @@ const jahatProofs = [
 <section id="docentes" class="teachers" aria-labelledby="docentes-title">
 	<div class="section teacher teacher--andrea">
 		<header class="head">
-			<Headline id="docentes-title" first="¿Y ellos" strip="quiénes son?" tone="sun" centered />
+			<Headline id="docentes-title" first="¿Y ellos" strip="quiénes son?" centered />
 			<p class="t-lead">Conoce a los profes de tus hijos este verano.</p>
 		</header>
 		<TeacherProfile
@@ -68,7 +68,6 @@ const jahatProofs = [
 			subjects="Oratoria e Inglés"
 			first="¡Ella es"
 			name="Miss Andrea!"
-			tone="mint"
 			credential="Andrea Céspedes · Tiene certificado de inglés avanzado"
 			teaches="Les enseña a tus hijos a hablar en público con seguridad y a conversar en inglés."
 			proofs={andreaProofs}
@@ -95,7 +94,6 @@ const jahatProofs = [
 			subjects="Videojuegos con IA y Matemática"
 			first="¡Él es el"
 			name="Profe Jahat!"
-			tone="sun"
 			credential="Jahat Trinidad · Estudia ingeniería en la universidad UPC"
 			teaches="Les enseña a tus hijos a crear videojuegos con inteligencia artificial (IA) y a usar la matemática en la vida diaria."
 			proofs={jahatProofs}
@@ -130,7 +128,7 @@ const jahatProofs = [
 		background: var(--surface-oratory);
 	}
 	.teacher--jahat {
-		background: var(--color-mint);
+		background: var(--surface-math);
 	}
 	.head {
 		display: flex;
@@ -165,6 +163,12 @@ const jahatProofs = [
 		top: 84%;
 		left: 52.2%;
 	}
+	@media (max-width: 18em) {
+		.place {
+			right: 0;
+			left: auto;
+		}
+	}
 	.route {
 		display: none;
 	}
@@ -193,7 +197,7 @@ const jahatProofs = [
 		width: 18.5%;
 	}
 
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.head {
 			align-items: center;
 			gap: 24px;

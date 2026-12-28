@@ -11,11 +11,15 @@ const { tone = 'light', class: className } = Astro.props;
 ---
 
 <!-- Plain text so parents can copy or screenshot the number; the site offers no phone calls. -->
-<p class:list={['contact-line', 't-small', `contact-line--${tone}`, className]}>
+<p class:list={['contact-line', `contact-line--${tone}`, className]}>
 	WhatsApp: <span class="contact-line__number">{PHONE_DISPLAY}</span>
 </p>
 
 <style>
+	.contact-line {
+		font-size: 1rem;
+		line-height: 1.45;
+	}
 	.contact-line--light {
 		color: var(--color-ink);
 	}
@@ -23,6 +27,7 @@ const { tone = 'light', class: className } = Astro.props;
 		color: var(--color-paper);
 	}
 	.contact-line__number {
+		font-weight: 700;
 		white-space: nowrap;
 		user-select: all;
 	}

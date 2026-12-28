@@ -14,7 +14,7 @@ import oratoryArt from '../../assets/workshops/oratoria.svg?url';
 const looks = {
 	matematica: { surface: 'var(--surface-math)', src: mathArt, width: 205, height: 195 },
 	ingles: { surface: 'var(--surface-english)', src: englishArt, width: 259, height: 242 },
-	videojuegos: { surface: 'var(--color-mint)', src: gamesArt, width: 239, height: 234 },
+	videojuegos: { surface: 'var(--surface-white)', src: gamesArt, width: 239, height: 234 },
 	oratoria: { surface: 'var(--surface-oratory)', src: oratoryArt, width: 205, height: 195 },
 };
 ---
@@ -143,8 +143,28 @@ const looks = {
 		right: 12px;
 	}
 
+	/* Enlarged text on a phone: one column, so the mascot and the price never cover the words. */
+	@media (max-width: 19.5em) {
+		.activity {
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+		}
+		.activity__art {
+			order: -1;
+		}
+		.activity__text,
+		.activity :global(.activity__cta) {
+			order: 2;
+		}
+		.activity :global(.activity__price) {
+			position: static;
+			order: 1;
+			margin-top: 14px;
+		}
+	}
+
 	/* Two columns as soon as each card keeps its text readable. */
-	@media (min-width: 720px) {
+	@media (min-width: 45em) {
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 36px 24px;
@@ -153,7 +173,7 @@ const looks = {
 			grid-template-rows: auto auto 1fr;
 		}
 	}
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.head {
 			align-items: center;
 			gap: 24px;
@@ -168,7 +188,7 @@ const looks = {
 		}
 	}
 	/* Mascot beside the text, once the text column stays readable. */
-	@media (min-width: 1200px) {
+	@media (min-width: 75em) {
 		.activity {
 			--slot: clamp(170px, 14.2vw, 205px);
 			grid-template-rows: auto auto 1fr;

@@ -6,7 +6,7 @@ interface Props {
 	first: string;
 	strip: string;
 	/** Strip background and text. */
-	tone?: 'mint' | 'sun' | 'coral';
+	tone?: 'ink' | 'red';
 	/** display: hero and closing CTA; section: section titles; name: small first line, for people. */
 	size?: 'display' | 'section' | 'name';
 	/** Centered from 960 px. */
@@ -19,7 +19,7 @@ const {
 	id,
 	first,
 	strip,
-	tone = 'mint',
+	tone = 'ink',
 	size = 'section',
 	centered = false,
 	class: className,
@@ -50,6 +50,8 @@ const {
 	.headline--name .headline__first {
 		font-size: var(--text-h3);
 		line-height: 1.12;
+		/* Otherwise it inherits the tracking of the larger line and the words run together. */
+		letter-spacing: -0.01em;
 	}
 	.headline--name {
 		gap: 0.32em;
@@ -60,20 +62,17 @@ const {
 		white-space: nowrap;
 		rotate: -2deg;
 	}
-	.headline__strip--mint {
+	/* White, not the section color: matching the background makes the letters look cut out. */
+	.headline__strip--ink {
 		background: var(--color-ink);
-		color: var(--color-mint);
+		color: var(--surface-white);
 	}
-	.headline__strip--sun {
-		background: var(--color-ink);
-		color: var(--surface-oratory);
-	}
-	.headline__strip--coral {
-		background: var(--color-coral);
-		color: var(--color-ink);
+	.headline__strip--red {
+		background: var(--color-red);
+		color: var(--surface-white);
 	}
 
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.headline--centered {
 			align-items: center;
 			text-align: center;
