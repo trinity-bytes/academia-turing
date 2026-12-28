@@ -1,29 +1,56 @@
 <svg width="259" height="242" viewBox="0 0 259 242" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
-@media (prefers-reduced-motion: no-preference) {
-  .gaze { animation: greet 8s ease-in-out infinite; }
-  .wink { transform-origin: 112px 89px; animation: wink 8s ease-in-out infinite; }
-  .hello { transform-origin: 214px 60px; animation: hello 8s ease-in-out infinite; }
-  .wave { animation: wave 8s ease-in-out infinite; }
-
-  @keyframes greet {
-    25%, 47% { transform: none; }
-    29%, 41% { transform: translate(-5px, 2px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .head { transform-origin: 128px 142px; animation: nod 8s cubic-bezier(.65, 0, .35, 1) infinite, breathe 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .scarf { animation: breathe-scarf 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .tail { transform-origin: 151px 163px; animation: trail 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .lids { transform-origin: 130.6px 93.4px; animation: blink 8s ease-out infinite; }
+    .gaze { animation: greet 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .wink { transform-origin: 112px 89px; animation: wink 8s ease-out infinite; }
+    .hello { transform-origin: 214px 60px; animation: hello 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .wave { animation: wave 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    /* Breathing uses `translate`, so it adds to each acting `transform`. The body stays grounded. */
+    @keyframes breathe { 50% { translate: 0 -1px; } }
+    @keyframes breathe-scarf { 50% { translate: 0 -.5px; } }
+    /* The lid drops fast and opens slower. */
+    @keyframes blink {
+      0%, 8%, 11%, 49%, 52%, 74%, 77%, 100% { transform: rotate(13.2deg) scaleY(1) rotate(-13.2deg); }
+      9%, 9.3%, 50%, 50.3%, 75%, 75.3% { transform: rotate(13.2deg) scaleY(.12) rotate(-13.2deg); }
+    }
+    /* Eyes lead, head follows, scarf settles last. */
+    @keyframes nod {
+      0%, 26%, 49%, 100% { transform: none; }
+      33% { transform: rotate(-2.4deg); }
+      41% { transform: rotate(-2.9deg); }
+      66% { transform: rotate(.8deg); }
+      84% { transform: rotate(-.5deg); }
+    }
+    @keyframes trail {
+      0%, 27%, 53%, 100% { transform: none; }
+      35% { transform: rotate(1.6deg); }
+      42% { transform: rotate(1deg); }
+      49% { transform: rotate(-1.2deg); }
+      68% { transform: rotate(-.6deg); }
+    }
+    @keyframes greet {
+      25%, 47% { transform: none; }
+      29%, 41% { transform: translate(-5px, 2px); }
+    }
+    @keyframes wink {
+      0%, 35%, 40%, 100% { transform: rotate(14deg) scaleY(1) rotate(-14deg); }
+      36.2%, 38% { transform: rotate(14deg) scaleY(.14) rotate(-14deg); }
+    }
+    @keyframes hello {
+      28%, 47% { transform: none; }
+      32.5% { transform: translateY(-5px) rotate(-4deg) scale(1.1); }
+      37% { transform: translateY(-3px) rotate(2deg) scale(1.05); }
+      41% { transform: translateY(-3px) rotate(-1deg) scale(1.06); }
+    }
+    @keyframes wave {
+      27%, 35%, 43% { transform: none; opacity: 1; }
+      31%, 39% { transform: translate(5px, -4px); opacity: .35; }
+    }
   }
-  @keyframes wink {
-    35%, 39% { transform: none; }
-    37% { transform: rotate(14deg) scaleY(.14) rotate(-14deg); }
-  }
-  @keyframes hello {
-    28%, 46% { transform: none; }
-    34% { transform: translateY(-5px) rotate(-4deg) scale(1.1); }
-    40% { transform: translateY(-2px) rotate(2deg) scale(1.04); }
-  }
-  @keyframes wave {
-    27%, 35%, 43% { transform: none; opacity: 1; }
-    31%, 39% { transform: translate(5px, -4px); opacity: .35; }
-  }
-}
 </style>
 <g>
 <g>
@@ -43,10 +70,10 @@
 <path class="wave" d="M199.623 106.05L204.236 99.3875M205.773 114.762L213.973 112.712" stroke-width="3.075" stroke-linecap="round" stroke-linejoin="round" stroke="#FF6549"/>
 </g>
 </g>
+<g class="scarf">
 <g>
 <g>
-<g>
-<g>
+<g class="tail">
 <path d="M146.33 186L147.1 191.13M150.69 185.28L151.46 190.41M155.04 184.57L155.81 189.69M159.4 183.75L160.17 188.87" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M141.21 162.43C141.72 170.63 142.74 178.31 144.28 186L161.19 183.18C160.17 175.24 158.63 167.55 156.58 160.38Z" fill="#FF6548" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M142.59 174.73L159.14 171.96L160.17 177.49L143.46 180.26Z" fill="#8AE4C4" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -57,7 +84,7 @@
 </g>
 </g>
 </g>
-<g>
+<g class="head">
 <g>
 <g clip-path="url(#clip1_40_383)">
 <g>
@@ -98,7 +125,7 @@
 </g>
 </g>
 </g>
-<g class="gaze">
+<g class="gaze"><g class="lids">
 <g class="wink">
 <g clip-path="url(#clip2_40_383)">
 <path d="M109.788 93.5877C111.579 94.3662 113.978 92.8193 115.146 90.1325C116.314 87.4458 115.808 84.6367 114.017 83.8582C112.226 83.0797 109.827 84.6266 108.66 87.3134C107.492 90.0001 107.997 92.8092 109.788 93.5877Z" fill="#073F3D"/>
@@ -109,7 +136,7 @@
 <path d="M146.286 102.186C148.077 102.965 150.476 101.418 151.643 98.7309C152.811 96.0442 152.306 93.2351 150.515 92.4566C148.724 91.6781 146.325 93.225 145.157 95.9117C143.989 98.5985 144.495 101.408 146.286 102.186Z" fill="#073F3D"/>
 <path d="M149.716 97.2506C150.313 97.5101 151.008 97.2365 151.267 96.6394C151.527 96.0424 151.253 95.348 150.656 95.0885C150.059 94.829 149.365 95.1027 149.105 95.6997C148.846 96.2968 149.119 96.9911 149.716 97.2506Z" fill="#FFF7E8"/>
 </g>
-</g>
+</g></g>
 </g>
 <g class="hello">
 <g>

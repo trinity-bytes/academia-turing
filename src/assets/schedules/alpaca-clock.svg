@@ -8,7 +8,14 @@
       animation-iteration-count: infinite;
       animation-timing-function: cubic-bezier(.77, 0, .175, 1);
     }
-    .schedule-head { transform-origin: 53px 79px; animation-name: schedule-startle }
+    .schedule-head {
+      transform-origin: 53px 79px;
+      animation-name: schedule-startle, schedule-breathe;
+      animation-duration: 6s, 3s;
+      animation-timing-function: cubic-bezier(.77, 0, .175, 1), cubic-bezier(.37, 0, .63, 1);
+    }
+    /* Breathing uses `translate`, so it adds to the startle. It sinks because lifting would expose the neck edge. */
+    @keyframes schedule-breathe { 50% { translate: 0 .7px } }
     .schedule-eyes { transform-origin: 61px 54px; animation-name: schedule-blink }
     .schedule-alarm { transform-origin: 101.5px 120px; animation-name: schedule-ring }
     .schedule-reach { animation-name: schedule-lift }
@@ -30,8 +37,8 @@
       26%, 31% { transform: translateY(1px) rotate(4deg) }
     }
     @keyframes schedule-blink {
-      0%, 6%, 10%, 32%, 36%, 100% { transform: scaleY(1) }
-      8%, 34% { transform: scaleY(.08) }
+      0%, 6%, 10%, 32%, 36%, 68%, 72%, 100% { transform: scaleY(1) }
+      8%, 34%, 69.5% { transform: scaleY(.08) }
     }
     /* The shoulder leads. The elbow folds under the load, then releases. */
     .schedule-reach, .schedule-foreleg { animation-timing-function: ease-in-out }

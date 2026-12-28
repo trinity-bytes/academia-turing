@@ -6,7 +6,7 @@
     g, .lid, .spark, .chat path {
       animation-duration: 8s;
       animation-iteration-count: infinite;
-      animation-timing-function: cubic-bezier(.77, 0, .175, 1);
+      animation-timing-function: cubic-bezier(.65, 0, .35, 1);
     }
     .chat, .cube, .controller, .mic { transform-box: fill-box; transform-origin: center }
     .chat { animation-name: pop }
@@ -15,7 +15,11 @@
     .controller { animation-name: invite }
     .cube { animation-name: turn }
     .mic { animation-name: sing }
-    .head { transform-origin: 296px 367px; animation-name: curious }
+    .head, .wrap {
+      animation-duration: 8s, 4s;
+      animation-timing-function: cubic-bezier(.65, 0, .35, 1), cubic-bezier(.37, 0, .63, 1);
+    }
+    .head { transform-origin: 296px 367px; animation-name: curious, breathe }
     .ear { transform-origin: 348px 184px; animation-name: perk }
     .other-ear { transform-origin: 207px 205px; animation-name: follow }
     .gaze { animation-name: look }
@@ -25,9 +29,14 @@
     .glasses { animation-name: adjust }
     .smile { transform-origin: 294px 332px; animation-name: grin }
     .spark { transform-origin: 366px 217px; animation-name: shine }
-    .wrap { transform-origin: 298px 432px; animation-name: follow-neck }
+    .wrap { transform-origin: 298px 432px; animation-name: follow-neck, breathe-scarf }
     .scarf { transform-origin: 346px 450px; animation-name: swing }
+    .ear, .other-ear, .scarf, .controller, .mic { animation-timing-function: cubic-bezier(.37, 0, .63, 1) }
+    .left, .right { animation-timing-function: ease-out }
   }
+  /* Breathing uses `translate`, so it adds to each acting `transform`. The bust stays grounded. */
+  @keyframes breathe { 50% { translate: 0 -2.4px } }
+  @keyframes breathe-scarf { 50% { translate: 0 -1px } }
   /* Chat → controller → cube → microphone → wink. */
   @keyframes pop {
     2%, 14% { transform: none }
@@ -39,19 +48,23 @@
     7% { opacity: 1; transform: translateY(-5px) }
   }
   @keyframes invite {
-    16%, 29% { transform: none }
-    20% { transform: translateY(-15px) rotate(9deg) }
-    23% { transform: translateY(-8px) rotate(-6deg) }
-    26% { transform: translateY(-5px) rotate(4deg) }
+    16%, 30% { transform: none }
+    19.5% { transform: translateY(-15px) rotate(9deg) }
+    22% { transform: translateY(-12px) rotate(-7deg) }
+    24.5% { transform: translateY(-8px) rotate(5deg) }
+    27% { transform: translateY(-3px) rotate(-2deg) }
   }
   @keyframes turn {
-    31%, 43% { transform: none }
+    31%, 45% { transform: none }
     36% { transform: translateY(-12px) rotate(-24deg) }
     40% { transform: rotate(5deg) }
+    42.5% { transform: rotate(-1.5deg) }
   }
   @keyframes sing {
-    45%, 60% { transform: none }
-    50%, 55% { transform: rotate(-15deg) }
+    45%, 61% { transform: none }
+    49.5% { transform: rotate(-16deg) }
+    52.5% { transform: rotate(-12deg) }
+    55.5% { transform: rotate(-15deg) }
   }
   @keyframes look {
     2%, 63% { transform: none }
@@ -61,40 +74,54 @@
     47%, 59% { transform: translate(12px,9px) }
   }
   @keyframes curious {
-    3%, 94.6% { transform: none }
-    8%, 14% { transform: translateY(4px) rotate(-4deg) }
-    21%, 29% { transform: rotate(-2deg) }
-    36%, 43% { transform: rotate(12deg) }
-    51%, 59% { transform: translateY(6px) rotate(7deg) }
-    66.4% { transform: translateY(6px) rotate(7deg) }
-    70.6% { transform: translateY(-10px) rotate(4deg) }
-    74.8%, 79% { transform: rotate(5deg) }
-    84.4%, 88% { transform: translateY(3px) rotate(-4deg) }
+    2.5%, 95% { transform: none }
+    8.5% { transform: translateY(4px) rotate(-4deg) }
+    14.5% { transform: translateY(4.5px) rotate(-4.8deg) }
+    21.5% { transform: rotate(-2deg) }
+    29.5% { transform: translateY(-1px) rotate(-3deg) }
+    37% { transform: rotate(12deg) }
+    43.5% { transform: translateY(1px) rotate(10.8deg) }
+    51% { transform: translateY(6px) rotate(7deg) }
+    59%, 66.4% { transform: translateY(6.5px) rotate(8deg) }
+    71% { transform: translateY(-10px) rotate(4deg) }
+    75.4% { transform: rotate(5deg) }
+    79% { transform: rotate(5.4deg) }
+    84.6% { transform: translateY(3px) rotate(-4deg) }
+    88.4% { transform: translateY(3px) rotate(-4.6deg) }
   }
   @keyframes perk {
-    31%, 44%, 67.6%, 75.4% { transform: none }
-    35% { transform: rotate(-15deg) }
-    40% { transform: rotate(-8deg) }
-    70.6% { transform: rotate(-12deg) }
+    9%, 14%, 31%, 48%, 67.6%, 79%, 91% { transform: none }
+    11.5% { transform: rotate(3deg) }
+    35.5% { transform: rotate(-15deg) }
+    40% { transform: rotate(-6deg) }
+    44% { transform: rotate(-9deg) }
+    71.4% { transform: rotate(-12deg) }
+    75.6% { transform: rotate(3deg) }
+    87% { transform: rotate(4deg) }
   }
   @keyframes follow {
-    16%, 27%, 67.6%, 77.2% { transform: none }
+    16%, 30%, 36%, 45%, 67.6%, 81%, 91% { transform: none }
     21% { transform: rotate(-10deg) }
-    71.8% { transform: rotate(14deg) }
+    26% { transform: rotate(-5deg) }
+    40% { transform: rotate(-5deg) }
+    72.4% { transform: rotate(14deg) }
+    77.2% { transform: rotate(-3deg) }
+    87.4% { transform: rotate(3deg) }
   }
   @keyframes blink {
-    14%, 16%, 60%, 62% { transform: none }
-    15%, 61% { transform: scaleY(.16) }
+    14.6%, 17.4%, 32%, 34.8%, 60%, 62.8%, 97%, 99.8% { transform: none }
+    15.6%, 15.9%, 33%, 33.3%, 61%, 61.3%, 98%, 98.3% { transform: scaleY(.14) }
   }
   @keyframes wink {
-    14%, 16%, 60%, 62% { transform: none }
-    15%, 61% { transform: scaleY(.16) }
-    82%, 88% { transform: none; opacity: 1 }
-    83.2%, 86.8% { transform: scaleY(.15); opacity: 0 }
+    14.6%, 17.4%, 32%, 34.8%, 60%, 62.8%, 97%, 99.8% { transform: none }
+    15.6%, 15.9%, 33%, 33.3%, 61%, 61.3%, 98%, 98.3% { transform: scaleY(.14) }
+    82%, 89% { transform: none; opacity: 1 }
+    83.4%, 87.2% { transform: scaleY(.14); opacity: 1 }
+    83.7%, 86.9% { transform: scaleY(.14); opacity: 0 }
   }
   @keyframes smile-eye {
-    82%, 88% { opacity: 0 }
-    83.2%, 86.8% { opacity: 1 }
+    83.4%, 87.2% { opacity: 0 }
+    83.7%, 86.9% { opacity: 1 }
   }
   @keyframes adjust {
     65.2%, 76.6% { transform: none }
@@ -108,25 +135,37 @@
   }
   /* The collar carries the tail pivot. Only the loose end trails the pose. */
   @keyframes follow-neck {
-    3%, 94.6% { transform: none }
-    8%, 14% { transform: translateY(1px) rotate(-1deg) }
-    21%, 29% { transform: rotate(-.5deg) }
-    36%, 43% { transform: rotate(3deg) }
-    51%, 66.4% { transform: translateY(1.5px) rotate(1.75deg) }
-    70.6% { transform: translateY(-3px) rotate(1deg) }
-    74.8%, 79% { transform: rotate(1.25deg) }
-    84.4%, 88% { transform: translateY(1px) rotate(-1deg) }
+    2.5%, 95% { transform: none }
+    8.5% { transform: translateY(1px) rotate(-1deg) }
+    14.5% { transform: translateY(1.1px) rotate(-1.2deg) }
+    21.5% { transform: rotate(-.5deg) }
+    29.5% { transform: rotate(-.75deg) }
+    37% { transform: rotate(3deg) }
+    43.5% { transform: rotate(2.7deg) }
+    51% { transform: translateY(1.5px) rotate(1.75deg) }
+    59%, 66.4% { transform: translateY(1.6px) rotate(2deg) }
+    71% { transform: translateY(-3px) rotate(1deg) }
+    75.4% { transform: rotate(1.25deg) }
+    79% { transform: rotate(1.35deg) }
+    84.6% { transform: translateY(1px) rotate(-1deg) }
+    88.4% { transform: translateY(1px) rotate(-1.15deg) }
   }
   @keyframes swing {
-    5%, 14%, 29%, 43%, 58%, 68%, 80%, 96% { transform: none }
-    10% { transform: rotate(-2deg) }
-    23% { transform: rotate(1deg) }
-    38% { transform: rotate(3deg) }
+    4%, 100% { transform: none }
+    10.5% { transform: rotate(-2.4deg) }
+    16% { transform: rotate(.6deg) }
+    23.5% { transform: rotate(1.2deg) }
+    30% { transform: rotate(-.4deg) }
+    39% { transform: rotate(3.4deg) }
+    45% { transform: rotate(-.8deg) }
     53% { transform: rotate(-2deg) }
-    72.4% { transform: rotate(-6deg) }
-    76.6% { transform: rotate(2deg) }
-    86% { transform: rotate(-3deg) }
-    91% { transform: rotate(1deg) }
+    59% { transform: rotate(.5deg) }
+    67% { transform: none }
+    73% { transform: rotate(-6deg) }
+    78% { transform: rotate(2.4deg) }
+    82% { transform: rotate(-.6deg) }
+    87% { transform: rotate(-3deg) }
+    92.5% { transform: rotate(1.2deg) }
   }
   @keyframes grin {
     79%, 93.4% { transform: none }
