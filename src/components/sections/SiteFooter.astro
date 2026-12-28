@@ -72,7 +72,7 @@ const profiles = SOCIAL_PROFILES.map(({ label, href }) => ({
 		</div>
 		<div class="site-footer__closing t-small">
 			<p>Academia Turing · Desaguadero, Puno</p>
-			<p>Inscripciones hasta el 8 de enero de 2027</p>
+			<p>Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes</p>
 		</div>
 	</div>
 </footer>
@@ -107,7 +107,6 @@ const profiles = SOCIAL_PROFILES.map(({ label, href }) => ({
 	}
 	h2 {
 		margin-bottom: 6px;
-		color: var(--color-mint);
 	}
 	ul {
 		margin: 0;
@@ -158,12 +157,12 @@ const profiles = SOCIAL_PROFILES.map(({ label, href }) => ({
 		border-top: 2px solid rgb(255 247 232 / 0.25);
 	}
 
-	@media (min-width: 600px) {
+	@media (min-width: 37.5em) {
 		.site-footer__columns {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.site-footer {
 			padding-top: 80px;
 		}
@@ -188,7 +187,7 @@ const profiles = SOCIAL_PROFILES.map(({ label, href }) => ({
 			margin-top: 56px;
 		}
 	}
-	@media (min-width: 1200px) {
+	@media (min-width: 75em) {
 		.site-footer__columns {
 			grid-template-columns: minmax(0, 1fr) auto auto auto;
 			gap: 64px;

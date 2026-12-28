@@ -65,6 +65,20 @@ The page SHALL use the campaign's playful style (flat section colors, tilted hea
 - **WHEN** a reviewer follows the page on mobile or desktop
 - **THEN** light rays appear only inside the hero circle, and no sparkles sit behind content
 
+### Requirement: Comfortable text colors
+Text SHALL NOT sit on coral or mint, even where the contrast ratio passes: dark green on coral vibrates and green on green looks dull. Red surfaces with text SHALL use `#D63A1E` with white. Dark green surfaces SHALL carry white or cream text, and headline strips SHALL use white so the letters never match the section background. Coral and mint stay in drawings and in backgrounds without text.
+
+#### Scenario: Reviewing a label
+- **WHEN** a reviewer checks stickers, headline strips, buttons, cards and map labels
+- **THEN** none of them places text on coral or mint, and every text meets WCAG AA
+
+### Requirement: Enlarged text
+The page SHALL stay usable with the browser text size at 200%, from 320 px wide.
+
+#### Scenario: Reading with large text
+- **WHEN** a parent doubles the text size on a phone or a computer
+- **THEN** the page does not scroll sideways, and no button, schedule, price or title is cut or covered
+
 ### Requirement: Mascot scenes
 Both layouts SHALL use the alpaca illustrations as section-specific guides.
 
@@ -197,4 +211,4 @@ Pricing copy SHALL NOT claim popularity or scarcity that is not confirmed.
 
 #### Scenario: Reading urgency
 - **WHEN** a parent reads the urgency line under the pricing tiers
-- **THEN** it states only “Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027.”
+- **THEN** it states only “Grupos de hasta 15 estudiantes · Inscripciones hasta el 8 de enero de 2027 o hasta agotar vacantes.”

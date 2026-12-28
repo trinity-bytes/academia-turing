@@ -8,7 +8,7 @@ interface Props {
 	shortLabel?: string;
 	/** compact: 48 px (mobile nav, sticky bar); regular: 52 px mobile / 60 px desktop; nav: 56 px. */
 	size?: 'compact' | 'regular' | 'nav';
-	/** light sections use the ink pill; dark sections use the mint pill. */
+	/** light sections use the ink pill; dark sections use the yellow pill. */
 	tone?: 'light' | 'dark';
 	icon?: boolean;
 	message?: string;
@@ -51,10 +51,11 @@ const {
 		align-items: center;
 		justify-content: center;
 		gap: 8px;
-		padding: 0 24px;
+		max-width: 100%;
+		padding: 6px 24px;
 		border-radius: 999px;
+		text-align: center;
 		text-decoration: none;
-		white-space: nowrap;
 		transition: transform 160ms ease-out, filter 160ms ease-out;
 	}
 	.wa-button:active {
@@ -70,21 +71,21 @@ const {
 		color: var(--color-paper);
 	}
 	.wa-button--dark {
-		background: var(--color-mint);
+		background: var(--color-sun);
 		color: var(--color-ink);
 	}
 	.wa-button--compact {
-		height: 48px;
+		min-height: 48px;
 	}
 	.wa-button--regular {
-		height: 52px;
+		min-height: 52px;
 	}
 	.wa-button--nav {
-		height: 56px;
+		min-height: 56px;
 	}
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.wa-button--regular {
-			height: 60px;
+			min-height: 60px;
 		}
 	}
 	.wa-button__icon {
@@ -93,7 +94,7 @@ const {
 	.wa-button__label--short {
 		display: none;
 	}
-	@media (min-width: 960px) and (max-width: 1279.98px) {
+	@media (min-width: 60em) and (max-width: 79.99875em) {
 		.wa-button__label--long {
 			display: none;
 		}

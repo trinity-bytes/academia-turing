@@ -4,6 +4,8 @@
 	--color-paper: #fff7e8;
 	--color-mint: #8ae4c4;
 	--color-coral: #ff6548;
+	/* Red that carries white text (4.7:1). Coral is for drawings only: dark green on it vibrates. */
+	--color-red: #d63a1e;
 	--color-sun: #ffd978;
 	--color-gold: #ffc23d;
 	--surface-math: #ddf6ea;
@@ -16,7 +18,7 @@
 	/* Below 390 px the headline strips shrink with the screen so they never overflow. */
 	--text-display: min(2.75rem, 11.2vw);
 	--text-h2: min(2.25rem, 9.2vw);
-	--text-h3: min(1.5rem, 6.4vw);
+	--text-h3: max(1.125rem, min(1.5rem, 6.4vw));
 	--text-h4: 1.25rem;
 	--text-lead: 1.125rem;
 	--text-body: 1rem;
@@ -34,7 +36,8 @@
 	--tap-min: 48px;
 }
 
-@media (min-width: 960px) {
+/* Breakpoints use em (60em = 960px) so enlarged text falls back to the roomier layout. */
+@media (min-width: 60em) {
 	:root {
 		/* Desktop type scale (Figma Desktop/*). */
 		--text-display: 5rem;

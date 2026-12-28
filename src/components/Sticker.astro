@@ -1,13 +1,13 @@
 ---
-// Tilted pill with ink outline (Figma "Sticker"). Coral ones stay above 18.66 px bold: ink on coral is 4:1.
+// Tilted pill with ink outline (Figma "Sticker"). Red ones carry white text, as in the ads.
 interface Props {
-	tone?: 'coral' | 'mint' | 'paper';
+	tone?: 'red' | 'gold' | 'paper';
 	/** Degrees; negative leans to the left. */
 	tilt?: number;
 	class?: string;
 }
 
-const { tone = 'coral', tilt = -2, class: className } = Astro.props;
+const { tone = 'red', tilt = -2, class: className } = Astro.props;
 ---
 
 <p class:list={['sticker', `sticker--${tone}`, className]} style={`--tilt: ${tilt}deg`}><slot /></p>
@@ -28,22 +28,23 @@ const { tone = 'coral', tilt = -2, class: className } = Astro.props;
 		text-wrap: balance;
 		rotate: var(--tilt);
 	}
-	.sticker--coral {
-		background: var(--color-coral);
-		font-size: var(--sticker-size, 1.1875rem);
+	.sticker--red {
+		background: var(--color-red);
+		color: var(--surface-white);
+		font-size: var(--sticker-size, min(1.1875rem, 9vw));
 	}
-	.sticker--mint {
-		background: var(--color-mint);
+	.sticker--gold {
+		background: var(--color-gold);
 	}
 	.sticker--paper {
 		background: var(--color-paper);
 	}
 
-	@media (min-width: 960px) {
+	@media (min-width: 60em) {
 		.sticker {
 			font-size: var(--sticker-size, 1.125rem);
 		}
-		.sticker--coral {
+		.sticker--red {
 			font-size: var(--sticker-size, 1.25rem);
 		}
 	}

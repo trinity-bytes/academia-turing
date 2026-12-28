@@ -1,23 +1,54 @@
 <svg width="205" height="195" viewBox="0 0 205 195" fill="none" xmlns="http://www.w3.org/2000/svg">
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .gaze { animation: solve 8s ease-in-out infinite; }
-    .ear { transform-origin: 53px 65px; animation: perk 8s ease-in-out infinite; }
-    .answer { transform-origin: 191px 42px; animation: reveal 8s ease-in-out infinite; }
+    .head { transform-origin: 94px 112px; animation: nod 8s cubic-bezier(.65, 0, .35, 1) infinite, breathe 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .scarf { animation: breathe-scarf 4s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .tail { transform-origin: 98px 143px; animation: trail 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .lids { transform-origin: 96px 70.5px; animation: blink 8s ease-out infinite; }
+    .gaze { animation: solve 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .ear { transform-origin: 53px 65px; animation: perk 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    .answer { transform-origin: 191px 42px; animation: reveal 8s cubic-bezier(.37, 0, .63, 1) infinite; }
+    /* Breathing uses `translate`, so it adds to each acting `transform`. The body stays grounded. */
+    @keyframes breathe { 50% { translate: 0 -1px; } }
+    @keyframes breathe-scarf { 50% { translate: 0 -.5px; } }
+    /* The lid drops fast and opens slower. */
+    @keyframes blink {
+      0%, 18.5%, 21.5%, 47%, 50%, 83%, 86%, 100% { transform: rotate(-19.6deg) scaleY(1) rotate(19.6deg); }
+      19.5%, 19.8%, 48%, 48.3%, 84%, 84.3% { transform: rotate(-19.6deg) scaleY(.12) rotate(19.6deg); }
+    }
+    /* The chin rests on the hoof, so the head pivots there. Eyes lead, head follows, ear and scarf settle last. */
+    @keyframes nod {
+      0%, 24%, 100% { transform: none; }
+      7% { transform: rotate(-2.4deg); }
+      11% { transform: rotate(-2.8deg); }
+      16% { transform: rotate(1.4deg); }
+      52% { transform: rotate(-.9deg); }
+      80% { transform: rotate(.5deg); }
+    }
+    @keyframes trail {
+      0%, 27%, 100% { transform: none; }
+      9% { transform: rotate(1.4deg); }
+      18% { transform: rotate(-1.6deg); }
+      23% { transform: rotate(.6deg); }
+      54% { transform: rotate(.7deg); }
+      82% { transform: rotate(-.4deg); }
+    }
     @keyframes solve {
-      0%, 22%, 100% { transform: none; }
-      5% { transform: translate(1px, -2px); }
-      10%, 17% { transform: translate(3px, -1px); }
+      0%, 23%, 100% { transform: none; }
+      4% { transform: translate(1px, -2px); }
+      9%, 17% { transform: translate(3px, -1px); }
     }
     @keyframes perk {
-      0%, 8%, 19%, 100% { transform: none; }
-      12% { transform: rotate(11deg); }
-      15% { transform: rotate(-3deg); }
+      0%, 8%, 22%, 100% { transform: none; }
+      12% { transform: rotate(9deg); }
+      15.5% { transform: rotate(-3deg); }
+      19% { transform: rotate(1deg); }
     }
     @keyframes reveal {
-      0%, 19%, 100% { opacity: 1; transform: none; }
+      0%, 20%, 100% { opacity: 1; transform: none; }
       4%, 9% { opacity: 0; transform: scale(.9); }
-      13% { opacity: 1; transform: scale(1.35); }
+      13% { opacity: 1; transform: scale(1.24); }
+      16.5% { opacity: 1; transform: scale(.97); }
     }
   }
 </style>
@@ -29,10 +60,10 @@
 <g>
 <g clip-path="url(#clip0_40_383)">
 <path d="M57.9552 109.675C55.9052 121.975 55.3927 132.738 50.2677 140.938C46.1677 142.475 40.0177 150.163 40.0177 156.825C34.3802 163.488 33.3552 171.175 36.9427 177.325H129.705C137.393 175.788 138.418 167.075 132.78 163.488C133.805 156.313 129.193 151.7 122.53 151.7C120.48 144.525 114.843 141.45 108.693 140.938C105.105 133.25 103.568 121.463 102.543 109.675H57.9552Z" fill="#FFF3D9" stroke-width="2.67525" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
+<g class="scarf">
 <g>
 <g>
-<g>
-<g>
+<g class="tail">
 <path d="M93.12 167.59L93.83 172.71M97.17 166.87L97.88 172M101.22 166.15L101.94 171.28M105.27 165.33L105.99 170.46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M88.35 144.01C88.83 152.21 89.78 159.9 91.21 167.59L106.94 164.77C105.99 156.83 104.56 149.14 102.65 141.96Z" fill="#FF6548" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <path d="M89.64 156.31L105.03 153.55L105.99 159.08L90.45 161.85Z" fill="#8AE4C4" stroke-width="1.54" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
@@ -43,7 +74,7 @@
 </g>
 </g>
 </g>
-<g>
+<g class="head">
 <g>
 <g clip-path="url(#clip1_40_383)">
 <g>
@@ -85,12 +116,12 @@
 </g>
 <path d="M63.1641 55.6899C65.9454 50.0864 70.5061 49.3971 74.6661 52.915M96.5327 50.1285C99.6497 50.1757 101.877 47.7658 103.091 45.509" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>
 <g>
-<g class="gaze">
+<g class="gaze"><g class="lids">
 <path d="M81.4426 80.6056C83.2338 80.3349 84.3635 77.9828 83.9659 75.3521C83.5683 72.7213 81.794 70.8081 80.0028 71.0788C78.2117 71.3495 77.082 73.7016 77.4796 76.3324C77.8772 78.9631 79.6515 80.8763 81.4426 80.6056Z" fill="#073F3D"/>
 <path d="M111.896 69.4722C113.351 69.2523 114.229 67.0775 113.857 64.6146C113.485 62.1518 112.003 60.3336 110.548 60.5535C109.093 60.7735 108.215 62.9483 108.587 65.4111C108.959 67.874 110.441 69.6922 111.896 69.4722Z" fill="#073F3D"/>
 <path d="M81.652 75.1317C82.1838 75.0513 82.5497 74.5551 82.4693 74.0233C82.389 73.4916 81.8928 73.1257 81.361 73.206C80.8293 73.2864 80.4633 73.7826 80.5437 74.3144C80.6241 74.8461 81.1203 75.212 81.652 75.1317Z" fill="white"/>
 <path d="M111.629 64.2775C112.105 64.2056 112.432 63.7617 112.36 63.2859C112.288 62.8101 111.844 62.4827 111.369 62.5546C110.893 62.6265 110.565 63.0705 110.637 63.5463C110.709 64.0221 111.153 64.3495 111.629 64.2775Z" fill="white"/>
-</g>
+</g></g>
 <path d="M101.063 90.3911C104.084 87.5157 107.048 86.5495 109.954 87.4923C111.172 88.6905 110.608 90.6762 108.263 93.4494C106.338 94.4314 104.015 93.9187 101.293 91.9113L101.063 90.3911Z" fill="#073F3D"/>
 </g>
 <path d="M107.097 92.589L106.973 95.1993M106.973 95.1993C104.745 97.6093 102.718 97.9156 100.615 97.7152M106.973 95.1993C108.646 95.9831 110.166 95.7533 112.04 94.4335" stroke-width="1.79375" stroke-linecap="round" stroke-linejoin="round" stroke="#073F3D"/>

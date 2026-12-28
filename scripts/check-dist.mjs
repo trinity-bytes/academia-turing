@@ -1,6 +1,6 @@
 // Asserts contact links, analytics attributes and SEO basics in the built page.
 // Usage: npm run build && node scripts/check-dist.mjs
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const dist = (path) => new URL(`../dist/${path}`, import.meta.url);
 const html = readFileSync(dist('index.html'), 'utf8');
@@ -117,10 +117,24 @@ expect(answers.some((a) => /diploma/i.test(a) && /físico/i.test(a) && /digital/
 for (const [question, answer] of Object.entries({
 	'¿Cómo separo un cupo?': 'Escríbenos por WhatsApp al +51 986 728 682 con los datos de tu hijo y separa su cupo con S/ 50. El saldo se paga hasta el viernes 8 de enero.',
 	'¿Cuándo y cómo puedo pagar?': 'Separas el cupo de tu hijo con S/ 50 y pagas el saldo hasta el viernes 8 de enero de 2027. Puedes pagar por Yape, Plin, transferencia bancaria o en efectivo.',
-	'¿En qué casos hay devolución del dinero?': 'Los S/ 50 de separación no son reembolsables. Del resto del pago, solo te devolvemos el importe de una clase si la academia no la dicta. Si tu hijo deja de asistir, no hay devolución.',
+	'¿En qué casos hay devolución del dinero?': 'Los S/ 50 no se devuelven. Si la academia no dicta una clase, te devolvemos lo que vale. Si tu hijo deja de ir, no hay devolución.',
+	'¿Mi hijo puede salir solo?': 'Hasta los 13 años sale con un adulto, salvo que tú pidas que salga solo. Desde los 14, puede salir solo.',
 })) {
 	expect(answers.some((a) => a.includes(question) && a.includes(answer)), `missing or outdated answer: ${question}`);
 }
+
+// Legibility: prices say what they cover, and the deadline reads the same everywhere.
+expect(/Todo el verano: cursos S\/\s120 · talleres S\/\s110/.test(text), 'hero prices should say they cover the whole summer');
+expect(/Inglés o Matemática \+ Videojuegos u Oratoria/.test(text), 'the course and workshop combination should name its activities');
+const deadlines = text.match(/Inscripciones hasta el 8 de enero de 2027(?: o hasta agotar vacantes)?/g) ?? [];
+expect(deadlines.length >= 5 && deadlines.every((d) => d.endsWith('vacantes')), `every full deadline should mention the places: ${deadlines.join(' | ')}`);
+// Color: text never sits on coral or mint (ink on them passes the ratio but vibrates or looks dull).
+expect(!/(sticker|headline__strip)--(coral|mint)/.test(html), 'stickers and headline strips should not use coral or mint');
+// Breakpoints in em follow the reader's text size, so enlarged text gets the roomier layout.
+const css = html + readdirSync(dist('_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(dist(`_astro/${f}`), 'utf8')).join('');
+const pxQueries = css.match(/@media[^{]*\d(?:px)[^{]*\{/g) ?? [];
+expect(pxQueries.length === 0, `width breakpoints should use em: ${[...new Set(pxQueries)].join(' ')}`);
+
 expect(!answers.some((a) => /Matemática/i.test(a) && /muestra|presentación final/i.test(a)), 'Matemática showcase is not confirmed');
 
 // S4: SEO basics.
