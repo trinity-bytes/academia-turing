@@ -113,6 +113,14 @@ expect(/<details\b[^>]*\sopen/.test(html.match(/<details\b[^>]*>/)?.[0] ?? ''), 
 expect(answers.some((a) => /Oratoria/i.test(a) && /experiencia/i.test(a)), 'missing Oratoria prerequisites');
 expect(answers.some((a) => /personal del colegio/i.test(a) && /profesor|docente/i.test(a)), 'missing staff clarification');
 expect(answers.some((a) => /diploma/i.test(a) && /físico/i.test(a) && /digital/i.test(a)), 'missing diploma formats');
+// Payment terms: a S/ 50 deposit holds the place, the balance is due by the enrollment deadline.
+for (const [question, answer] of Object.entries({
+	'¿Cómo separo un cupo?': 'Escríbenos por WhatsApp al +51 986 728 682 con los datos de tu hijo y separa su cupo con S/ 50. El saldo se paga hasta el viernes 8 de enero.',
+	'¿Cuándo y cómo puedo pagar?': 'Separas el cupo de tu hijo con S/ 50 y pagas el saldo hasta el viernes 8 de enero de 2027. Puedes pagar por Yape, Plin, transferencia bancaria o en efectivo.',
+	'¿En qué casos hay devolución del dinero?': 'Los S/ 50 de separación no son reembolsables. Del resto del pago, solo te devolvemos el importe de una clase si la academia no la dicta. Si tu hijo deja de asistir, no hay devolución.',
+})) {
+	expect(answers.some((a) => a.includes(question) && a.includes(answer)), `missing or outdated answer: ${question}`);
+}
 expect(!answers.some((a) => /Matemática/i.test(a) && /muestra|presentación final/i.test(a)), 'Matemática showcase is not confirmed');
 
 // S4: SEO basics.

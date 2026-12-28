@@ -114,11 +114,16 @@ with a sketch map from the Plaza de Armas, the walking steps and the address in 
 - **THEN** three numbered steps explain the 8-minute walk from the Plaza de Armas
 
 ### Requirement: Frequent questions
-Both layouts SHALL answer eleven parents' questions before enrollment, with safety and trust first and the first answer open.
+Both layouts SHALL answer twelve parents' questions before enrollment, with safety and trust first and the first answer open.
 
 #### Scenario: Opening an answer
 - **WHEN** a parent selects a question by touch or keyboard
 - **THEN** its answer opens without JavaScript and the others keep their state
+
+#### Scenario: Reading the payment terms
+- **WHEN** a parent reads the questions about reserving, paying and refunds
+- **THEN** they state that S/ 50 reserves a place and the balance is due by Friday, January 8, 2027
+- **AND** the S/ 50 is non-refundable, and the rest is refunded only for a class the academy does not teach
 
 ### Requirement: WhatsApp enrollment
 The primary enrollment action SHALL direct families to WhatsApp for an inquiry.
